@@ -24,7 +24,7 @@ pip install -r requirements.txt
 - Extra data for the idiom finder: PARSEME 2.0 subtask 1 corpus, http://hdl.handle.net/11372/LRT-6123 (organizers confirmed train, dev and test subsets may be used).
 - Command: `python scripts/get_data.py` (downloads only the `par-parseme` folder, saves the exact data version in `results/data_commit.txt`).
 - Check the loader: `python scripts/check_data.py`. The table must show records and idioms for all 13 languages.
-- Licence: TODO (M1): copy the licence statement from the data repository.
+- Licence: the `par-parseme` folder of the data repository contains no licence file (checked 28 Nov 2026, data commit in `results/data_commit.txt`); the sentences come mostly from the PARSEME 2.0 corpus (http://hdl.handle.net/11372/LRT-6123), which states its own licences per language. TODO (M1): confirm the licence of the Par-PARSEME paraphrases on the participants' mailing list.
 - Rule: a system reads only the plain sentence (`raw_text`). The tagged `text` field and the gold idiom are used for training and scoring only.
 
 ## Task facts (M1, checked 28 Nov 2026)
@@ -41,7 +41,7 @@ Checked against the data repository (data commit in `results/data_commit.txt`), 
 | Organizers' baseline | RACAI's LLM baseline (https://github.com/racai-ai/mwe_baseline): a generic, not fine-tuned model with simple prompts, run on the training sentences. The task page says **gpt-oss-20b** through a local Ollama; the baseline CSV columns say `baseline-gpt-oss-120b` (we follow the task page and note the mismatch). Its CSV scores average 71.23 over the 13 languages, but they do **not** match the current `evaluate.py` (4 of 19 FR dev sentences disagree), so we compare against the organizers' predictions re-scored with `evaluate.py` on our dev split (FR: 62.32). | task page, `results/log.csv` |
 | External models, APIs, extra data | Commercial API LLMs (GPT, Claude, Gemini) are **discouraged, not forbidden**; the organizers ask for models that run locally with public weights and code (fully open models preferred). We use open-weight models run locally. Extra data: the PARSEME 2.0 corpus (17 languages, about 5 million tokens, over 140,000 annotated MWEs), including its dev and test sets, may be used for training; a baseline MWE identification system trained on it is also provided. | task page |
 | Submissions | On Codabench (PARSEME space); the submission link is not published yet. One paraphrase per source sentence; covering only some languages is allowed. The number of allowed submissions is not announced yet (the data README says there is a limit per system). | task page, data README |
-| Registration | Expression-of-interest form done (`proof/Registeration.png`). Still to do: join the participants' mailing list (https://groups.google.com/g/par-parseme-semeval-2025), and create the Codabench team with the course code in its name once the link is published. | task page, `proof/` |
+| Registration | Expression-of-interest form done (`proof/Registeration.png`); participants' mailing list joined (https://groups.google.com/g/par-parseme-semeval-2025). Still to do: create the Codabench team with the course code in its name once the organizers publish the link, and save a screenshot in `proof/`. | task page, `proof/` |
 | Deadlines | Course project: **12 December 2026** (confirmed). SemEval: evaluation 10 to 31 January 2027 (possibly 22 January), paper February 2027, workshop 18–19 August 2027 (ACL 2027, Kyoto). The test data arrive after the course deadline, so the leaderboard result cannot be part of the 12 December submission. | instructor, task page |
 
 ## For teammates: data, dev split and scoring (M1)
@@ -101,7 +101,8 @@ Every external model, dataset, library and piece of code is listed here and cite
 - TODO (M2, M3, M4, M1): add each model with its exact name and revision, and each library.
 
 ## AI-assistant use
-- M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `kaggle_setup.sh` and the M1 parts of this README; M1 reviewed, ran and checked them against the official `evaluate.py`. TODO (M1): confirm this line.
+- M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, `run_all.sh`, the notebook `notebooks/m1_baselines.ipynb` and the M1 parts of this README. M1 reviewed the code, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.
+- M1 quality check: the 20-sentence judgement in `results/error_analysis/m1_rating_sample_llm.csv` was rated by Claude Opus 5.5 (an LLM, not a native speaker), because no team member reads these languages. It is reported as an LLM-assisted judgement, not as a manual evaluation.
 
 TODO (everyone else): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
 
@@ -110,7 +111,7 @@ Experiments only.
 
 | Member | Code and experiments owned | Paper rows |
 | --- | --- | --- |
-| M1 | TODO: baselines, idiom finder variants, hint ablation | 0, 1, 3, 4 |
+| M1 | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
 | M2 | TODO: prompted generator variants | 2, 3 |
 | M3 | TODO: LoRA fine-tuning variants | 5 |
 | M4 | TODO: filter, repair, reranker, diversity | 6, 7, 8 |
