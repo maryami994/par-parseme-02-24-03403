@@ -11,6 +11,11 @@ test_only_languages: [EN, IT]                                       # no trainin
 dev_fraction: 0.2
 
 # Placeholders for M2, M3 and M4. Each owner decides, justifies and edits their own line.
-model_name: "Qwen/Qwen2.5-7B-Instruct"                 # placeholder, M2 decides
+model_name: "Qwen/Qwen2.5-7B-Instruct"                 # M1 rows 1, 3, 4 (M2 may compare other models with --model)
+# Exact Hugging Face revisions used for every logged M1 result (fetched 28 Nov 2026; unchanged since
+# 2024/early 2025). run_zero_shot.py and find_spans.py load these revisions.
+model_revision: "a09a35458c702b33eeacc393d103063234e8bc28"     # Qwen/Qwen2.5-7B-Instruct
+finder_revision: "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089"    # xlm-roberta-base (idiom finder)
+# bert-base-multilingual-cased (used by the official evaluate.py, not pinned there): 3f076fdb1ab68d5b2880cb87a0886f315b8146f8
 encoder_name: "sentence-transformers/LaBSE"            # placeholder, M4 decides
 max_new_tokens: 96

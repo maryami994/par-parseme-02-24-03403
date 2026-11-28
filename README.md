@@ -76,8 +76,12 @@ One command per table row of the paper. TODO (each member): add your rows.
 | 1 | Zero-shot LLM, no hint (Qwen2.5-7B-Instruct, 4-bit, prompt v2) | `python scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2` then `python scripts/score_dev.py --variant 2_zs_prompt_v2` | M1 |
 | 3 | Zero-shot LLM + expression predicted by the idiom finder | `python scripts/find_spans.py --name xlmr_base`, then `python scripts/run_zero_shot.py --variant 3_v2_predhint --prompt v2 --retry --hint pred --hint-dir results/spans/xlmr_base` and `score_dev.py` | M1 |
 | 4 | Zero-shot LLM + gold expression (upper bound, dev only) | `python scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold` then `score_dev.py` | M1 |
-| finder | Idiom finder span F1 and exact match on dev | `python scripts/find_spans.py --name xlmr_base` (logs `span_f1`, `span_exact`) | M1 |
+| finder | Idiom finder span F1 and exact match on dev | `python scripts/find_spans.py --name xlmr_base` (logs `span_f1`, `span_exact`); seeds 22 and 33: `--name xlmr_base_s22 --seed 22`, `--name xlmr_base_s33 --seed 33` | M1 |
+| finder variants | Prompted finder, zero-shot and 3-shot (prompt v3), scored like the tagger | `python scripts/run_zero_shot.py --variant 4_zs_v3 --prompt v3` (and `--variant 6_fs3_v3_verify --prompt v3 --retry --shots 3`), then `python scripts/score_spans.py --dir results/preds/4_zs_v3 --name prompted_zs_v3` | M1 |
+| test spans | Finder predictions for the blind test set (January 2027) | `python scripts/find_spans.py --name xlmr_final --train-on all --save --predict-split test.blind` → `results/spans/xlmr_final/test.blind/<LANG>/expressions.json` | M1 |
 | c | Lexicon baseline (no neural model): training idioms matched in the sentence, learned minimal edit or deletion | `python scripts/lexicon_baseline.py` (logs finder_lexicon `span_f1`, `span_exact`, `coverage`), then `python scripts/score_dev.py --variant c_lexicon` | M1 |
+
+Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`.
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
 
@@ -97,9 +101,9 @@ Development variants kept for the paper's analysis (FR only): `1_zero_shot` (pro
 Every external model, dataset, library and piece of code is listed here and cited in the paper.
 - PARSEME 2.0 and Par-PARSEME data and task: Scholivet et al. (2026), PARSEME shared task 2.0 overview, MWE 2026 workshop.
 - Organizers' baseline: https://github.com/racai-ai/mwe_baseline (gpt-oss-20b through a local Ollama according to the task page; the baseline CSV names gpt-oss-120b, see Task facts).
-- M1 generator: `Qwen/Qwen2.5-7B-Instruct` (Hugging Face), 4-bit NF4 via bitsandbytes, greedy decoding. Other models can be passed with `--model`.
-- M1 idiom finder: `xlm-roberta-base` (Hugging Face), fine-tuned for token classification by `scripts/find_spans.py`.
-- Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased`, spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
+- M1 generator: `Qwen/Qwen2.5-7B-Instruct` (Hugging Face, revision `a09a35458c702b33eeacc393d103063234e8bc28`, pinned in `configs/config.yaml`), 4-bit NF4 via bitsandbytes, greedy decoding. Other models can be passed with `--model`.
+- M1 idiom finder: `xlm-roberta-base` (Hugging Face, revision `e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, pinned in `configs/config.yaml`), fine-tuned for token classification by `scripts/find_spans.py`.
+- Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased` (revision `3f076fdb1ab68d5b2880cb87a0886f315b8146f8`; loaded by the official `evaluate.py`, which does not pin it), spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
 - TODO (M2, M3, M4, M1): add each model with its exact name and revision, and each library.
 
 ## AI-assistant use

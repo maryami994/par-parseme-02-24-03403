@@ -21,6 +21,13 @@ Usage
   python scripts/find_spans.py --check-data                     # alignment check, no GPU, no torch
   python scripts/find_spans.py --name xlmr_base                 # train + predict dev + span scores
   python scripts/find_spans.py --name xlmr_large --model xlm-roberta-large --lr 1e-5
+  python scripts/find_spans.py --name xlmr_base_s22 --seed 22                # another seed
+Test set (January 2027, test.blind.json in each language folder):
+  python scripts/find_spans.py --name xlmr_final --train-on all --save --predict-split test.blind
+  python scripts/find_spans.py --name xlmr_final --load checkpoints/xlmr_final --predict-split test.blind
+  -> results/spans/<name>/test.blind/<LANG>/expressions.json (same format as the dev predictions).
+  --train-on all trains on train + dev, so no dev scores are computed. train.blind works today as a
+  format check of the same path. xlm-roberta-base is loaded at finder_revision from the config.
 Scores (logged to results/log.csv as variant finder_<name>, split dev):
   span_exact  share of sentences whose predicted expression words equal the gold words
   span_f1     word-level F1 (characters for Japanese) between predicted and gold expression
@@ -167,17 +174,69 @@ def check_data(langs):
     print(f"ALL: {ok}/{total} exact ({ok / max(total, 1):.1%}), {empty} empty")
 
 
+def load_blind(lang, split):
+    """Plain sentences of a blind file (train.blind.json now, test.blind.json from January 2027)."""
+    from src.data import load_language
+    part = split.split(".")[0]                       # "test.blind" -> "test"
+    return [dict(id=str(r["id"]), raw=r["text"]) for r in load_language(lang, part, blind=True) if r["text"]]
+
+
 def train_and_predict(a, cfg, langs):
     import torch
     from transformers import AutoModelForTokenClassification, AutoTokenizer, get_linear_schedule_with_warmup
     seed = load_seeds()["seeds"][0] if a.seed is None else a.seed
     set_seed(seed)
+    dev_gpu = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    out_root = os.path.join(ROOT, f"results/spans/{a.name}")
+    os.makedirs(out_root, exist_ok=True)
+
+    if a.load:                                        # predict with an already trained finder
+        tok = AutoTokenizer.from_pretrained(a.load)
+        model = AutoModelForTokenClassification.from_pretrained(a.load).to(dev_gpu).eval()
+        print(f"loaded finder from {a.load}")
+        n_train = None
+    else:
+        tok, model, n_train = train(a, langs, seed, dev_gpu, torch, AutoTokenizer,
+                                    AutoModelForTokenClassification, get_linear_schedule_with_warmup)
+    json.dump(dict(vars(a), seed=seed, n_train=n_train), open(f"{out_root}/run_config.json", "w"), indent=1)
+
+    def predict(raw, lang):
+        enc, _ = encode(tok, raw)
+        with torch.no_grad():
+            logits = model(input_ids=torch.tensor([enc["input_ids"]], device=dev_gpu)).logits[0]
+        probs = torch.softmax(logits.float(), -1)[:, 1].tolist()
+        return decode(raw, enc["offset_mapping"], probs, lang, a.threshold)
+
+    if a.train_on == "train":                         # dev is unseen only if we trained on train alone
+        score_dev(a, langs, seed, out_root, predict)
+    else:
+        print("trained on train + dev: dev scores would be optimistic, so they are not computed")
+    for split in a.predict_split or []:
+        for lang in langs:
+            rows = load_blind(lang, split)
+            if not rows:
+                print(f"{lang}: no {split}.json yet, skipped")
+                continue
+            preds = [{"source_sent_id": r["id"], "expression": expression_from_mask(r["raw"], predict(r["raw"], lang))}
+                     for r in rows]
+            d = f"{out_root}/{split}/{lang}"
+            os.makedirs(d, exist_ok=True)
+            json.dump(preds, open(f"{d}/expressions.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print(f"{lang}: {len(preds)} {split} expressions -> {d}/expressions.json  e.g. {preds[0]['expression']!r}")
+    if a.save and not a.load:
+        model.save_pretrained(f"{ROOT}/checkpoints/{a.name}"); tok.save_pretrained(f"{ROOT}/checkpoints/{a.name}")
+        print(f"finder saved -> checkpoints/{a.name} (reuse with --load checkpoints/{a.name})")
+
+
+def train(a, langs, seed, dev_gpu, torch, AutoTokenizer, AutoModelForTokenClassification, get_linear_schedule_with_warmup):
     dev_ids = {r["id"] for lang in langs for r in load_split(lang, "dev")}
     train = [r for lang in langs for r in load_split(lang, "train")]
     assert not any(r["id"] in dev_ids for r in train), "dev sentence in training data"
-    tok = AutoTokenizer.from_pretrained(a.model)
-    model = AutoModelForTokenClassification.from_pretrained(a.model, num_labels=2)
-    dev_gpu = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if a.train_on == "all":                           # final finder for the test set: use all training data
+        train += [r for lang in langs for r in load_split(lang, "dev")]
+    rev = dict(revision=a.revision) if a.revision else {}
+    tok = AutoTokenizer.from_pretrained(a.model, **rev)
+    model = AutoModelForTokenClassification.from_pretrained(a.model, num_labels=2, **rev)
     model.to(dev_gpu)
 
     feats = []
@@ -218,11 +277,11 @@ def train_and_predict(a, cfg, langs):
             scaler.step(opt); scaler.update(); sched.step()
             tot += loss.item()
         print(f"epoch {ep + 1}/{a.epochs} loss {tot:.3f}")
-
     model.eval()
-    out_root = os.path.join(ROOT, f"results/spans/{a.name}")
-    os.makedirs(out_root, exist_ok=True)
-    json.dump(dict(vars(a), seed=seed, n_train=len(feats)), open(f"{out_root}/run_config.json", "w"), indent=1)
+    return tok, model, len(feats)
+
+
+def score_dev(a, langs, seed, out_root, predict):
     macro = []
     for lang in langs:
         rows = load_split(lang, "dev")
@@ -231,11 +290,7 @@ def train_and_predict(a, cfg, langs):
         tp = fp = fn = exact = 0
         preds = []
         for r in rows:
-            enc, _ = encode(tok, r["raw"])
-            with torch.no_grad():
-                logits = model(input_ids=torch.tensor([enc["input_ids"]], device=dev_gpu)).logits[0]
-            probs = torch.softmax(logits.float(), -1)[:, 1].tolist()
-            m = decode(r["raw"], enc["offset_mapping"], probs, lang, a.threshold)
+            m = predict(r["raw"], lang)
             a_, b_, c_, d_ = span_scores(r["raw"], gold_char_mask(r["tagged"], r["raw"]), m, lang)
             tp, fp, fn, exact = tp + a_, fp + b_, fn + c_, exact + d_
             preds.append({"source_sent_id": r["id"], "expression": expression_from_mask(r["raw"], m)})
@@ -252,8 +307,6 @@ def train_and_predict(a, cfg, langs):
         print(f"macro over {len(macro)} languages: span_f1={100 * sum(f for f, _ in macro) / len(macro):.1f} "
               f"exact={100 * sum(e for _, e in macro) / len(macro):.1f}")
     print(f"predicted expressions -> {out_root}/<LANG>/expressions.json  (use: --hint pred --hint-dir {out_root})")
-    if a.save:
-        model.save_pretrained(f"{ROOT}/checkpoints/{a.name}"); tok.save_pretrained(f"{ROOT}/checkpoints/{a.name}")
 
 
 if __name__ == "__main__":
@@ -270,9 +323,18 @@ if __name__ == "__main__":
     ap.add_argument("--member", default="M1")
     ap.add_argument("--no-log", action="store_true")
     ap.add_argument("--save", action="store_true", help="keep the model in checkpoints/<name> (not committed)")
+    ap.add_argument("--load", help="predict with a saved finder (checkpoints/<name>) instead of training")
+    ap.add_argument("--revision", help="Hugging Face revision of --model (default: finder_revision in the config)")
+    ap.add_argument("--train-on", choices=["train", "all"], default="train",
+                    help="all = train + dev, for the final test-set finder (no dev scores then)")
+    ap.add_argument("--predict-split", nargs="*",
+                    help="blind files to predict, e.g. test.blind (January 2027) or train.blind (format check); "
+                         "written to results/spans/<name>/<split>/<LANG>/expressions.json")
     ap.add_argument("--check-data", action="store_true")
     a = ap.parse_args()
     cfg = load_cfg()
+    if a.revision is None and a.model == "xlm-roberta-base":
+        a.revision = cfg.get("finder_revision")
     langs = a.langs or cfg["languages"]
     if a.check_data:
         check_data(langs)

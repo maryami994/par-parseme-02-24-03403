@@ -117,10 +117,12 @@ seeds = load_seeds()
 set_seed(seeds["seeds"][0])
 langs = a.langs or cfg["languages"]
 model_name = a.model or cfg["model_name"]
+# pinned revision for the config model (the one behind every logged result); other models: latest
+model_revision = cfg.get("model_revision") if model_name == cfg["model_name"] else None
 HINT_LINE = "\nThe multiword expression to replace is: \"{hint}\""
 
 
-def load_model(name, quant):
+def load_model(name, quant, revision=None):
     """Tokenizer + model. Works for plain causal LMs (Qwen, Llama, Mistral) and for Gemma 3, whose
     27B checkpoint is an image-text model in transformers (we only ever give it text)."""
     import torch
@@ -128,12 +130,14 @@ def load_model(name, quant):
     # bf16 only where the GPU supports it natively (A100/H100/RTX 30xx+); T4 and P100 use fp16.
     dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 else torch.float16
     kw = dict(device_map="auto", torch_dtype=dtype)
+    rev = dict(revision=revision) if revision else {}
+    kw.update(rev)
     if quant == "4bit":
         kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=dtype,
                                                        bnb_4bit_quant_type="nf4")
     elif quant == "8bit":
         kw["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
-    t = AutoTokenizer.from_pretrained(name, padding_side="left")
+    t = AutoTokenizer.from_pretrained(name, padding_side="left", **rev)
     if t.pad_token is None:
         t.pad_token = t.eos_token
     try:
@@ -141,7 +145,7 @@ def load_model(name, quant):
     except ValueError:                       # e.g. Gemma 3 27B: registered as image-text-to-text
         from transformers import AutoModelForImageTextToText
         m = AutoModelForImageTextToText.from_pretrained(name, **kw)
-    print(f"loaded {name} ({quant}, compute {str(dtype).replace('torch.', '')}) as {type(m).__name__}")
+    print(f"loaded {name}{'@' + revision[:7] if revision else ''} ({quant}, compute {str(dtype).replace('torch.', '')}) as {type(m).__name__}")
     if dtype == torch.float16 and "gemma" in name.lower():
         print("WARNING: Gemma in fp16 can overflow on old GPUs (T4/P100). If outputs come back empty or "
               "garbled, use a GPU with bf16 support or another model.")
@@ -150,7 +154,7 @@ def load_model(name, quant):
 
 if not a.dry:
     import torch
-    tok, model = load_model(model_name, a.quant)
+    tok, model = load_model(model_name, a.quant, model_revision)
 
 
 def clean(s):
@@ -279,7 +283,8 @@ def dry_answer(text, drop_first=False):
 
 os.makedirs(f"results/preds/{a.variant}", exist_ok=True)
 with open(f"results/preds/{a.variant}/run_config.json", "w", encoding="utf-8") as f:
-    json.dump(dict(vars(a), model=None if a.dry else model_name, max_new_tokens=cfg["max_new_tokens"] * 2,
+    json.dump(dict(vars(a), model=None if a.dry else model_name, model_revision=model_revision,
+                   max_new_tokens=cfg["max_new_tokens"] * 2,
                    decoding="greedy", quantization=a.quant), f, indent=1)
 
 
