@@ -1,24 +1,30 @@
-# Light packages (enough for data loading, dev split and baselines scoring)
-pyyaml
-numpy
-pandas
-sacrebleu
-tqdm
-scikit-learn
-# Model packages (needed by M2, M3, M4 and the idiom finder; GPU recommended)
-torch
-transformers
-accelerate
-peft
-bitsandbytes
-sentence-transformers
-datasets
+# Exact versions of the M1 Kaggle run of 28 Nov 2026 (results/pip_freeze.txt from that run;
+# GPU T4 x2, Python 3.13). Every number in results/log.csv for rows 0, 1, c, 3, 4 and the finder
+# was produced with these versions.
+
+# Light packages (data loading, dev split, lexicon baseline, error analysis)
+PyYAML==6.0.3
+numpy==2.1.3
+pandas==2.3.3
+regex==2025.11.3
+tqdm==4.67.3
+scikit-learn==1.6.1
+sacrebleu            # only src/metrics.py (debugging proxy); not used in the tested M1 runs, left unpinned
+
+# Model packages (generator, idiom finder; GPU recommended)
+torch==2.11.0        # Kaggle build 2.11.0+cu130; install the CUDA build that matches your GPU
+transformers==5.20.2
+tokenizers==0.23.3
+accelerate==1.15.0
+bitsandbytes==0.50.2
+sentencepiece==0.2.2
+peft==0.21.2                     # M3
+sentence-transformers==5.7.0     # M4
+datasets==4.8.5
+
 # Official scorer (data/sharedtask-data/par-parseme/tools/evaluate.py)
-regex
-bert-score
-spacy                  # plus: python -m spacy download ja_core_news_sm
-json-spec[cli]
-diversutils @ git+https://github.com/estevelouis/WG4
-# TODO (M1): after the first successful full run, replace every line above with
-# the exact version you tested, for example "transformers==4.46.0".
-# Get versions with: pip freeze
+bert-score==0.3.13
+spacy==3.8.16
+ja_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/ja_core_news_sm-3.8.0/ja_core_news_sm-3.8.0-py3-none-any.whl
+json-spec==0.12.0
+diversutils @ git+https://github.com/estevelouis/WG4@fe5936aaacd0213f8426ddfbf2eefc7bb25a4a28

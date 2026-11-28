@@ -68,16 +68,36 @@ for lang in a.langs or cfg["languages"]:
     with open(cut_p, "w", encoding="utf-8") as f:
         json.dump([gold_by_id[i] for i in pred_ids], f, ensure_ascii=False, indent=1)
 
-    cmd = [sys.executable, evaluator] + (["--is_JA"] if lang == "JA" else []) + [cut_p, pred_p]
-    r = subprocess.run(cmd, cwd=os.path.dirname(evaluator), capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+    ja = ["--is_JA"] if lang == "JA" else []
+    r = subprocess.run([sys.executable, evaluator] + ja + [cut_p, pred_p], cwd=os.path.dirname(evaluator),
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    note = ""
+    err = (r.stderr.strip().splitlines() or ["no output"])[-1]
+    if r.returncode != 0 and "Average f-bertscore" in r.stdout:
+        # evaluate.py printed the official performance block and crashed afterwards, in its diversity
+        # part (diversutils IndexError when almost no word changed): keep its official scores.
+        note = f"  (evaluate.py printed its scores, then crashed in the diversity part: {err[:70]})"
+    elif r.returncode != 0 or "Average f-bertscore" not in r.stdout:
+        # evaluate.py crashed before printing the scores, e.g. no sentence passes the gate (empty
+        # BERTScore input); eval_fallback.py reruns the official gate + BERTScore functions.
+        fb = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/eval_fallback.py"), evaluator, cut_p, pred_p] + ja,
+                            cwd=os.path.dirname(evaluator), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if fb.returncode == 0 and "Average f-bertscore" in fb.stdout:
+            note = f"  (evaluate.py crashed: {err[:90]}; scored by the official gate + BERTScore functions, no diversity)"
+            r = fb
+        else:
+            print(f"{lang} evaluate.py failed (exit code {r.returncode}), and so did the fallback")
+            show("stdout", r.stdout)
+            show("stderr", r.stderr)
+            show("fallback stderr", fb.stderr)
+            failed.append(lang)
+            continue
     m = re.search(r"Average f-bertscore for the current system:\s*([\d.]+)", r.stdout)
     n = re.search(r"Number of evaluated elements:\s*(\d+)", r.stdout)
     z = re.search(r"Number of elements with a 0 score \(MWE not deleted\):\s*(\d+)", r.stdout)
-    if r.returncode != 0 or not (m and n and z):
-        print(f"{lang} evaluate.py failed (exit code {r.returncode})")
+    if not (m and n and z):
+        print(f"{lang} could not read the scores from the evaluator output")
         show("stdout", r.stdout)
-        show("stderr", r.stderr)
         failed.append(lang)
         continue
 
@@ -90,7 +110,7 @@ for lang in a.langs or cfg["languages"]:
     if not a.no_log:
         log_result(a.member, a.variant, lang, 0, "dev", "auto_bertscore", round(auto, 2))
         log_result(a.member, a.variant, lang, 0, "dev", "zero_rate", round(zero, 3))
-    print(f"{lang}: auto={auto:.2f} zero_rate={zero:.2f} n={total}")
+    print(f"{lang}: auto={auto:.2f} zero_rate={zero:.2f} n={total}{note}")
 
 if scores:
     print(f"macro auto over {len(scores)} languages: {sum(scores.values()) / len(scores):.2f}")

@@ -84,6 +84,8 @@ Development variants kept for the paper's analysis (FR only): `1_zero_shot` (pro
 ## Official checks
 - One language, any gold and prediction file: `bash scripts/eval_official.sh <LANG> <gold.json> <predictions.json>` (format check with the official schema, then `evaluate.py`).
 - Dev split, all languages, logged: `python scripts/score_dev.py --variant <variant>`.
+- Known crashes of the official `evaluate.py`, handled by `score_dev.py` and reported in its output: (1) it prints the scores and then crashes in the diversity part (`diversutils` IndexError) when almost no word was changed: the printed official scores are kept; (2) it crashes before printing when no sentence of a language passes the gate (BERTScore gets an empty list): `scripts/eval_fallback.py` reruns the official gate and BERTScore functions without the diversity part, which gives 0 by the official formula. Both happened only for the lexicon baseline (row c: FA, JA and PL, SL).
+- Reproducibility: rerunning the whole notebook on a fresh Kaggle session reproduced all 179 previously logged dev values exactly (28 Nov 2026).
 - Never submit a file that the validator has not accepted.
 
 ## Seeds and splits
