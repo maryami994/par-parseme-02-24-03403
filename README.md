@@ -74,6 +74,7 @@ One command per table row of the paper. TODO (each member): add your rows.
 | 3 | Zero-shot LLM + expression predicted by the idiom finder | `python scripts/find_spans.py --name xlmr_base`, then `python scripts/run_zero_shot.py --variant 3_v2_predhint --prompt v2 --retry --hint pred --hint-dir results/spans/xlmr_base` and `score_dev.py` | M1 |
 | 4 | Zero-shot LLM + gold expression (upper bound, dev only) | `python scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold` then `score_dev.py` | M1 |
 | finder | Idiom finder span F1 and exact match on dev | `python scripts/find_spans.py --name xlmr_base` (logs `span_f1`, `span_exact`) | M1 |
+| c | Lexicon baseline (no neural model): training idioms matched in the sentence, learned minimal edit or deletion | `python scripts/lexicon_baseline.py` (logs finder_lexicon `span_f1`, `span_exact`, `coverage`), then `python scripts/score_dev.py --variant c_lexicon` | M1 |
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
 
