@@ -1,0 +1,16 @@
+{
+ "name": "xlmr_base",
+ "model": "xlm-roberta-base",
+ "langs": null,
+ "epochs": 10,
+ "lr": 3e-05,
+ "batch": 16,
+ "pos_weight": 3.0,
+ "threshold": 0.5,
+ "seed": 11,
+ "member": "M1",
+ "no_log": false,
+ "save": false,
+ "check_data": false,
+ "n_train": 1286
+}

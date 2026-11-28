@@ -28,20 +28,21 @@ pip install -r requirements.txt
 - Rule: a system reads only the plain sentence (`raw_text`). The tagged `text` field and the gold idiom are used for training and scoring only.
 
 ## Task facts (M1, checked 28 Nov 2026)
-Checked against the data repository (data commit in `results/data_commit.txt`) and our own runs. Rows marked TODO need the task page, which has to be read in a browser.
+Checked against the data repository (data commit in `results/data_commit.txt`), the task page (https://unidive.lisn.upsaclay.fr/doku.php?id=other-events:par-parseme, read 28 Nov 2026) and our own runs.
 
 | Question | Answer | Source |
 | --- | --- | --- |
-| Training data | Released for 13 languages: EL, FA, FR, HE, JA, KA, LV, PL, PT, RO, SL, SV, UK. 1601 sentences in total (66 to 150 per language). EN and IT are test-only (no training data). | `scripts/check_data.py` |
+| Training data | Released for 13 languages: EL, FA, FR, HE, JA, KA, LV, PL, PT, RO, SL, SV, UK. 1601 sentences in the repository (66 to 150 per language; the task page says 1,742 source sentences, but its own type counts, 707 + 744 + 150, also sum to 1601). EN and IT are test-only (no training data). | `scripts/check_data.py`, task page |
+| Test data | About 100 sentences per language for the 13 languages plus EN and IT, released **early January 2027** as `<LANG>/test.blind.json` (only `sent_id` and `raw_text`). At most 50% of the test idioms per language were seen in the training data, so the idiom finder must work on unseen idioms. | task page |
 | Fields | `id`, `text` (sentence with the idiom tagged as `[[...]]`), `source_sent_id`, `raw_text` (plain sentence), `MWE_type` (NID 744, VID 707, AdjID 150), `label` (`"Creative: ..."` and `"Minimal: ..."` paraphrases). `train.blind.json` shows the test input: only `source_sent_id` and `raw_text`. | data README, `src/data.py` |
 | Official metric | MWE-gated BERTScore (`bert-base-multilingual-cased`): 0 if no component of the idiom was removed, otherwise the best BERTScore against the two gold paraphrases. Diversity of novel words (entropy, variety, balance) is reported too. The final ranking uses the **manual** cross-language macro-average (idiom sense counted twice, plus sentence sense and grammaticality), which is not shown on Codabench. | data README, `tools/evaluate.py` |
 | Gate detail | The gate compares whole space-separated tokens. In "l'Académie militaire" the token is "l'Académie", so replacing only "Académie" does **not** pass; changing "militaire" does. | `tools/evaluate.py`, `has_mwe_been_deleted()` |
 | Evaluator command | `python evaluate.py gold.json pred.json` (add `--is_JA` for Japanese), run inside `tools/`. Needs `bert-score`, `spacy` + `ja_core_news_sm`, `regex` and `diversutils` (`pip install git+https://github.com/estevelouis/WG4`). Format check: `json validate` from `json-spec[cli]`. | `scripts/kaggle_setup.sh` |
-| Organizers' baseline | Run on the training sentences without fine-tuning (pilot paper: https://aclanthology.org/2026.mwe-1.33/). The CSV columns name it `baseline-gpt-oss-120b`. Its CSV scores average 71.23 over the 13 languages, but they do **not** match the current `evaluate.py` (4 of 19 FR dev sentences disagree), so we compare against the organizers' predictions re-scored with `evaluate.py` on our dev split (FR: 62.32). TODO (M1): confirm the model size (gpt-oss-120b in the CSV, gpt-oss-20b in the baseline repo). | `results/log.csv` |
-| External models, APIs, extra data | Extra data: the PARSEME 2.0 subtask 1 corpus may be used (organizers confirmed). TODO (M1): are API models allowed? | task page |
-| Submissions | On Codabench, with a limit per system and on public submissions. TODO (M1): exact numbers and test-data release date. | data README, task page |
-| Registration | Task registration form done (`proof/Registeration.png`). TODO (M1): Codabench team with the course code in its name, and its screenshot. | `proof/` |
-| Deadlines | Course project: **12 December 2026** (confirmed). SemEval submission window: 10 to 22 January 2027 (from the guide, unconfirmed). | instructor |
+| Organizers' baseline | RACAI's LLM baseline (https://github.com/racai-ai/mwe_baseline): a generic, not fine-tuned model with simple prompts, run on the training sentences. The task page says **gpt-oss-20b** through a local Ollama; the baseline CSV columns say `baseline-gpt-oss-120b` (we follow the task page and note the mismatch). Its CSV scores average 71.23 over the 13 languages, but they do **not** match the current `evaluate.py` (4 of 19 FR dev sentences disagree), so we compare against the organizers' predictions re-scored with `evaluate.py` on our dev split (FR: 62.32). | task page, `results/log.csv` |
+| External models, APIs, extra data | Commercial API LLMs (GPT, Claude, Gemini) are **discouraged, not forbidden**; the organizers ask for models that run locally with public weights and code (fully open models preferred). We use open-weight models run locally. Extra data: the PARSEME 2.0 corpus (17 languages, about 5 million tokens, over 140,000 annotated MWEs), including its dev and test sets, may be used for training; a baseline MWE identification system trained on it is also provided. | task page |
+| Submissions | On Codabench (PARSEME space); the submission link is not published yet. One paraphrase per source sentence; covering only some languages is allowed. The number of allowed submissions is not announced yet (the data README says there is a limit per system). | task page, data README |
+| Registration | Expression-of-interest form done (`proof/Registeration.png`). Still to do: join the participants' mailing list (https://groups.google.com/g/par-parseme-semeval-2025), and create the Codabench team with the course code in its name once the link is published. | task page, `proof/` |
+| Deadlines | Course project: **12 December 2026** (confirmed). SemEval: evaluation 10 to 31 January 2027 (possibly 22 January), paper February 2027, workshop 18–19 August 2027 (ACL 2027, Kyoto). The test data arrive after the course deadline, so the leaderboard result cannot be part of the 12 December submission. | instructor, task page |
 
 ## For teammates: data, dev split and scoring (M1)
 Everything below runs on a laptop without a GPU, except the model runs.
@@ -89,7 +90,7 @@ Development variants kept for the paper's analysis (FR only): `1_zero_shot` (pro
 ## Models and citations
 Every external model, dataset, library and piece of code is listed here and cited in the paper.
 - PARSEME 2.0 and Par-PARSEME data and task: Scholivet et al. (2026), PARSEME shared task 2.0 overview, MWE 2026 workshop.
-- Organizers' baseline: https://github.com/racai-ai/mwe_baseline (gpt-oss-20b through Ollama according to the repo; the baseline CSV names gpt-oss-120b, see Task facts).
+- Organizers' baseline: https://github.com/racai-ai/mwe_baseline (gpt-oss-20b through a local Ollama according to the task page; the baseline CSV names gpt-oss-120b, see Task facts).
 - M1 generator: `Qwen/Qwen2.5-7B-Instruct` (Hugging Face), 4-bit NF4 via bitsandbytes, greedy decoding. Other models can be passed with `--model`.
 - M1 idiom finder: `xlm-roberta-base` (Hugging Face), fine-tuned for token classification by `scripts/find_spans.py`.
 - Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased`, spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
