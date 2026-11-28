@@ -10,7 +10,9 @@ Usage:
   python scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2               # prompt v2
   python scripts/run_zero_shot.py --variant 4_zs_v3_verify --prompt v3 --retry       # name, rewrite, check
   python scripts/run_zero_shot.py --variant 5_fs3_v3_verify --prompt v3 --retry --shots 3
-  options: [--langs FR PT] [--limit 20] [--batch 8] [--dry]
+  python scripts/run_zero_shot.py --variant 7_gemma27b_v2 --prompt v2 --model google/gemma-3-27b-it
+  python scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold   # dev upper bound
+  options: [--langs FR PT] [--limit 20] [--batch 8] [--dry] [--show-prompt] [--quant 4bit|8bit|none]
 
 --prompt v1  "replace the idiom by a literal wording". On FR dev it copied 18/19 sentences.
 --prompt v2  says the expression may be nominal/adjectival and may LOOK literal, and that its words
@@ -26,6 +28,20 @@ Usage:
              sentence of a language. K=0 is zero-shot.
 --dry        no GPU: the first answer copies the input, the retry drops the first word.
              Tests the plumbing only.
+
+Model (default: model_name in configs/config.yaml, i.e. the logged runs):
+--model NAME     any Hugging Face chat model, e.g. google/gemma-3-27b-it, Qwen/Qwen2.5-14B-Instruct.
+                 Gated models (Gemma) need HF_TOKEN in the environment and the license accepted.
+--quant Q        4bit (default, fits Kaggle T4s), 8bit, or none (bf16/fp16, needs the most memory).
+                 Rough memory for a 27B model: 4bit ~17 GB, 8bit ~29 GB, none ~55 GB.
+Newer Qwen models have a "thinking" mode; it is switched off, and any <think>...</think> is removed.
+
+Hint (rows 3 and 4 of the ablation table: does knowing the expression help?):
+--hint gold      add the GOLD expression to the prompt. Upper bound, DEV ONLY: it reads the gold span.
+--hint pred      add a PREDICTED expression, read from <hint-dir>/<LANG>/expressions.json
+                 ([{source_sent_id, expression}], the format check_expressions.py reads; a v3 run
+                 writes it, so a v3 run can already serve as a prompted finder).
+With a hint, --retry also checks that the hinted expression was changed.
 """
 import argparse
 import difflib
@@ -88,23 +104,53 @@ ap.add_argument("--limit", type=int)
 ap.add_argument("--batch", type=int, default=8)
 ap.add_argument("--dry", action="store_true")
 ap.add_argument("--show-prompt", action="store_true", help="print the first conversation of each language")
+ap.add_argument("--model", help="Hugging Face model id (default: model_name in configs/config.yaml)")
+ap.add_argument("--quant", choices=["4bit", "8bit", "none"], default="4bit")
+ap.add_argument("--hint", choices=["none", "gold", "pred"], default="none")
+ap.add_argument("--hint-dir", help="with --hint pred: folder holding <LANG>/expressions.json")
 a = ap.parse_args()
+if a.hint == "pred" and not a.hint_dir:
+    ap.error("--hint pred needs --hint-dir")
 
 cfg = load_cfg()
 seeds = load_seeds()
 set_seed(seeds["seeds"][0])
 langs = a.langs or cfg["languages"]
+model_name = a.model or cfg["model_name"]
+HINT_LINE = "\nThe multiword expression to replace is: \"{hint}\""
+
+
+def load_model(name, quant):
+    """Tokenizer + model. Works for plain causal LMs (Qwen, Llama, Mistral) and for Gemma 3, whose
+    27B checkpoint is an image-text model in transformers (we only ever give it text)."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    # bf16 only where the GPU supports it natively (A100/H100/RTX 30xx+); T4 and P100 use fp16.
+    dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 else torch.float16
+    kw = dict(device_map="auto", torch_dtype=dtype)
+    if quant == "4bit":
+        kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=dtype,
+                                                       bnb_4bit_quant_type="nf4")
+    elif quant == "8bit":
+        kw["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
+    t = AutoTokenizer.from_pretrained(name, padding_side="left")
+    if t.pad_token is None:
+        t.pad_token = t.eos_token
+    try:
+        m = AutoModelForCausalLM.from_pretrained(name, **kw)
+    except ValueError:                       # e.g. Gemma 3 27B: registered as image-text-to-text
+        from transformers import AutoModelForImageTextToText
+        m = AutoModelForImageTextToText.from_pretrained(name, **kw)
+    print(f"loaded {name} ({quant}, compute {str(dtype).replace('torch.', '')}) as {type(m).__name__}")
+    if dtype == torch.float16 and "gemma" in name.lower():
+        print("WARNING: Gemma in fp16 can overflow on old GPUs (T4/P100). If outputs come back empty or "
+              "garbled, use a GPU with bf16 support or another model.")
+    return t, m.eval()
+
 
 if not a.dry:
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-    name = cfg["model_name"]
-    tok = AutoTokenizer.from_pretrained(name, padding_side="left")
-    model = AutoModelForCausalLM.from_pretrained(
-        name, device_map="auto",
-        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,
-                                               bnb_4bit_quant_type="nf4"))
-    model.eval()
+    tok, model = load_model(model_name, a.quant)
 
 
 def clean(s):
@@ -117,6 +163,7 @@ def clean(s):
 
 def parse(raw):
     """Model answer -> (expression or None, sentence)."""
+    raw = re.sub(r"(?s)<think>.*?(</think>|$)", "", raw)      # thinking models, in case it is still on
     if a.prompt != "v3":
         return None, clean(raw)
     e = re.search(r"EXPRESSION\s*:\s*(.+)", raw, flags=re.I)
@@ -185,20 +232,25 @@ def pick_shots(lang):
     return out
 
 
-def chat(text, lang, shots, previous=None, expr=None):
-    """The conversation for one sentence: few-shot turns, the question, and optionally the retry turn."""
+def chat(text, lang, shots, previous=None, expr=None, hint=None):
+    """The conversation for one sentence: few-shot turns, the question, and optionally the retry turn.
+    With a hint, every question (examples included) ends with the expression to replace."""
     L = NAMES[lang]
     msgs = []
+
+    def ask(t, h):
+        q = PROMPTS[a.prompt].format(lang=L, text=t) if not msgs else f"Sentence: {t}"
+        return q + (HINT_LINE.format(hint=h) if a.hint != "none" and h else "")
     # The full instruction goes in the first user turn only; later turns are just "Sentence: ...".
-    # With no shots this is exactly the zero-shot conversation.
+    # With no shots and no hint this is exactly the zero-shot conversation.
     for r in shots:
         ans = f"EXPRESSION: {example_expr(r)}\nSENTENCE: {r['minimal']}" if a.prompt == "v3" else r["minimal"]
-        q = PROMPTS[a.prompt].format(lang=L, text=r["text"]) if not msgs else f"Sentence: {r['text']}"
-        msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": ans}]
-    msgs.append({"role": "user", "content": PROMPTS[a.prompt].format(lang=L, text=text) if not msgs
-                 else f"Sentence: {text}"})
+        msgs += [{"role": "user", "content": ask(r["text"], example_expr(r))}, {"role": "assistant", "content": ans}]
+    msgs.append({"role": "user", "content": ask(text, hint)})
     if previous is not None:
-        if a.prompt != "v3":
+        if a.prompt != "v3" and expr:          # v1/v2 with a hint: the hinted expression survived
+            why = RETRY_KEPT.format(expr=expr, lang=L) + " Output only the rewritten sentence."
+        elif a.prompt != "v3":
             why = RETRY_V2.format(lang=L)
         else:
             why = (RETRY_KEPT.format(expr=expr, lang=L) if expr else RETRY_COPY.format(lang=L)) + FORMAT
@@ -209,8 +261,12 @@ def chat(text, lang, shots, previous=None, expr=None):
 def generate(convs, dry_out):
     if a.dry:
         return dry_out
-    prompts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True) for c in convs]
-    enc = tok(prompts, return_tensors="pt", padding=True).to(model.device)
+    # enable_thinking=False switches off the thinking mode of newer Qwen models; other chat templates
+    # ignore the extra variable.
+    prompts = [tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+               for c in convs]
+    # add_special_tokens=False: the chat template already starts with <bos> where the model needs one.
+    enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
     with torch.no_grad():
         out = model.generate(**enc, max_new_tokens=cfg["max_new_tokens"] * 2, do_sample=False)
     return [tok.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True) for o in out]
@@ -223,8 +279,22 @@ def dry_answer(text, drop_first=False):
 
 os.makedirs(f"results/preds/{a.variant}", exist_ok=True)
 with open(f"results/preds/{a.variant}/run_config.json", "w", encoding="utf-8") as f:
-    json.dump(dict(vars(a), model=None if a.dry else cfg["model_name"], max_new_tokens=cfg["max_new_tokens"] * 2,
-                   decoding="greedy", quantization="4-bit nf4"), f, indent=1)
+    json.dump(dict(vars(a), model=None if a.dry else model_name, max_new_tokens=cfg["max_new_tokens"] * 2,
+                   decoding="greedy", quantization=a.quant), f, indent=1)
+
+
+def load_hints(lang, dev):
+    """One hint per dev sentence (None = no hint for that sentence)."""
+    if a.hint == "gold":                   # UPPER BOUND, dev only: reads the gold span
+        return [example_expr(r) or None for r in dev]
+    if a.hint == "pred":
+        p = os.path.join(a.hint_dir, lang, "expressions.json")
+        if not os.path.exists(p):
+            print(f"{lang} WARNING: no {p}, running without hints")
+            return [None] * len(dev)
+        found = {str(x["source_sent_id"]): x["expression"] for x in json.load(open(p, encoding="utf-8"))}
+        return [found.get(str(r["raw"]["source_sent_id"])) for r in dev]
+    return [None] * len(dev)
 
 for lang in langs:
     p = f"data/splits/{lang}.dev.json"
@@ -237,23 +307,27 @@ for lang in langs:
     dev_ids = {r["id"] for r in dev}
     assert not any(r["id"] in dev_ids for r in shots), "few-shot example taken from dev"
     texts = [r["text"] for r in dev]
+    hints = load_hints(lang, dev)
     if a.show_prompt and texts:
-        for m in chat(texts[0], lang, shots):
+        for m in chat(texts[0], lang, shots, hint=hints[0]):
             print(f"[{m['role']}]\n{m['content']}\n")
 
     raws = []
     for i in range(0, len(texts), a.batch):
-        chunk = texts[i:i + a.batch]
-        raws += generate([chat(t, lang, shots) for t in chunk], dry_out=[dry_answer(t) for t in chunk])
+        idx = range(i, min(i + a.batch, len(texts)))
+        raws += generate([chat(texts[k], lang, shots, hint=hints[k]) for k in idx],
+                         dry_out=[dry_answer(texts[k]) for k in idx])
     exprs, outs = map(list, zip(*[parse(r) for r in raws])) if raws else ([], [])
     outs = [y or t for y, t in zip(outs, texts)]          # empty output -> copy (scores 0)
+    if a.prompt != "v3":                                    # v1/v2 name nothing: check the hint, if any
+        exprs = list(hints)
 
     bad = [k for k in range(len(texts)) if same(outs[k], texts[k]) or kept(exprs[k], texts[k], outs[k], lang)]
     n_bad, n_fixed = len(bad), 0
     if a.retry and bad:
         for i in range(0, len(bad), a.batch):
             ks = bad[i:i + a.batch]
-            new = generate([chat(texts[k], lang, shots, previous=raws[k],
+            new = generate([chat(texts[k], lang, shots, previous=raws[k], hint=hints[k],
                                  expr=exprs[k] if kept(exprs[k], texts[k], outs[k], lang) else None) for k in ks],
                            dry_out=[dry_answer(texts[k], drop_first=True) for k in ks])
             for k, r in zip(ks, new):
