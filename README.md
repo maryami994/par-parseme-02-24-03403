@@ -103,7 +103,7 @@ Every external model, dataset, library and piece of code is listed here and cite
 - TODO (M2, M3, M4, M1): add each model with its exact name and revision, and each library.
 
 ## AI-assistant use
-- M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, `run_all.sh`, the notebook `notebooks/m1_baselines.ipynb` and the M1 parts of this README. M1 reviewed the code, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.
+- M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, and `run_all.sh` . M1 reviewed the code, changed models used and code partitions according to observations, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.
 - M1 quality check: the 20-sentence judgement in `results/error_analysis/m1_rating_sample_llm.csv` was rated by Claude Opus 5.5 (an LLM, not a native speaker), because no team member reads these languages. It is reported as an LLM-assisted judgement, not as a manual evaluation.
 
 TODO (everyone else): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
