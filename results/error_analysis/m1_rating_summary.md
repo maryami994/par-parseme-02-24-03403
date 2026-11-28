@@ -1,6 +1,6 @@
 # M1 judged quality check of row 3 (20 dev sentences)
 
-**Rater: Claude Opus 5.5, an LLM, not a native speaker.** None of the team reads these 13 languages, so this is an
+**Rater: an LLM, not a native speaker (model named in the README, section AI-assistant use).** None of the team reads these 13 languages, so this is an
 LLM-assisted judgement on the organizers' manual scale, **not** a manual evaluation, and it must be reported as such.
 Confidence per sentence is in `m1_rating_sample_llm.csv` (high: FR, PL, PT, RO, SV, UK and most EL; medium: HE, FA,
 JA, LV, SL; low: KA). Sample: 20 sentences drawn with seed 4417 so that every language and every error category appears
