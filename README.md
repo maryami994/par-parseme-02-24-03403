@@ -90,6 +90,7 @@ Development variants kept for the paper's analysis (FR only): `1_zero_shot` (pro
 - Dev split, all languages, logged: `python scripts/score_dev.py --variant <variant>`.
 - Known crashes of the official `evaluate.py`, handled by `score_dev.py` and reported in its output: (1) it prints the scores and then crashes in the diversity part (`diversutils` IndexError) when almost no word was changed: the printed official scores are kept; (2) it crashes before printing when no sentence of a language passes the gate (BERTScore gets an empty list): `scripts/eval_fallback.py` reruns the official gate and BERTScore functions without the diversity part, which gives 0 by the official formula. Both happened only for the lexicon baseline (row c: FA, JA and PL, SL).
 - Reproducibility: rerunning the whole notebook on a fresh Kaggle session reproduced all 179 previously logged dev values exactly (28 Nov 2026).
+- Fresh environment: `bash run_all.sh --smoke` passed on a new Kaggle machine, including the scorer fallback (`notebooks/m1_extra_runs.ipynb`); the trained finder's span F1 over seeds 11, 22, 33 is 75.25 ± 0.18 (macro).
 - Never submit a file that the validator has not accepted.
 
 ## Seeds and splits
