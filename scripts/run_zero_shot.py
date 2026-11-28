@@ -1,28 +1,41 @@
-"""Zero-shot paraphrasing with a local open model on the dev split (no training, no examples).
-The model sees ONLY the plain sentence (no idiom span, no labels), both on dev and at test time.
+"""Prompted paraphrasing with a local open model on the dev split (no fine-tuning).
+The model sees ONLY the plain sentence (no idiom span, no labels). Few-shot examples, when used,
+come from the TRAIN split of the same language, never from dev.
 Output: results/preds/<variant>/<LANG>/test.system.json  (official prediction format)
+        results/preds/<variant>/<LANG>/expressions.json  (v3 only: the expression the model named)
+        results/preds/<variant>/run_config.json           (the exact options of the run)
 
 Usage:
-  python scripts/run_zero_shot.py --variant 1_zero_shot                       # row 1: prompt v1
-  python scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2        # prompt v2
-  python scripts/run_zero_shot.py --variant 3_zs_v2_retry --prompt v2 --retry # v2 + copy-retry
+  python scripts/run_zero_shot.py --variant 1_zero_shot                              # prompt v1
+  python scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2               # prompt v2
+  python scripts/run_zero_shot.py --variant 4_zs_v3_verify --prompt v3 --retry       # name, rewrite, check
+  python scripts/run_zero_shot.py --variant 5_fs3_v3_verify --prompt v3 --retry --shots 3
   options: [--langs FR PT] [--limit 20] [--batch 8] [--dry]
 
---prompt v1  original instruction ("replace the idiom by a literal wording").
---prompt v2  says the expression may be nominal/adjectival and may LOOK literal, and that its
-             words must be replaced. Motivation: on FR dev, v1 copied 18/19 sentences unchanged,
-             mostly nominal expressions such as "familles nobles" that the model did not see as idioms.
---retry      if an output equals the input (after whitespace normalisation) the idiom is certainly
-             still there (score 0), so ask again in the same chat, saying the answer was unchanged.
-             Uses no gold information, so it is allowed at test time.
---dry        no GPU: the first pass copies the input; the retry pass drops the first word.
+--prompt v1  "replace the idiom by a literal wording". On FR dev it copied 18/19 sentences.
+--prompt v2  says the expression may be nominal/adjectival and may LOOK literal, and that its words
+             must be replaced. FR dev: 53.39, but 5 of 8 zeros changed OTHER words of the sentence.
+--prompt v3  the model first names the expression, then rewrites it, keeping names, titles, numbers
+             and dates unchanged. Answer format: "EXPRESSION: ..." and "SENTENCE: ..." lines.
+--retry      ask again in the same chat when the answer certainly scores 0:
+             the output equals the input, or (v3) every word of the named expression is still there.
+             Uses only the model's own answer, no gold information, so it is allowed at test time.
+--shots K    K solved examples from the train split of the same language, as earlier chat turns
+             (sentence -> expression + minimal paraphrase). Chosen with the fixed seed, cycling
+             through the MWE types so that VID, NID and AdjID all appear. Same examples for every
+             sentence of a language. K=0 is zero-shot.
+--dry        no GPU: the first answer copies the input, the retry drops the first word.
              Tests the plumbing only.
 """
 import argparse
+import difflib
 import json
 import os
+import random
 import re
 import sys
+
+import regex  # \p{...} classes, as in evaluate.py
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.common import load_cfg, load_seeds, set_seed  # noqa: E402
@@ -42,23 +55,44 @@ PROMPTS = {
            "with different words that keep the same meaning. Do not reuse the words of the expression. "
            "Keep the rest of the sentence as it is. Output only the rewritten sentence, with no "
            "explanation.\n\nSentence: {text}"),
+    "v3": ("The following {lang} sentence contains exactly one multiword expression: a fixed combination "
+           "of words that works as a unit. It can be verbal (like \"take place\" or \"make a decision\"), "
+           "nominal (like \"red tape\", \"high school\" or \"stepfather\") or adjectival (like "
+           "\"full-time\"). It often looks literal.\n"
+           "Step 1: find the expression and copy its words exactly as they appear in the sentence.\n"
+           "Step 2: rewrite the sentence in {lang} so that the expression no longer occurs: replace or "
+           "remove at least its main word with a paraphrase that keeps the meaning. Change nothing else: "
+           "keep names, titles, numbers, dates and all other words exactly as they are.\n"
+           "Answer in exactly two lines:\nEXPRESSION: <the expression>\nSENTENCE: <the rewritten sentence>"
+           "\n\nSentence: {text}"),
 }
-RETRY = ("Your sentence is identical to the original, so the multiword expression is still there. "
-         "Find the expression and rewrite the sentence again, replacing the words of the expression "
-         "with other {lang} words that keep the meaning. Output only the rewritten sentence.")
+RETRY_COPY = ("Your sentence is identical to the original, so the multiword expression is still there. "
+              "Find the expression and rewrite the sentence again, replacing at least its main word with "
+              "other {lang} words that keep the meaning. Keep everything else unchanged.")
+RETRY_KEPT = ("Your sentence still contains every word of \"{expr}\", so the expression is still there. "
+              "Rewrite the sentence again so that at least the main word of \"{expr}\" is replaced by "
+              "other {lang} words that keep the meaning. Keep everything else unchanged.")
+FORMAT = " Answer in the same two-line format."
+# v1/v2 keep the exact retry text of the runs already logged (2_zs_prompt_v2, 3_zs_v2_retry).
+RETRY_V2 = ("Your sentence is identical to the original, so the multiword expression is still there. "
+            "Find the expression and rewrite the sentence again, replacing the words of the expression "
+            "with other {lang} words that keep the meaning. Output only the rewritten sentence.")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--variant", default="1_zero_shot")
 ap.add_argument("--prompt", choices=sorted(PROMPTS), default="v1")
 ap.add_argument("--retry", action="store_true")
+ap.add_argument("--shots", type=int, default=0)
 ap.add_argument("--langs", nargs="*")
 ap.add_argument("--limit", type=int)
 ap.add_argument("--batch", type=int, default=8)
 ap.add_argument("--dry", action="store_true")
+ap.add_argument("--show-prompt", action="store_true", help="print the first conversation of each language")
 a = ap.parse_args()
 
 cfg = load_cfg()
-set_seed(load_seeds()["seeds"][0])
+seeds = load_seeds()
+set_seed(seeds["seeds"][0])
 langs = a.langs or cfg["languages"]
 
 if not a.dry:
@@ -81,16 +115,94 @@ def clean(s):
     return s.strip('"“”«»„').strip()
 
 
+def parse(raw):
+    """Model answer -> (expression or None, sentence)."""
+    if a.prompt != "v3":
+        return None, clean(raw)
+    e = re.search(r"EXPRESSION\s*:\s*(.+)", raw, flags=re.I)
+    s = re.search(r"SENTENCE\s*:\s*(.+)", raw, flags=re.I)
+    expr = unwrap(e.group(1)) if e else None
+    sent = unwrap(s.group(1)) if s else clean(re.sub(r"(?im)^EXPRESSION\s*:.*$", "", raw))
+    return expr or None, sent
+
+
+def unwrap(s):
+    """Remove quotes or <...> only when they wrap the whole string (a sentence may start with a quote)."""
+    s = s.strip()
+    while len(s) >= 2 and s[0] in '"“”«„<' and s[-1] in '"“”»>':
+        s = s[1:-1].strip()
+    return s
+
+
 def same(x, y):
     return " ".join(x.split()) == " ".join(y.split())
 
 
-def chat(text, lang, previous=None):
-    """The conversation for one sentence; with `previous`, adds the retry turn."""
-    msgs = [{"role": "user", "content": PROMPTS[a.prompt].format(lang=NAMES[lang], text=text)}]
+PUNCT = r"[^\p{L}\p{N}\p{M}\p{Join_Control}'’`\-‐-‒–—―־]+"   # same cleanup as evaluate.py
+
+
+def kept(expr, text, out, lang):
+    """True if the answer would certainly fail the official gate, judged with the expression the
+    MODEL named (no gold). Copies has_mwe_been_deleted() from evaluate.py: split on spaces, diff input
+    and output, and pass only if a deleted/replaced input token, punctuation stripped, EQUALS an
+    expression token. So in "l'Académie militaire", changing "l'Académie" does not count (the token is
+    "l'Académie", not "Académie"); only changing "militaire" does.
+    Returns False when the named expression is not in the input (nothing reliable to check)."""
+    if not expr:
+        return False
+    if lang == "JA":                                   # official gate uses spaCy here; approximate
+        return expr in text and expr in out
+    etoks = [t for t in (regex.sub(PUNCT, "", w) for w in expr.split()) if t and t != "..."]
+    in_toks = [regex.sub(PUNCT, "", t) for t in text.split()]
+    if not etoks or not any(t in in_toks for t in etoks):
+        return False
+    src, hyp = text.split(), out.split()
+    removed = [regex.sub(PUNCT, "", t) for tag, i1, i2, _, _ in difflib.SequenceMatcher(None, src, hyp).get_opcodes()
+               if tag in ("delete", "replace") for t in src[i1:i2]]
+    return not any(t in etoks for t in removed)
+
+
+def example_expr(r):
+    """Gold expression of a TRAIN example, with the tokenizer's spaces removed ("d' origine" -> "d'origine")."""
+    return re.sub(r"\s+(?=-)|(?<=['’])\s+", "", " ... ".join(r["idiom_spans"]) or r["idiom"] or "")
+
+
+def pick_shots(lang):
+    if a.shots <= 0:
+        return []
+    with open(f"data/splits/{lang}.train.json", encoding="utf-8") as f:
+        pool = [r for r in json.load(f) if r["text"] and r["minimal"] and (r["idiom_spans"] or r["idiom"])]
+    random.Random(seeds["split_seed"]).shuffle(pool)
+    by_type = {}
+    for r in pool:
+        by_type.setdefault(r["mwe_type"], []).append(r)
+    order = sorted(by_type, key=lambda t: -len(by_type[t]))   # most frequent type first
+    out = []
+    while len(out) < min(a.shots, len(pool)):
+        for t in order:
+            if by_type[t] and len(out) < a.shots:
+                out.append(by_type[t].pop(0))
+    return out
+
+
+def chat(text, lang, shots, previous=None, expr=None):
+    """The conversation for one sentence: few-shot turns, the question, and optionally the retry turn."""
+    L = NAMES[lang]
+    msgs = []
+    # The full instruction goes in the first user turn only; later turns are just "Sentence: ...".
+    # With no shots this is exactly the zero-shot conversation.
+    for r in shots:
+        ans = f"EXPRESSION: {example_expr(r)}\nSENTENCE: {r['minimal']}" if a.prompt == "v3" else r["minimal"]
+        q = PROMPTS[a.prompt].format(lang=L, text=r["text"]) if not msgs else f"Sentence: {r['text']}"
+        msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": ans}]
+    msgs.append({"role": "user", "content": PROMPTS[a.prompt].format(lang=L, text=text) if not msgs
+                 else f"Sentence: {text}"})
     if previous is not None:
-        msgs += [{"role": "assistant", "content": previous},
-                 {"role": "user", "content": RETRY.format(lang=NAMES[lang])}]
+        if a.prompt != "v3":
+            why = RETRY_V2.format(lang=L)
+        else:
+            why = (RETRY_KEPT.format(expr=expr, lang=L) if expr else RETRY_COPY.format(lang=L)) + FORMAT
+        msgs += [{"role": "assistant", "content": previous}, {"role": "user", "content": why}]
     return msgs
 
 
@@ -101,8 +213,18 @@ def generate(convs, dry_out):
     enc = tok(prompts, return_tensors="pt", padding=True).to(model.device)
     with torch.no_grad():
         out = model.generate(**enc, max_new_tokens=cfg["max_new_tokens"] * 2, do_sample=False)
-    return [clean(tok.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True)) for o in out]
+    return [tok.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True) for o in out]
 
+
+def dry_answer(text, drop_first=False):
+    s = " ".join(text.split()[1:]) if drop_first else text
+    return f"EXPRESSION: {' '.join(text.split()[:2])}\nSENTENCE: {s}" if a.prompt == "v3" else s
+
+
+os.makedirs(f"results/preds/{a.variant}", exist_ok=True)
+with open(f"results/preds/{a.variant}/run_config.json", "w", encoding="utf-8") as f:
+    json.dump(dict(vars(a), model=None if a.dry else cfg["model_name"], max_new_tokens=cfg["max_new_tokens"] * 2,
+                   decoding="greedy", quantization="4-bit nf4"), f, indent=1)
 
 for lang in langs:
     p = f"data/splits/{lang}.dev.json"
@@ -111,32 +233,47 @@ for lang in langs:
         continue
     with open(p, encoding="utf-8") as f:
         dev = json.load(f)[: a.limit]
+    shots = pick_shots(lang)
+    dev_ids = {r["id"] for r in dev}
+    assert not any(r["id"] in dev_ids for r in shots), "few-shot example taken from dev"
     texts = [r["text"] for r in dev]
+    if a.show_prompt and texts:
+        for m in chat(texts[0], lang, shots):
+            print(f"[{m['role']}]\n{m['content']}\n")
 
-    outs = []
+    raws = []
     for i in range(0, len(texts), a.batch):
         chunk = texts[i:i + a.batch]
-        outs += generate([chat(t, lang) for t in chunk], dry_out=list(chunk))
+        raws += generate([chat(t, lang, shots) for t in chunk], dry_out=[dry_answer(t) for t in chunk])
+    exprs, outs = map(list, zip(*[parse(r) for r in raws])) if raws else ([], [])
     outs = [y or t for y, t in zip(outs, texts)]          # empty output -> copy (scores 0)
 
-    copied = [k for k, (y, t) in enumerate(zip(outs, texts)) if same(y, t)]
-    n_copied, n_fixed = len(copied), 0
-    if a.retry and copied:
-        for i in range(0, len(copied), a.batch):
-            ks = copied[i:i + a.batch]
-            new = generate([chat(texts[k], lang, previous=outs[k]) for k in ks],
-                           dry_out=[" ".join(texts[k].split()[1:]) for k in ks])
-            for k, y in zip(ks, new):
-                if y and not same(y, texts[k]):
-                    outs[k], n_fixed = y, n_fixed + 1
+    bad = [k for k in range(len(texts)) if same(outs[k], texts[k]) or kept(exprs[k], texts[k], outs[k], lang)]
+    n_bad, n_fixed = len(bad), 0
+    if a.retry and bad:
+        for i in range(0, len(bad), a.batch):
+            ks = bad[i:i + a.batch]
+            new = generate([chat(texts[k], lang, shots, previous=raws[k],
+                                 expr=exprs[k] if kept(exprs[k], texts[k], outs[k], lang) else None) for k in ks],
+                           dry_out=[dry_answer(texts[k], drop_first=True) for k in ks])
+            for k, r in zip(ks, new):
+                e, y = parse(r)
+                if y and not same(y, texts[k]) and not kept(e or exprs[k], texts[k], y, lang):
+                    outs[k], exprs[k], n_fixed = y, e or exprs[k], n_fixed + 1
 
-    preds = [{"source_sent_id": r["raw"]["source_sent_id"], "prediction": y} for r, y in zip(dev, outs)]
-    path = f"results/preds/{a.variant}/{lang}/test.system.json"
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(preds, f, ensure_ascii=False, indent=1)
-    print(f"{lang} {len(preds)} predictions -> {path}  (prompt {a.prompt}; copied input: {n_copied}"
-          + (f", fixed by retry: {n_fixed}, still copied: {n_copied - n_fixed})" if a.retry else ")"))
-    for t, y in list(zip(texts, outs))[:3]:      # eyeball check: does the idiom disappear?
+    d = f"results/preds/{a.variant}/{lang}"
+    os.makedirs(d, exist_ok=True)
+    with open(f"{d}/test.system.json", "w", encoding="utf-8") as f:
+        json.dump([{"source_sent_id": r["raw"]["source_sent_id"], "prediction": y} for r, y in zip(dev, outs)],
+                  f, ensure_ascii=False, indent=1)
+    if a.prompt == "v3":
+        with open(f"{d}/expressions.json", "w", encoding="utf-8") as f:
+            json.dump([{"source_sent_id": r["raw"]["source_sent_id"], "expression": e} for r, e in zip(dev, exprs)],
+                      f, ensure_ascii=False, indent=1)
+    print(f"{lang} {len(outs)} predictions -> {d}/test.system.json  (prompt {a.prompt}, shots {len(shots)}; "
+          f"sure zeros: {n_bad}" + (f", fixed by retry: {n_fixed}, left: {n_bad - n_fixed})" if a.retry else ")"))
+    for t, e, y in list(zip(texts, exprs, outs))[:3]:      # eyeball check: does the idiom disappear?
         print("   IN :", t)
+        if e:
+            print("   MWE:", e)
         print("   OUT:", y)
