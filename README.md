@@ -60,9 +60,12 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 
 ## Reproduce main results
 ```bash
-bash run_all.sh
+bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes, writes nothing to the log
+bash run_all.sh           # full run; the GPU steps (rows 1, 3, 4 and the finder) take about 1 h on a Kaggle T4
 ```
-Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/*.json`. TODO (all): add runtime once the full pipeline exists.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. TODO (all): add runtime once the full pipeline exists.
+
+M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
 One command per table row of the paper. TODO (each member): add your rows.
