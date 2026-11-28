@@ -8,7 +8,7 @@ Task page: https://unidive.lisn.upsaclay.fr/doku.php?id=other-events:par-parseme
 ## Requirements
 - OS: Linux, macOS or Windows (Git Bash or PowerShell). Python 3.10 or newer. Git installed.
 - GPU: not needed for data loading, dev split and baseline scoring. A GPU with 16 GB (free Colab or Kaggle) is needed for the model steps.
-- RAM: 8 GB for data steps. TODO (M2, M3): add runtime and GPU memory per experiment.
+- RAM: 8 GB for data steps. M1 (measured on Kaggle, GPU T4 x2): the full M1 pipeline takes about 1 hour (setup about 5 minutes; one generator variant over all 13 languages 10 to 18 minutes; idiom finder training about 3 minutes; scoring a variant about 1 to 3 minutes). GPU memory: Qwen2.5-7B in 4-bit needs about 5 to 6 GB for its weights and XLM-R base about 1 GB (estimates from the model sizes, not measured). `run_all.sh --smoke` and the lexicon baseline need no GPU. TODO (M2, M3): add runtime and GPU memory per experiment.
 
 ## Setup
 ```bash
@@ -24,7 +24,7 @@ pip install -r requirements.txt
 - Extra data for the idiom finder: PARSEME 2.0 subtask 1 corpus, http://hdl.handle.net/11372/LRT-6123 (organizers confirmed train, dev and test subsets may be used).
 - Command: `python scripts/get_data.py` (downloads only the `par-parseme` folder, saves the exact data version in `results/data_commit.txt`).
 - Check the loader: `python scripts/check_data.py`. The table must show records and idioms for all 13 languages.
-- Licence: the `par-parseme` folder of the data repository contains no licence file (checked 28 Nov 2026, data commit in `results/data_commit.txt`); the sentences come mostly from the PARSEME 2.0 corpus (http://hdl.handle.net/11372/LRT-6123), which states its own licences per language. TODO (M1): confirm the licence of the Par-PARSEME paraphrases on the participants' mailing list.
+- Licence: the `par-parseme` folder of the data repository contains no licence file (checked 28 Nov 2026, data commit in `results/data_commit.txt`); the sentences come mostly from the PARSEME 2.0 corpus (http://hdl.handle.net/11372/LRT-6123), which states its own licences per language.
 - Rule: a system reads only the plain sentence (`raw_text`). The tagged `text` field and the gold idiom are used for training and scoring only.
 
 ## Task facts (M1, checked 28 Nov 2026)
@@ -41,7 +41,7 @@ Checked against the data repository (data commit in `results/data_commit.txt`), 
 | Organizers' baseline | RACAI's LLM baseline (https://github.com/racai-ai/mwe_baseline): a generic, not fine-tuned model with simple prompts, run on the training sentences. The task page says **gpt-oss-20b** through a local Ollama; the baseline CSV columns say `baseline-gpt-oss-120b` (we follow the task page and note the mismatch). Its CSV scores average 71.23 over the 13 languages, but they do **not** match the current `evaluate.py` (4 of 19 FR dev sentences disagree), so we compare against the organizers' predictions re-scored with `evaluate.py` on our dev split (FR: 62.32). | task page, `results/log.csv` |
 | External models, APIs, extra data | Commercial API LLMs are **discouraged, not forbidden**; the organizers ask for models that run locally with public weights and code (fully open models preferred). We use open-weight models run locally. Extra data: the PARSEME 2.0 corpus (17 languages, about 5 million tokens, over 140,000 annotated MWEs), including its dev and test sets, may be used for training; a baseline MWE identification system trained on it is also provided. | task page |
 | Submissions | On Codabench (PARSEME space); the submission link is not published yet. One paraphrase per source sentence; covering only some languages is allowed. The number of allowed submissions is not announced yet (the data README says there is a limit per system). | task page, data README |
-| Registration | Expression-of-interest form done (`proof/Registeration.png`); participants' mailing list joined (https://groups.google.com/g/par-parseme-semeval-2025). Still to do: create the Codabench team with the course code in its name once the organizers publish the link, and save a screenshot in `proof/`. | task page, `proof/` |
+| Registration | Expression-of-interest form done (`proof/Registeration.png`); participants' mailing list joined (https://groups.google.com/g/par-parseme-semeval-2025). Codabench is not part of the course submission: the organizers had not published the submission link, and the test data arrive in January 2027, after the 12 December deadline. | task page, `proof/` |
 | Deadlines | Course project: **12 December 2026** (confirmed). SemEval: evaluation 10 to 31 January 2027 (possibly 22 January), paper February 2027, workshop 18–19 August 2027 (ACL 2027, Kyoto). The test data arrive after the course deadline, so the leaderboard result cannot be part of the 12 December submission. | instructor, task page |
 
 ## For teammates: data, dev split and scoring (M1)
@@ -63,12 +63,12 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes: 5 sentences per language (all 13), generator in dry mode (no model download), official format check + evaluator; writes nothing to the log
 bash run_all.sh           # full run; the GPU steps (rows 1, 3, 4 and the finder) take about 1 h on a Kaggle T4
 ```
-On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. TODO (all): add runtime once the full pipeline exists.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). TODO (M2, M3, M4): add the runtime of your parts.
 
 M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
-One command per table row of the paper. TODO (each member): add your rows.
+One command per table row of the paper. M1's rows are complete. TODO (M2, M3, M4): add your rows.
 
 | Row | Variant | Command | Owner |
 | --- | --- | --- | --- |
