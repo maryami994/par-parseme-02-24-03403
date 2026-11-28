@@ -291,6 +291,11 @@ with open(f"results/preds/{a.variant}/run_config.json", "w", encoding="utf-8") a
 def load_hints(lang, dev):
     """One hint per dev sentence (None = no hint for that sentence)."""
     if a.hint == "gold":                   # UPPER BOUND, dev only: reads the gold span
+        # Leak guard (plan risk "gold hint leaks into the real system"): the gold hint exists only for
+        # labelled dev sentences. Refuse to run if any sentence has no gold span (e.g. blind test data).
+        if any(not (r.get("idiom_spans") or r.get("idiom")) for r in dev):
+            sys.exit(f"--hint gold needs gold spans for every sentence ({lang}): it is a dev-only upper "
+                     "bound and must never be used on test or blind data; use --hint pred for a real system")
         return [example_expr(r) or None for r in dev]
     if a.hint == "pred":
         p = os.path.join(a.hint_dir, lang, "expressions.json")

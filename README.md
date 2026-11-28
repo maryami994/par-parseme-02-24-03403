@@ -60,7 +60,7 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 
 ## Reproduce main results
 ```bash
-bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes, writes nothing to the log
+bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes: 5 sentences per language (all 13), generator in dry mode (no model download), official format check + evaluator; writes nothing to the log
 bash run_all.sh           # full run; the GPU steps (rows 1, 3, 4 and the finder) take about 1 h on a Kaggle T4
 ```
 On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. TODO (all): add runtime once the full pipeline exists.
@@ -91,7 +91,12 @@ Development variants kept for the paper's analysis (FR only): `1_zero_shot` (pro
 - Known crashes of the official `evaluate.py`, handled by `score_dev.py` and reported in its output: (1) it prints the scores and then crashes in the diversity part (`diversutils` IndexError) when almost no word was changed: the printed official scores are kept; (2) it crashes before printing when no sentence of a language passes the gate (BERTScore gets an empty list): `scripts/eval_fallback.py` reruns the official gate and BERTScore functions without the diversity part, which gives 0 by the official formula. Both happened only for the lexicon baseline (row c: FA, JA and PL, SL).
 - Reproducibility: rerunning the whole notebook on a fresh Kaggle session reproduced all 179 previously logged dev values exactly (28 Nov 2026).
 - Fresh environment: `bash run_all.sh --smoke` passed on a new Kaggle machine, including the scorer fallback (`notebooks/m1_extra_runs.ipynb`); the trained finder's span F1 over seeds 11, 22, 33 is 75.25 ± 0.18 (macro).
+- Format check: `score_dev.py` validates every prediction file against the official schema (`tools/test.system.schema.json`) before scoring, with the json-spec CLI as on Codabench (built-in check of the same schema if the CLI is missing); a file that fails is not scored.
+- Gold-leak check (plan risk table, M1 and M4): system rows read expressions only from a finder (`--hint pred --hint-dir results/spans/<finder>`) or use no hint; `--hint gold` is the dev-only upper bound (row 4), and `run_zero_shot.py` refuses it on any sentence without a gold span, such as blind test data. Before a submission, check that `hint` is `pred` or `none` in `results/preds/<variant>/run_config.json`.
 - Never submit a file that the validator has not accepted.
+
+## Design choices
+M1's choices (model, prompt, learning rate, epochs, threshold, split, lexicon rules) and the evidence for each: `docs/m1_design_choices.md`.
 
 ## Seeds and splits
 - Seeds for trained or sampled runs: 11, 22, 33 (`configs/seeds.yaml`).
@@ -105,7 +110,8 @@ Every external model, dataset, library and piece of code is listed here and cite
 - M1 generator: `Qwen/Qwen2.5-7B-Instruct` (Hugging Face, revision `a09a35458c702b33eeacc393d103063234e8bc28`, pinned in `configs/config.yaml`), 4-bit NF4 via bitsandbytes, greedy decoding. Other models can be passed with `--model`.
 - M1 idiom finder: `xlm-roberta-base` (Hugging Face, revision `e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, pinned in `configs/config.yaml`), fine-tuned for token classification by `scripts/find_spans.py`.
 - Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased` (revision `3f076fdb1ab68d5b2880cb87a0886f315b8146f8`; loaded by the official `evaluate.py`, which does not pin it), spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
-- TODO (M2, M3, M4, M1): add each model with its exact name and revision, and each library.
+- M1 libraries (exact versions in `requirements.txt`, from `results/pip_freeze.txt`): PyTorch 2.11.0, Transformers 5.20.2, bitsandbytes 0.50.2, Accelerate 1.15.0, bert-score 0.3.13, spaCy 3.8.16, json-spec 0.12.0, diversutils (commit fe5936a), regex, NumPy, pandas, PyYAML.
+- TODO (M2, M3, M4): add each model with its exact name and revision, and each library.
 
 ## AI-assistant use
 - M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, and `run_all.sh` . M1 reviewed the code, changed models used and code partitions according to observations, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.

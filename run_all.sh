@@ -3,8 +3,10 @@
 #
 #   bash run_all.sh            full run (GPU needed from the "GPU steps" section on)
 #   bash run_all.sh --smoke    quick end-to-end check, no GPU, a few minutes: data, dev split,
-#                              lexicon baseline, a dry run of the generator (copies the input)
-#                              scored by the official evaluator. Writes nothing to results/log.csv.
+#                              lexicon baseline, and 5 sentences per language (all 13) through the
+#                              generator in dry mode (copies the input; no model is downloaded, so
+#                              it runs without a GPU) and the official format check + evaluator.
+#                              Writes nothing to results/log.csv.
 #
 # Environment: on Kaggle the setup is scripts/kaggle_setup.sh; elsewhere a .venv is created.
 #   SKIP_SETUP=1   use the current Python environment as it is
@@ -45,11 +47,11 @@ step "M1 data: download (pinned in results/data_commit.txt), check, dev split, d
 "$PY" scripts/find_spans.py --check-data        # gold spans mapped onto the plain sentences
 
 if [ "$SMOKE" = "1" ]; then
-  step "SMOKE: lexicon baseline (row c) on two languages"
-  "$PY" scripts/lexicon_baseline.py --langs FR SV --no-log
-  step "SMOKE: generator dry run (copies the input, so every sentence must score 0) + official scorer"
-  "$PY" scripts/run_zero_shot.py --dry --prompt v2 --variant smoke_dry --langs FR SV --limit 5
-  "$PY" scripts/score_dev.py --variant smoke_dry --langs FR SV --no-log "${EVAL_ARG[@]}"
+  step "SMOKE: lexicon baseline (row c), all 13 languages"
+  "$PY" scripts/lexicon_baseline.py --no-log
+  step "SMOKE: 5 sentences per language through the generator (dry: copies the input, so every sentence must score 0) + official scorer"
+  "$PY" scripts/run_zero_shot.py --dry --prompt v2 --variant smoke_dry --limit 5
+  "$PY" scripts/score_dev.py --variant smoke_dry --no-log "${EVAL_ARG[@]}"
   rm -rf results/preds/smoke_dry
   step "SMOKE OK"
   exit 0

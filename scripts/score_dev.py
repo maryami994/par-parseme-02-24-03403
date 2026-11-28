@@ -6,11 +6,17 @@ Logs auto_bertscore and zero_rate per language to results/log.csv, prints the ma
 Why the gold is cut: evaluate.py merges gold and predictions by source_sent_id and then reads
 item["prediction"] for EVERY gold sentence, so a gold sentence with no prediction crashes it
 (KeyError: 'prediction'). We therefore score only the predicted sentences, against a gold file cut
-to exactly those ids, and say so when the run is partial (e.g. --limit)."""
+to exactly those ids, and say so when the run is partial (e.g. --limit).
+
+Format check first: every prediction file is validated against the official schema
+(tools/test.system.schema.json) with the json-spec CLI, exactly as tools/evaluate-system.sh does on
+Codabench. A file that fails is not scored. If the CLI is not installed (pip install "json-spec[cli]"),
+a built-in check of the same schema is used and the output says so."""
 import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -34,6 +40,31 @@ def load(path):
         return json.load(f)
 
 
+SCHEMA = os.path.join(os.path.dirname(evaluator), "test.system.schema.json")
+if not os.path.exists(SCHEMA):
+    SCHEMA = os.path.join(ROOT, cfg["data_dir"], "tools", "test.system.schema.json")
+
+
+def validate(path):
+    """(ok, checker, message). Official schema via the json-spec CLI; built-in check of the same schema
+    (array of objects with string source_sent_id and string prediction, both required) otherwise."""
+    cli = shutil.which("json")
+    if cli and os.path.exists(SCHEMA):
+        r = subprocess.run([cli, "validate", "--schema-file", SCHEMA, "--document-file", path],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return r.returncode == 0, "official schema (json-spec)", (r.stderr or r.stdout).strip()[-300:]
+    try:
+        data = load(path)
+    except Exception as e:  # noqa: BLE001
+        return False, "built-in schema check", f"not valid JSON: {e}"
+    if not isinstance(data, list):
+        return False, "built-in schema check", "top level is not an array"
+    for i, x in enumerate(data):
+        if not isinstance(x, dict) or not all(isinstance(x.get(k), str) for k in ("source_sent_id", "prediction")):
+            return False, "built-in schema check", f"record {i} needs string 'source_sent_id' and 'prediction': {str(x)[:120]}"
+    return True, "built-in schema check (json-spec CLI not installed)", ""
+
+
 def show(label, s, n=1500):
     s = s or ""
     if len(s) > 2 * n:
@@ -50,6 +81,13 @@ for lang in a.langs or cfg["languages"]:
         failed.append(lang)
         continue
 
+    ok, checker, msg = validate(pred_p)
+    if not ok:
+        print(f"{lang} format check FAILED ({checker}): {msg}")
+        failed.append(lang)
+        continue
+    if lang == (a.langs or cfg["languages"])[0]:
+        print(f"format check: {checker}")
     gold, pred = load(gold_p), load(pred_p)
     pred_ids = [str(p["source_sent_id"]) for p in pred]
     gold_by_id = {str(g["source_sent_id"]): g for g in gold}
