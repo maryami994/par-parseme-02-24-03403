@@ -1,0 +1,20 @@
+{
+ "name": "xlmr_base_s22",
+ "model": "xlm-roberta-base",
+ "langs": null,
+ "epochs": 10,
+ "lr": 3e-05,
+ "batch": 16,
+ "pos_weight": 3.0,
+ "threshold": 0.5,
+ "seed": 22,
+ "member": "M1",
+ "no_log": false,
+ "save": false,
+ "load": null,
+ "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+ "train_on": "train",
+ "predict_split": null,
+ "check_data": false,
+ "n_train": 1286
+}
