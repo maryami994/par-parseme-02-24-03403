@@ -6,6 +6,7 @@ Usage:  python scripts/run_zero_shot.py --variant 1_zero_shot [--langs FR PT] [-
 import argparse
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -44,8 +45,11 @@ if not a.dry:
 
 
 def clean(s):
-    s = s.strip().split("\n")[0].strip()
-    return s.strip('"“”«»').strip()
+    """Keep the first non-empty line, drop an answer prefix and surrounding quotes."""
+    lines = [ln.strip() for ln in s.strip().split("\n") if ln.strip()]
+    s = lines[0] if lines else ""
+    s = re.sub(r"^(rewritten sentence|sentence|output|answer)\s*:\s*", "", s, flags=re.I)
+    return s.strip('"“”«»„').strip()
 
 
 def generate(texts, lang):
@@ -76,3 +80,6 @@ for lang in langs:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(preds, f, ensure_ascii=False, indent=1)
     print(lang, len(preds), "predictions ->", path)
+    for r, p_ in list(zip(dev, preds))[:3]:      # eyeball check: does the idiom disappear?
+        print("   IN :", r["text"])
+        print("   OUT:", p_["prediction"])

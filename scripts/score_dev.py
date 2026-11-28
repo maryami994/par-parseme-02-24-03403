@@ -1,42 +1,99 @@
 """Score one variant on the dev split with the OFFICIAL evaluate.py and log it.
-Usage: python scripts/score_dev.py --variant 1_zero_shot [--langs FR PT]
+Usage: python scripts/score_dev.py --variant 1_zero_shot [--langs FR PT] [--no-log]
 Reads results/preds/<variant>/<LANG>/test.system.json and results/gold_dev/<LANG>/test.json.
-Logs auto_bertscore and zero_rate per language to results/log.csv, prints the macro-average."""
+Logs auto_bertscore and zero_rate per language to results/log.csv, prints the macro-average.
+
+Why the gold is cut: evaluate.py merges gold and predictions by source_sent_id and then reads
+item["prediction"] for EVERY gold sentence, so a gold sentence with no prediction crashes it
+(KeyError: 'prediction'). We therefore score only the predicted sentences, against a gold file cut
+to exactly those ids, and say so when the run is partial (e.g. --limit)."""
 import argparse
+import json
 import os
 import re
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from src.common import load_cfg, log_result  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--variant", required=True)
 ap.add_argument("--langs", nargs="*")
 ap.add_argument("--member", default="M1")
+ap.add_argument("--no-log", action="store_true", help="print scores but do not write results/log.csv")
+ap.add_argument("--evaluator", help="path to evaluate.py (default: the official one in data_dir/tools)")
 a = ap.parse_args()
 cfg = load_cfg()
-tools = os.path.join(cfg["data_dir"], "tools")
-scores = {}
+evaluator = os.path.abspath(a.evaluator or os.path.join(cfg["data_dir"], "tools", "evaluate.py"))
+
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def show(label, s, n=1500):
+    s = s or ""
+    if len(s) > 2 * n:
+        s = s[:n] + "\n   [...]\n" + s[-n:]
+    print(f"   --- {label} ---\n{s}")
+
+
+scores, failed = {}, []
 for lang in a.langs or cfg["languages"]:
-    gold = os.path.abspath(f"results/gold_dev/{lang}/test.json")
-    pred = os.path.abspath(f"results/preds/{a.variant}/{lang}/test.system.json")
-    if not (os.path.exists(gold) and os.path.exists(pred)):
-        print(lang, "missing gold or prediction, skipped")
+    gold_p = os.path.join(ROOT, f"results/gold_dev/{lang}/test.json")
+    pred_p = os.path.join(ROOT, f"results/preds/{a.variant}/{lang}/test.system.json")
+    if not (os.path.exists(gold_p) and os.path.exists(pred_p)):
+        print(lang, "missing gold or prediction file, skipped")
+        failed.append(lang)
         continue
-    cmd = [sys.executable, "evaluate.py"] + (["--is_JA"] if lang == "JA" else []) + [gold, pred]
-    r = subprocess.run(cmd, cwd=tools, capture_output=True, text=True, encoding="utf-8")
-    m = re.search(r"Average f-bertscore.*?:\s*([\d.]+)", r.stdout)
+
+    gold, pred = load(gold_p), load(pred_p)
+    pred_ids = [str(p["source_sent_id"]) for p in pred]
+    gold_by_id = {str(g["source_sent_id"]): g for g in gold}
+    unknown = [i for i in pred_ids if i not in gold_by_id]
+    dupes = len(pred_ids) - len(set(pred_ids))
+    if unknown or dupes or any("prediction" not in p for p in pred):
+        print(f"{lang} bad prediction file: {len(unknown)} ids not in dev gold, {dupes} duplicate ids"
+              f"{', some records lack a prediction key' if any('prediction' not in p for p in pred) else ''}")
+        failed.append(lang)
+        continue
+    if len(pred_ids) < len(gold):
+        print(f"{lang} NOTE partial run: scoring {len(pred_ids)} of {len(gold)} dev sentences")
+
+    # Gold cut to the predicted sentences, in prediction order. Kept next to the predictions.
+    cut_p = os.path.join(os.path.dirname(pred_p), "gold_cut.json")
+    with open(cut_p, "w", encoding="utf-8") as f:
+        json.dump([gold_by_id[i] for i in pred_ids], f, ensure_ascii=False, indent=1)
+
+    cmd = [sys.executable, evaluator] + (["--is_JA"] if lang == "JA" else []) + [cut_p, pred_p]
+    r = subprocess.run(cmd, cwd=os.path.dirname(evaluator), capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    m = re.search(r"Average f-bertscore for the current system:\s*([\d.]+)", r.stdout)
     n = re.search(r"Number of evaluated elements:\s*(\d+)", r.stdout)
-    z = re.search(r"0 score \(MWE not deleted\):\s*(\d+)", r.stdout)
+    z = re.search(r"Number of elements with a 0 score \(MWE not deleted\):\s*(\d+)", r.stdout)
     if r.returncode != 0 or not (m and n and z):
-        print(lang, "evaluate.py failed:\n", r.stdout[-800:], r.stderr[-800:])
+        print(f"{lang} evaluate.py failed (exit code {r.returncode})")
+        show("stdout", r.stdout)
+        show("stderr", r.stderr)
+        failed.append(lang)
         continue
-    auto, zero = float(m.group(1)), int(z.group(1)) / int(n.group(1))
+
+    with open(os.path.join(os.path.dirname(pred_p), "results.txt"), "w", encoding="utf-8") as f:
+        f.write(r.stdout)
+    # "evaluated elements" counts only sentences whose idiom was removed; the zeros are the rest.
+    total = int(n.group(1)) + int(z.group(1))
+    auto, zero = float(m.group(1)), int(z.group(1)) / total
     scores[lang] = auto
-    log_result(a.member, a.variant, lang, 0, "dev", "auto_bertscore", round(auto, 2))
-    log_result(a.member, a.variant, lang, 0, "dev", "zero_rate", round(zero, 3))
-    print(f"{lang}: auto={auto:.2f} zero_rate={zero:.2f} n={n.group(1)}")
+    if not a.no_log:
+        log_result(a.member, a.variant, lang, 0, "dev", "auto_bertscore", round(auto, 2))
+        log_result(a.member, a.variant, lang, 0, "dev", "zero_rate", round(zero, 3))
+    print(f"{lang}: auto={auto:.2f} zero_rate={zero:.2f} n={total}")
+
 if scores:
-    print(f"macro auto over {len(scores)} languages: {sum(scores.values())/len(scores):.2f}")
+    print(f"macro auto over {len(scores)} languages: {sum(scores.values()) / len(scores):.2f}")
+if failed:
+    print("FAILED or skipped:", " ".join(failed))
+    sys.exit(1)
