@@ -1,0 +1,18 @@
+# Light packages (enough for data loading, dev split and baselines scoring)
+pyyaml
+numpy
+pandas
+sacrebleu
+tqdm
+scikit-learn
+# Model packages (needed by M2, M3, M4 and the idiom finder; GPU recommended)
+torch
+transformers
+accelerate
+peft
+bitsandbytes
+sentence-transformers
+datasets
+# TODO (M1): after the first successful full run, replace every line above with
+# the exact version you tested, for example "transformers==4.46.0".
+# Get versions with: pip freeze

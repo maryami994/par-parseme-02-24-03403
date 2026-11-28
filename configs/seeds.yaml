@@ -1,0 +1,2 @@
+split_seed: 4417      # used only to cut the dev split
+seeds: [11, 22, 33]   # used for every trained or sampled experiment

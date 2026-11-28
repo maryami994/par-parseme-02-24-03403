@@ -1,0 +1,16 @@
+# Paths and shared settings. Everyone reads this file through src/common.py.
+data_dir: "data/sharedtask-data/par-parseme"   # created by scripts/get_data.py
+
+# Keys of the normalized records produced by src/data.py. Leave them as they are.
+text_key: "text"            # the PLAIN sentence (raw_text). This is the only input a system may use.
+idiom_key: "idiom"          # gold idiom span, training data only
+paraphrase_key: "paraphrase"  # minimal paraphrase if present, otherwise creative
+
+languages: [FR, KA, EL, HE, JA, LV, FA, PL, PT, RO, SL, SV, UK]   # training and test
+test_only_languages: [EN, IT]                                       # no training data
+dev_fraction: 0.2
+
+# Placeholders for M2, M3 and M4. Each owner decides, justifies and edits their own line.
+model_name: "Qwen/Qwen2.5-7B-Instruct"                 # placeholder, M2 decides
+encoder_name: "sentence-transformers/LaBSE"            # placeholder, M4 decides
+max_new_tokens: 96
