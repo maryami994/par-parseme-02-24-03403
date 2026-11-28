@@ -1,0 +1,62 @@
+[
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s11688",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s11463",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-test.conllu test-s1222",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s4571",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s9457",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s9006",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s8539",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s7738",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-dev.conllu dev-s1440",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s10545",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-train.conllu train-s6672",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-dev.conllu dev-s1151",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-test.conllu test-s719",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-test.conllu test-s277",
+  "expression": null
+ },
+ {
+  "source_sent_id": "http://hdl.handle.net/11234/1-5901 UD_Polish-PDB/pl_pdb-ud-dev.conllu dev-s941",
+  "expression": null
+ }
+]

@@ -1,15 +1,85 @@
 #!/usr/bin/env bash
 # Runs everything from raw data to results. It grows as members add their pieces.
-set -e
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/get_data.py            # M1: data + exact data version in results/data_commit.txt
-python scripts/check_data.py          # M1: confirms the loader reads the real files
-python scripts/make_dev_split.py      # M1: dev split
-# TODO (M1): python scripts/run_baselines.py
-# TODO (M1): python src/idiom_finder.py --split dev
+#
+#   bash run_all.sh            full run (GPU needed from the "GPU steps" section on)
+#   bash run_all.sh --smoke    quick end-to-end check, no GPU, a few minutes: data, dev split,
+#                              lexicon baseline, a dry run of the generator (copies the input)
+#                              scored by the official evaluator. Writes nothing to results/log.csv.
+#
+# Environment: on Kaggle the setup is scripts/kaggle_setup.sh; elsewhere a .venv is created.
+#   SKIP_SETUP=1   use the current Python environment as it is
+#   PYTHON=...     interpreter to use (default: python, or python3 if python is missing)
+#   EVALUATOR=...  path to another evaluate.py (testing only; default: the official one)
+set -euo pipefail
+cd "$(dirname "$0")"
+
+SMOKE=0
+[ "${1:-}" = "--smoke" ] && SMOKE=1
+PY=${PYTHON:-$(command -v python >/dev/null 2>&1 && echo python || echo python3)}
+EVAL_ARG=()
+[ -n "${EVALUATOR:-}" ] && EVAL_ARG=(--evaluator "$EVALUATOR")
+step() { echo; echo "=== $*"; }
+
+# ---------------------------------------------------------------- setup
+if [ "${SKIP_SETUP:-0}" != "1" ]; then
+  if [ -d /kaggle ]; then
+    step "Kaggle setup"
+    bash scripts/kaggle_setup.sh                   # deps, data, dev split, dev gold
+  else
+    step "Local setup"
+    [ -d .venv ] || "$PY" -m venv .venv
+    # shellcheck disable=SC1091
+    source .venv/bin/activate 2>/dev/null || source .venv/Scripts/activate
+    PY=python
+    pip install -q -r requirements.txt
+    "$PY" -m spacy download ja_core_news_sm      # evaluate.py loads it at import time
+  fi
+fi
+
+# ---------------------------------------------------------------- M1: data (CPU)
+step "M1 data: download (pinned in results/data_commit.txt), check, dev split, dev gold"
+"$PY" scripts/get_data.py
+"$PY" scripts/check_data.py
+"$PY" scripts/make_dev_split.py
+"$PY" scripts/make_dev_gold.py
+"$PY" scripts/find_spans.py --check-data        # gold spans mapped onto the plain sentences
+
+if [ "$SMOKE" = "1" ]; then
+  step "SMOKE: lexicon baseline (row c) on two languages"
+  "$PY" scripts/lexicon_baseline.py --langs FR SV --no-log
+  step "SMOKE: generator dry run (copies the input, so every sentence must score 0) + official scorer"
+  "$PY" scripts/run_zero_shot.py --dry --prompt v2 --variant smoke_dry --langs FR SV --limit 5
+  "$PY" scripts/score_dev.py --variant smoke_dry --langs FR SV --no-log "${EVAL_ARG[@]}"
+  rm -rf results/preds/smoke_dry
+  step "SMOKE OK"
+  exit 0
+fi
+
+# ---------------------------------------------------------------- M1: CPU rows
+step "Row 0: organizers' baseline re-scored on dev"
+"$PY" scripts/score_dev.py --variant 0_organizer_baseline "${EVAL_ARG[@]}"
+step "Row c: lexicon baseline"
+"$PY" scripts/lexicon_baseline.py
+"$PY" scripts/score_dev.py --variant c_lexicon "${EVAL_ARG[@]}"
+
+# ---------------------------------------------------------------- M1: GPU steps
+step "Row 1: zero-shot Qwen2.5-7B-Instruct, prompt v2, no hint"
+"$PY" scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2
+"$PY" scripts/score_dev.py --variant 2_zs_prompt_v2 "${EVAL_ARG[@]}"
+step "Idiom finder: XLM-RoBERTa token tagger (span F1 on dev)"
+"$PY" scripts/find_spans.py --name xlmr_base
+step "Row 3: generator + predicted expression"
+"$PY" scripts/run_zero_shot.py --variant 3_v2_predhint --prompt v2 --retry --hint pred --hint-dir results/spans/xlmr_base
+"$PY" scripts/score_dev.py --variant 3_v2_predhint "${EVAL_ARG[@]}"
+step "Row 4: generator + gold expression (upper bound, dev only)"
+"$PY" scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold
+"$PY" scripts/score_dev.py --variant 8_v2_goldhint "${EVAL_ARG[@]}"
+step "M1 error analysis sheets (results/error_analysis/)"
+"$PY" scripts/export_error_analysis.py
+
+# ---------------------------------------------------------------- other members
 # TODO (M2): python src/generate.py --variant fewshot
 # TODO (M3): python src/finetune.py --mode pooled
 # TODO (M4): python src/filter_rerank.py --n 8
 # TODO (all): python src/pipeline.py --split dev
+step "Done. Every number is in results/log.csv"

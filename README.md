@@ -24,26 +24,67 @@ pip install -r requirements.txt
 - Extra data for the idiom finder: PARSEME 2.0 subtask 1 corpus, http://hdl.handle.net/11372/LRT-6123 (organizers confirmed train, dev and test subsets may be used).
 - Command: `python scripts/get_data.py` (downloads only the `par-parseme` folder, saves the exact data version in `results/data_commit.txt`).
 - Check the loader: `python scripts/check_data.py`. The table must show records and idioms for all 13 languages.
-- Licence: TODO (M1): copy the licence statement from the data repository.
+- Licence: the `par-parseme` folder of the data repository contains no licence file (checked 28 Nov 2026, data commit in `results/data_commit.txt`); the sentences come mostly from the PARSEME 2.0 corpus (http://hdl.handle.net/11372/LRT-6123), which states its own licences per language. TODO (M1): confirm the licence of the Par-PARSEME paraphrases on the participants' mailing list.
 - Rule: a system reads only the plain sentence (`raw_text`). The tagged `text` field and the gold idiom are used for training and scoring only.
+
+## Task facts (M1, checked 28 Nov 2026)
+Checked against the data repository (data commit in `results/data_commit.txt`), the task page (https://unidive.lisn.upsaclay.fr/doku.php?id=other-events:par-parseme, read 28 Nov 2026) and our own runs.
+
+| Question | Answer | Source |
+| --- | --- | --- |
+| Training data | Released for 13 languages: EL, FA, FR, HE, JA, KA, LV, PL, PT, RO, SL, SV, UK. 1601 sentences in the repository (66 to 150 per language; the task page says 1,742 source sentences, but its own type counts, 707 + 744 + 150, also sum to 1601). EN and IT are test-only (no training data). | `scripts/check_data.py`, task page |
+| Test data | About 100 sentences per language for the 13 languages plus EN and IT, released **early January 2027** as `<LANG>/test.blind.json` (only `sent_id` and `raw_text`). At most 50% of the test idioms per language were seen in the training data, so the idiom finder must work on unseen idioms. | task page |
+| Fields | `id`, `text` (sentence with the idiom tagged as `[[...]]`), `source_sent_id`, `raw_text` (plain sentence), `MWE_type` (NID 744, VID 707, AdjID 150), `label` (`"Creative: ..."` and `"Minimal: ..."` paraphrases). `train.blind.json` shows the test input: only `source_sent_id` and `raw_text`. | data README, `src/data.py` |
+| Official metric | MWE-gated BERTScore (`bert-base-multilingual-cased`): 0 if no component of the idiom was removed, otherwise the best BERTScore against the two gold paraphrases. Diversity of novel words (entropy, variety, balance) is reported too. The final ranking uses the **manual** cross-language macro-average (idiom sense counted twice, plus sentence sense and grammaticality), which is not shown on Codabench. | data README, `tools/evaluate.py` |
+| Gate detail | The gate compares whole space-separated tokens. In "l'Académie militaire" the token is "l'Académie", so replacing only "Académie" does **not** pass; changing "militaire" does. | `tools/evaluate.py`, `has_mwe_been_deleted()` |
+| Evaluator command | `python evaluate.py gold.json pred.json` (add `--is_JA` for Japanese), run inside `tools/`. Needs `bert-score`, `spacy` + `ja_core_news_sm`, `regex` and `diversutils` (`pip install git+https://github.com/estevelouis/WG4`). Format check: `json validate` from `json-spec[cli]`. | `scripts/kaggle_setup.sh` |
+| Organizers' baseline | RACAI's LLM baseline (https://github.com/racai-ai/mwe_baseline): a generic, not fine-tuned model with simple prompts, run on the training sentences. The task page says **gpt-oss-20b** through a local Ollama; the baseline CSV columns say `baseline-gpt-oss-120b` (we follow the task page and note the mismatch). Its CSV scores average 71.23 over the 13 languages, but they do **not** match the current `evaluate.py` (4 of 19 FR dev sentences disagree), so we compare against the organizers' predictions re-scored with `evaluate.py` on our dev split (FR: 62.32). | task page, `results/log.csv` |
+| External models, APIs, extra data | Commercial API LLMs (GPT, Claude, Gemini) are **discouraged, not forbidden**; the organizers ask for models that run locally with public weights and code (fully open models preferred). We use open-weight models run locally. Extra data: the PARSEME 2.0 corpus (17 languages, about 5 million tokens, over 140,000 annotated MWEs), including its dev and test sets, may be used for training; a baseline MWE identification system trained on it is also provided. | task page |
+| Submissions | On Codabench (PARSEME space); the submission link is not published yet. One paraphrase per source sentence; covering only some languages is allowed. The number of allowed submissions is not announced yet (the data README says there is a limit per system). | task page, data README |
+| Registration | Expression-of-interest form done (`proof/Registeration.png`); participants' mailing list joined (https://groups.google.com/g/par-parseme-semeval-2025). Still to do: create the Codabench team with the course code in its name once the organizers publish the link, and save a screenshot in `proof/`. | task page, `proof/` |
+| Deadlines | Course project: **12 December 2026** (confirmed). SemEval: evaluation 10 to 31 January 2027 (possibly 22 January), paper February 2027, workshop 18–19 August 2027 (ACL 2027, Kyoto). The test data arrive after the course deadline, so the leaderboard result cannot be part of the 12 December submission. | instructor, task page |
+
+## For teammates: data, dev split and scoring (M1)
+Everything below runs on a laptop without a GPU, except the model runs.
+```bash
+python scripts/get_data.py          # data, pinned to the commit in results/data_commit.txt
+python scripts/make_dev_split.py    # data/splits/<LANG>.train.json and <LANG>.dev.json (seed 4417)
+python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers' baseline on the same sentences
+```
+- **Load data in your code:** `from src.data import load_language`. Each record has `text` (the plain sentence, the only system input), `idiom` and `idiom_spans` (gold, training only), `minimal`, `creative`, `mwe_type` and `raw` (the original row). The split files `data/splits/<LANG>.<train|dev>.json` hold the same records.
+- **Write predictions** as `results/preds/<variant>/<LANG>/test.system.json`, a list of `{"source_sent_id": ..., "prediction": ...}` for the dev sentences of that language.
+- **Score and log:** `python scripts/score_dev.py --variant <variant> [--langs FR PT]`. It runs the official `evaluate.py`, checks the ids, prints each language and the macro-average, and appends `auto_bertscore` and `zero_rate` rows to `results/log.csv`. Partial runs are fine: only the predicted sentences are scored.
+- **Few-shot examples and training data** come from `data/splits/<LANG>.train.json` only, never from dev.
+- **Kaggle:** `!git clone -b baseline-dev <repo>`, `%cd` into it, then `!bash scripts/kaggle_setup.sh` (installs the scorer's dependencies, gets the data, makes the splits and the dev gold).
+- **Expressions predicted by the idiom finder** are in `results/spans/<name>/<LANG>/expressions.json` (`{"source_sent_id", "expression"}`), the input of `run_zero_shot.py --hint pred --hint-dir results/spans/<name>`.
 
 ## Reproduce main results
 ```bash
-bash run_all.sh
+bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes, writes nothing to the log
+bash run_all.sh           # full run; the GPU steps (rows 1, 3, 4 and the finder) take about 1 h on a Kaggle T4
 ```
-Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/*.json`. TODO (all): add runtime once the full pipeline exists.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. TODO (all): add runtime once the full pipeline exists.
+
+M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
 One command per table row of the paper. TODO (each member): add your rows.
 
 | Row | Variant | Command | Owner |
 | --- | --- | --- | --- |
-| 0 | Organizers' baseline | read from `baseline-results` in the data repo (see scripts/eval_official.sh) | M1 |
-| 1 | Zero-shot LLM, no hint | TODO | M1 |
+| 0 | Organizers' baseline, re-scored on dev | `python scripts/score_dev.py --variant 0_organizer_baseline` | M1 |
+| 1 | Zero-shot LLM, no hint (Qwen2.5-7B-Instruct, 4-bit, prompt v2) | `python scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2` then `python scripts/score_dev.py --variant 2_zs_prompt_v2` | M1 |
+| 3 | Zero-shot LLM + expression predicted by the idiom finder | `python scripts/find_spans.py --name xlmr_base`, then `python scripts/run_zero_shot.py --variant 3_v2_predhint --prompt v2 --retry --hint pred --hint-dir results/spans/xlmr_base` and `score_dev.py` | M1 |
+| 4 | Zero-shot LLM + gold expression (upper bound, dev only) | `python scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold` then `score_dev.py` | M1 |
+| finder | Idiom finder span F1 and exact match on dev | `python scripts/find_spans.py --name xlmr_base` (logs `span_f1`, `span_exact`) | M1 |
+| c | Lexicon baseline (no neural model): training idioms matched in the sentence, learned minimal edit or deletion | `python scripts/lexicon_baseline.py` (logs finder_lexicon `span_f1`, `span_exact`, `coverage`), then `python scripts/score_dev.py --variant c_lexicon` | M1 |
+
+Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
 
 ## Official checks
-Validator and evaluator: `bash scripts/eval_official.sh <predictions file>`. TODO (M1): fill in the commands from the data README.
-Never submit a file that the validator has not accepted.
+- One language, any gold and prediction file: `bash scripts/eval_official.sh <LANG> <gold.json> <predictions.json>` (format check with the official schema, then `evaluate.py`).
+- Dev split, all languages, logged: `python scripts/score_dev.py --variant <variant>`.
+- Never submit a file that the validator has not accepted.
 
 ## Seeds and splits
 - Seeds for trained or sampled runs: 11, 22, 33 (`configs/seeds.yaml`).
@@ -53,18 +94,24 @@ Never submit a file that the validator has not accepted.
 ## Models and citations
 Every external model, dataset, library and piece of code is listed here and cited in the paper.
 - PARSEME 2.0 and Par-PARSEME data and task: Scholivet et al. (2026), PARSEME shared task 2.0 overview, MWE 2026 workshop.
-- Organizers' baseline: https://github.com/racai-ai/mwe_baseline (gpt-oss-20b through Ollama).
+- Organizers' baseline: https://github.com/racai-ai/mwe_baseline (gpt-oss-20b through a local Ollama according to the task page; the baseline CSV names gpt-oss-120b, see Task facts).
+- M1 generator: `Qwen/Qwen2.5-7B-Instruct` (Hugging Face), 4-bit NF4 via bitsandbytes, greedy decoding. Other models can be passed with `--model`.
+- M1 idiom finder: `xlm-roberta-base` (Hugging Face), fine-tuned for token classification by `scripts/find_spans.py`.
+- Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased`, spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
 - TODO (M2, M3, M4, M1): add each model with its exact name and revision, and each library.
 
 ## AI-assistant use
-TODO (everyone): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
+- M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, `run_all.sh`, the notebook `notebooks/m1_baselines.ipynb` and the M1 parts of this README. M1 reviewed the code, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.
+- M1 quality check: the 20-sentence judgement in `results/error_analysis/m1_rating_sample_llm.csv` was rated by Claude Opus 5.5 (an LLM, not a native speaker), because no team member reads these languages. It is reported as an LLM-assisted judgement, not as a manual evaluation.
+
+TODO (everyone else): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
 
 ## Contribution table
 Experiments only.
 
 | Member | Code and experiments owned | Paper rows |
 | --- | --- | --- |
-| M1 | TODO: baselines, idiom finder variants, hint ablation | 0, 1, 3, 4 |
+| M1 | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
 | M2 | TODO: prompted generator variants | 2, 3 |
 | M3 | TODO: LoRA fine-tuning variants | 5 |
 | M4 | TODO: filter, repair, reranker, diversity | 6, 7, 8 |
