@@ -92,7 +92,7 @@ One command per table row of the paper. M1's rows are complete. TODO (M3, M4): a
 
 Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`.
 
-Prompt files: `configs/prompts/v2_en.json` (copy of the English prompt in the script) and `v2_target.json` (read by `--instr target`). M2 error analysis: `python scripts/export_error_analysis_m2.py`. M2 choices: `docs/m2_design_choices.md`.
+Prompt files: `configs/prompts/v2_en.json` (read by `--prompt v2`) and `v2_target.json` (read by `--instr target`). M2 error analysis: `python scripts/export_error_analysis_m2.py`. M2 choices: `docs/m2_design_choices.md`.
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
 
