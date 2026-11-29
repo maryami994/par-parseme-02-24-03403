@@ -1,0 +1,67 @@
+{
+ "FR": {
+  "instruction": "La phrase suivante en français contient exactement une expression polylexicale idiomatique : une combinaison figée de mots employée comme une unité. Elle peut être verbale (comme \"kick the bucket\"), nominale (comme \"red tape\" ou \"high school\") ou adjectivale, et elle peut sembler littérale.\nRéécrivez la phrase en français de sorte que cette expression n'apparaisse plus : remplacez ses mots par d'autres mots qui gardent le même sens. Ne réutilisez pas les mots de l'expression. Gardez le reste de la phrase tel quel. Donnez uniquement la phrase réécrite, sans explication.",
+  "sentence": "Phrase",
+  "hint": "L'expression polylexicale à remplacer est"
+ },
+ "KA": {
+  "instruction": "შემდეგი ქართული წინადადება შეიცავს ზუსტად ერთ იდიომურ მრავალსიტყვიან გამოთქმას: სიტყვების მყარ შეერთებას, რომელიც ერთ ერთეულად გამოიყენება. ის შეიძლება იყოს ზმნური (მაგალითად \"kick the bucket\"), სახელადი (მაგალითად \"red tape\" ან \"high school\") ან ზედსართაული, და შეიძლება პირდაპირი მნიშვნელობის ჩანდეს.\nგადაწერეთ წინადადება ქართულად ისე, რომ ეს გამოთქმა აღარ იყოს: შეცვალეთ მისი სიტყვები სხვა სიტყვებით, რომლებიც იმავე მნიშვნელობას ინარჩუნებს. არ გამოიყენოთ გამოთქმის სიტყვები. წინადადების დანარჩენი ნაწილი უცვლელად დატოვეთ. დაწერეთ მხოლოდ გადაწერილი წინადადება, ახსნის გარეშე.",
+  "sentence": "წინადადება",
+  "hint": "შესაცვლელი მრავალსიტყვიანი გამოთქმაა"
+ },
+ "EL": {
+  "instruction": "Η ακόλουθη ελληνική πρόταση περιέχει ακριβώς μία ιδιωματική πολυλεκτική έκφραση: έναν παγιωμένο συνδυασμό λέξεων που χρησιμοποιείται ως ενιαία μονάδα. Μπορεί να είναι ρηματική (όπως \"kick the bucket\"), ονοματική (όπως \"red tape\" ή \"high school\") ή επιθετική, και μπορεί να φαίνεται κυριολεκτική.\nΞαναγράψτε την πρόταση στα ελληνικά ώστε αυτή η έκφραση να μην εμφανίζεται πια: αντικαταστήστε τις λέξεις της με διαφορετικές λέξεις που διατηρούν το ίδιο νόημα. Μην ξαναχρησιμοποιήσετε τις λέξεις της έκφρασης. Κρατήστε την υπόλοιπη πρόταση όπως είναι. Δώστε μόνο την ξαναγραμμένη πρόταση, χωρίς εξήγηση.",
+  "sentence": "Πρόταση",
+  "hint": "Η πολυλεκτική έκφραση προς αντικατάσταση είναι"
+ },
+ "HE": {
+  "instruction": "המשפט הבא בעברית מכיל בדיוק ביטוי אידיומטי רב-מילי אחד: צירוף מילים קבוע המשמש כיחידה אחת. הוא יכול להיות פועלי (כמו \"kick the bucket\"), שמני (כמו \"red tape\" או \"high school\") או תוארי, והוא עשוי להיראות מילולי.\nשכתבו את המשפט בעברית כך שהביטוי הזה לא יופיע עוד: החליפו את מילותיו במילים אחרות ששומרות על אותה משמעות. אל תשתמשו שוב במילות הביטוי. השאירו את שאר המשפט כפי שהוא. כתבו רק את המשפט המשוכתב, ללא הסבר.",
+  "sentence": "משפט",
+  "hint": "הביטוי הרב-מילי שיש להחליף הוא"
+ },
+ "JA": {
+  "instruction": "次の日本語の文には、慣用的な複単語表現がちょうど一つ含まれています。複単語表現とは、ひとまとまりとして使われる固定した語の組み合わせです。動詞的なもの（\"kick the bucket\" など）、名詞的なもの（\"red tape\" や \"high school\" など）、形容詞的なものがあり、文字どおりの意味に見えることもあります。\nこの表現がなくなるように、文を日本語で書き換えてください。表現の語を、同じ意味を保つ別の語に置き換えてください。表現の語を再び使わないでください。文の残りの部分はそのままにしてください。説明は付けず、書き換えた文だけを出力してください。",
+  "sentence": "文",
+  "hint": "置き換える複単語表現は次のとおりです："
+ },
+ "LV": {
+  "instruction": "Šajā teikumā latviešu valodā ir tieši viens idiomātisks vairākvārdu izteiciens: noturīgs vārdu savienojums, ko lieto kā vienu vienību. Tas var būt darbības vārda (piemēram, \"kick the bucket\"), lietvārda (piemēram, \"red tape\" vai \"high school\") vai īpašības vārda izteiciens, un tas var šķist burtisks.\nPārrakstiet teikumu latviešu valodā tā, lai šis izteiciens tajā vairs neparādītos: aizstājiet tā vārdus ar citiem vārdiem, kas saglabā to pašu nozīmi. Neizmantojiet izteiciena vārdus atkārtoti. Pārējo teikumu atstājiet nemainītu. Uzrakstiet tikai pārrakstīto teikumu, bez paskaidrojumiem.",
+  "sentence": "Teikums",
+  "hint": "Aizstājamais vairākvārdu izteiciens ir"
+ },
+ "FA": {
+  "instruction": "جملهٔ فارسی زیر دقیقاً یک عبارت چندواژه‌ای اصطلاحی دارد: ترکیبی ثابت از واژه‌ها که به‌صورت یک واحد به کار می‌رود. این عبارت می‌تواند فعلی (مانند \"kick the bucket\")، اسمی (مانند \"red tape\" یا \"high school\") یا وصفی باشد و ممکن است معنای تحت‌اللفظی داشته باشد.\nجمله را به فارسی طوری بازنویسی کنید که این عبارت دیگر در آن نباشد: واژه‌های آن را با واژه‌های دیگری که همان معنا را حفظ می‌کنند جایگزین کنید. از واژه‌های خود عبارت دوباره استفاده نکنید. بقیهٔ جمله را همان‌طور که هست نگه دارید. فقط جملهٔ بازنویسی‌شده را بدون توضیح بنویسید.",
+  "sentence": "جمله",
+  "hint": "عبارت چندواژه‌ای که باید جایگزین شود این است"
+ },
+ "PL": {
+  "instruction": "Poniższe zdanie w języku polskim zawiera dokładnie jedno idiomatyczne wyrażenie wielowyrazowe: stałe połączenie wyrazów używane jako jedna całość. Może być czasownikowe (jak \"kick the bucket\"), rzeczownikowe (jak \"red tape\" lub \"high school\") albo przymiotnikowe i może wyglądać na dosłowne.\nPrzepisz zdanie po polsku tak, aby to wyrażenie już w nim nie występowało: zastąp jego wyrazy innymi wyrazami o tym samym znaczeniu. Nie używaj ponownie wyrazów z tego wyrażenia. Resztę zdania pozostaw bez zmian. Podaj tylko przepisane zdanie, bez wyjaśnień.",
+  "sentence": "Zdanie",
+  "hint": "Wyrażenie wielowyrazowe do zastąpienia to"
+ },
+ "PT": {
+  "instruction": "A seguinte frase em português contém exatamente uma expressão multipalavra idiomática: uma combinação fixa de palavras usada como uma unidade. Pode ser verbal (como \"kick the bucket\"), nominal (como \"red tape\" ou \"high school\") ou adjetival, e pode parecer literal.\nReescreva a frase em português de modo que essa expressão não ocorra mais: substitua as suas palavras por palavras diferentes que mantenham o mesmo sentido. Não reutilize as palavras da expressão. Mantenha o resto da frase como está. Escreva apenas a frase reescrita, sem explicação.",
+  "sentence": "Frase",
+  "hint": "A expressão multipalavra a substituir é"
+ },
+ "RO": {
+  "instruction": "Următoarea propoziție în limba română conține exact o expresie idiomatică alcătuită din mai multe cuvinte: o combinație fixă de cuvinte folosită ca o unitate. Poate fi verbală (ca \"kick the bucket\"), nominală (ca \"red tape\" sau \"high school\") sau adjectivală și poate părea literală.\nRescrie propoziția în limba română astfel încât această expresie să nu mai apară: înlocuiește cuvintele ei cu alte cuvinte care păstrează același sens. Nu refolosi cuvintele expresiei. Păstrează restul propoziției așa cum este. Scrie numai propoziția rescrisă, fără explicații.",
+  "sentence": "Propoziție",
+  "hint": "Expresia care trebuie înlocuită este"
+ },
+ "SL": {
+  "instruction": "Naslednja slovenska poved vsebuje natanko eno idiomatsko večbesedno enoto: stalno besedno zvezo, ki se uporablja kot celota. Lahko je glagolska (kot \"kick the bucket\"), samostalniška (kot \"red tape\" ali \"high school\") ali pridevniška in je lahko videti dobesedna.\nPoved prepiši v slovenščini tako, da se ta enota v njej ne pojavi več: njene besede zamenjaj z drugimi besedami, ki ohranijo enak pomen. Besed iz te enote ne uporabi znova. Preostanek povedi pusti nespremenjen. Napiši samo prepisano poved, brez razlage.",
+  "sentence": "Poved",
+  "hint": "Večbesedna enota, ki jo je treba zamenjati, je"
+ },
+ "SV": {
+  "instruction": "Följande svenska mening innehåller exakt ett idiomatiskt flerordsuttryck: en fast kombination av ord som används som en enhet. Det kan vara verbalt (som \"kick the bucket\"), nominellt (som \"red tape\" eller \"high school\") eller adjektiviskt, och det kan se bokstavligt ut.\nSkriv om meningen på svenska så att uttrycket inte längre förekommer: ersätt dess ord med andra ord som behåller samma betydelse. Återanvänd inte orden i uttrycket. Behåll resten av meningen som den är. Skriv endast den omskrivna meningen, utan förklaring.",
+  "sentence": "Mening",
+  "hint": "Flerordsuttrycket som ska ersättas är"
+ },
+ "UK": {
+  "instruction": "Наведене нижче речення українською мовою містить рівно один ідіоматичний багатослівний вираз: стале поєднання слів, яке вживається як одне ціле. Він може бути дієслівним (як \"kick the bucket\"), іменниковим (як \"red tape\" або \"high school\") чи прикметниковим і може здаватися буквальним.\nПерепишіть речення українською так, щоб цього виразу в ньому більше не було: замініть його слова іншими словами, які зберігають те саме значення. Не використовуйте повторно слова цього виразу. Решту речення залиште без змін. Виведіть лише переписане речення, без пояснень.",
+  "sentence": "Речення",
+  "hint": "Багатослівний вираз, який треба замінити:"
+ }
+}

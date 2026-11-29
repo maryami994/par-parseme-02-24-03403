@@ -8,7 +8,7 @@ Task page: https://unidive.lisn.upsaclay.fr/doku.php?id=other-events:par-parseme
 ## Requirements
 - OS: Linux, macOS or Windows (Git Bash or PowerShell). Python 3.10 or newer. Git installed.
 - GPU: not needed for data loading, dev split and baseline scoring. A GPU with 16 GB (free Colab or Kaggle) is needed for the model steps.
-- RAM: 8 GB for data steps. M1 (measured on Kaggle, GPU T4 x2): the full M1 pipeline takes about 1 hour (setup about 5 minutes; one generator variant over all 13 languages 10 to 18 minutes; idiom finder training about 3 minutes; scoring a variant about 1 to 3 minutes). GPU memory: Qwen2.5-7B in 4-bit needs about 5 to 6 GB for its weights and XLM-R base about 1 GB (estimates from the model sizes, not measured). `run_all.sh --smoke` and the lexicon baseline need no GPU. TODO (M2, M3): add runtime and GPU memory per experiment.
+- RAM: 8 GB for data steps. M1 (measured on Kaggle, GPU T4 x2): the full M1 pipeline takes about 1 hour (setup about 5 minutes; one generator variant over all 13 languages 10 to 18 minutes; idiom finder training about 3 minutes; scoring a variant about 1 to 3 minutes). GPU memory: Qwen2.5-7B in 4-bit needs about 5 to 6 GB for its weights and XLM-R base about 1 GB (estimates from the model sizes, not measured). `run_all.sh --smoke` and the lexicon baseline need no GPU. M2 (Kaggle T4 x2, same generator): setup plus six prompting runs over all 13 languages took 82 minutes. M2 did not measure GPU memory (same model and quantization as M1). TODO (M3): add runtime and GPU memory per experiment.
 
 ## Setup
 ```bash
@@ -61,14 +61,14 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 ## Reproduce main results
 ```bash
 bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes: 5 sentences per language (all 13), generator in dry mode (no model download), official format check + evaluator; writes nothing to the log
-bash run_all.sh           # full run; the GPU steps (rows 1, 3, 4 and the finder) take about 1 h on a Kaggle T4
+bash run_all.sh           # full run; M1's GPU steps (rows 1, 3, 4, finder) take about 1 h on a Kaggle T4; M2 adds 14 runs (its first 6, with setup, took 82 min)
 ```
-On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). TODO (M2, M3, M4): add the runtime of your parts.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. TODO (M3, M4): add the runtime of your parts.
 
 M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
-One command per table row of the paper. M1's rows are complete. TODO (M2, M3, M4): add your rows.
+One command per table row of the paper. M1's rows are complete. TODO (M3, M4): add your rows.
 
 | Row | Variant | Command | Owner |
 | --- | --- | --- | --- |
@@ -80,8 +80,19 @@ One command per table row of the paper. M1's rows are complete. TODO (M2, M3, M4
 | finder variants | Prompted finder, zero-shot and 3-shot (prompt v3), scored like the tagger | `python scripts/run_zero_shot.py --variant 4_zs_v3 --prompt v3` (and `--variant 6_fs3_v3_verify --prompt v3 --retry --shots 3`), then `python scripts/score_spans.py --dir results/preds/4_zs_v3 --name prompted_zs_v3` | M1 |
 | test spans | Finder predictions for the blind test set (January 2027) | `python scripts/find_spans.py --name xlmr_final --train-on all --save --predict-split test.blind` → `results/spans/xlmr_final/test.blind/<LANG>/expressions.json` | M1 |
 | c | Lexicon baseline (no neural model): training idioms matched in the sentence, learned minimal edit or deletion | `python scripts/lexicon_baseline.py` (logs finder_lexicon `span_f1`, `span_exact`, `coverage`), then `python scripts/score_dev.py --variant c_lexicon` | M1 |
+| 2 | 1-shot, no hint | `python scripts/run_zero_shot.py --variant m2_fs1 --prompt v2 --shots 1` then `python scripts/score_dev.py --variant m2_fs1 --member M2` | M2 |
+| 2a | 3-shot, no hint | `python scripts/run_zero_shot.py --variant m2_fs3 --prompt v2 --shots 3` then `python scripts/score_dev.py --variant m2_fs3 --member M2` | M2 |
+| 2b | 5-shot, no hint | `python scripts/run_zero_shot.py --variant m2_fs5 --prompt v2 --shots 5` then `python scripts/score_dev.py --variant m2_fs5 --member M2` | M2 |
+| 3a | 0-shot + predicted expression | `python scripts/run_zero_shot.py --variant m2_fs0_hint --prompt v2 --hint pred --hint-dir results/spans/xlmr_base` then `python scripts/score_dev.py --variant m2_fs0_hint --member M2` | M2 |
+| 3 | 1-shot + predicted expression | `python scripts/run_zero_shot.py --variant m2_fs1_hint --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots 1` then `python scripts/score_dev.py --variant m2_fs1_hint --member M2` | M2 |
+| 3b | 3-shot + predicted expression | `python scripts/run_zero_shot.py --variant m2_fs3_hint --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots 3` then `python scripts/score_dev.py --variant m2_fs3_hint --member M2` | M2 |
+| 3c | Row 3, instruction in the sentence's language | `python scripts/run_zero_shot.py --variant m2_fs1_hint_tgt --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots 1 --instr target` then `python scripts/score_dev.py --variant m2_fs1_hint_tgt --member M2` | M2 |
+| 3d | Row 3 + retry (final M2 system) | `python scripts/run_zero_shot.py --variant m2_fs1_hint_retry --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots 1 --retry` then `python scripts/score_dev.py --variant m2_fs1_hint_retry --member M2` | M2 |
+| seeds | Rows 3 and 3b, example seeds S = 11, 22, 33, K = 1, 3 | `python scripts/run_zero_shot.py --variant m2_fs<K>_hint_s<S> --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots <K> --shot-seed <S>` then `python scripts/score_dev.py --variant m2_fs<K>_hint_s<S> --member M2 --seed <S>` | M2 |
 
 Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`.
+
+Prompt files: `configs/prompts/v2_en.json` (copy of the English prompt in the script) and `v2_target.json` (read by `--instr target`). M2 error analysis: `python scripts/export_error_analysis_m2.py`. M2 choices: `docs/m2_design_choices.md`.
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
 
@@ -111,13 +122,16 @@ Every external model, dataset, library and piece of code is listed here and cite
 - M1 idiom finder: `xlm-roberta-base` (Hugging Face, revision `e73636d4f797dec63c3081bb6ed5c7b0bb3f2089`, pinned in `configs/config.yaml`), fine-tuned for token classification by `scripts/find_spans.py`.
 - Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased` (revision `3f076fdb1ab68d5b2880cb87a0886f315b8146f8`; loaded by the official `evaluate.py`, which does not pin it), spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
 - M1 libraries (exact versions in `requirements.txt`, from `results/pip_freeze.txt`): PyTorch 2.11.0, Transformers 5.20.2, bitsandbytes 0.50.2, Accelerate 1.15.0, bert-score 0.3.13, spaCy 3.8.16, json-spec 0.12.0, diversutils (commit fe5936a), regex, NumPy, pandas, PyYAML.
-- TODO (M2, M3, M4): add each model with its exact name and revision, and each library.
+- M2 generator: the same `Qwen/Qwen2.5-7B-Instruct` revision as M1, 4-bit, greedy. The M2 Kaggle runs of 29 Nov 2026 used `scripts/kaggle_setup.sh` (Python 3.13); their library versions were not recorded separately. No new library.
+- TODO (M3, M4): add each model with its exact name and revision, and each library.
 
 ## AI-assistant use
 - M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, and `run_all.sh` . M1 reviewed the code, changed models used and code partitions according to observations, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.
 - M1 quality check: the 20-sentence judgement in `results/error_analysis/m1_rating_sample_llm.csv` was rated by Claude Opus 5.5 (an LLM, not a native speaker), because no team member reads these languages. It is reported as an LLM-assisted judgement, not as a manual evaluation.
 
-TODO (everyone else): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
+- M2: Claude (Claude Sonnet 5.5) proposed the run plan, wrote the changes to `run_zero_shot.py` and `score_dev.py`, `export_error_analysis_m2.py`, the Kaggle notebook cells and the `run_all.sh` M2 lines, translated the instructions in `configs/prompts/v2_target.json`, made the 20-sentence judgement (`m2_sample_rated_llm.csv`), computed the summary tables and drafted M2's documents, README entries and paper section. M2 ran the experiments on Kaggle.
+
+TODO (M3, M4): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
 
 ## Contribution table
 Experiments only.
@@ -125,7 +139,7 @@ Experiments only.
 | Member | Code and experiments owned | Paper rows |
 | --- | --- | --- |
 | M1 | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
-| M2 | TODO: prompted generator variants | 2, 3 |
+| M2 | Prompted generator: number of examples (0 to 5), predicted-expression hint, instruction language, retry, example seeds; error analysis of the final prompt (dev 76.02, one seed) | 2, 2a, 2b, 3, 3a to 3d |
 | M3 | TODO: LoRA fine-tuning variants | 5 |
 | M4 | TODO: filter, repair, reranker, diversity | 6, 7, 8 |
 

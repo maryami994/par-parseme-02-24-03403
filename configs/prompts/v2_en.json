@@ -1,0 +1,4 @@
+{
+ "instruction": "The following {lang} sentence contains exactly one idiomatic multiword expression: a fixed combination of words used as a unit. It can be verbal (like \"kick the bucket\"), nominal (like \"red tape\" or \"high school\") or adjectival, and it may look literal.\nRewrite the sentence in {lang} so that this expression no longer occurs: replace its words with different words that keep the same meaning. Do not reuse the words of the expression. Keep the rest of the sentence as it is. Output only the rewritten sentence, with no explanation.\n\nSentence: {text}",
+ "hint": "\nThe multiword expression to replace is: \"{hint}\""
+}

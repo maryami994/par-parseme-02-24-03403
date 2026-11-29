@@ -108,9 +108,14 @@ ap.add_argument("--model", help="Hugging Face model id (default: model_name in c
 ap.add_argument("--quant", choices=["4bit", "8bit", "none"], default="4bit")
 ap.add_argument("--hint", choices=["none", "gold", "pred"], default="none")
 ap.add_argument("--hint-dir", help="with --hint pred: folder holding <LANG>/expressions.json")
+ap.add_argument("--instr", choices=["en", "target"], default="en",
+                help="language of the instruction; target reads configs/prompts/v2_target.json")
+ap.add_argument("--shot-seed", type=int, help="seed that picks the few-shot examples (default: split_seed)")
 a = ap.parse_args()
 if a.hint == "pred" and not a.hint_dir:
     ap.error("--hint pred needs --hint-dir")
+if a.instr == "target" and (a.prompt != "v2" or a.retry):
+    ap.error("--instr target is written for prompt v2 without --retry")
 
 cfg = load_cfg()
 seeds = load_seeds()
@@ -223,7 +228,7 @@ def pick_shots(lang):
         return []
     with open(f"data/splits/{lang}.train.json", encoding="utf-8") as f:
         pool = [r for r in json.load(f) if r["text"] and r["minimal"] and (r["idiom_spans"] or r["idiom"])]
-    random.Random(seeds["split_seed"]).shuffle(pool)
+    random.Random(seeds["split_seed"] if a.shot_seed is None else a.shot_seed).shuffle(pool)
     by_type = {}
     for r in pool:
         by_type.setdefault(r["mwe_type"], []).append(r)
@@ -241,10 +246,21 @@ def chat(text, lang, shots, previous=None, expr=None, hint=None):
     With a hint, every question (examples included) ends with the expression to replace."""
     L = NAMES[lang]
     msgs = []
+    tgt = None
+    if a.instr == "target":
+        with open("configs/prompts/v2_target.json", encoding="utf-8") as f:
+            tgt = json.load(f)[lang]
 
     def ask(t, h):
-        q = PROMPTS[a.prompt].format(lang=L, text=t) if not msgs else f"Sentence: {t}"
-        return q + (HINT_LINE.format(hint=h) if a.hint != "none" and h else "")
+        label = tgt["sentence"] if tgt else "Sentence"
+        if msgs:
+            q = f"{label}: {t}"
+        elif tgt:
+            q = f"{tgt['instruction']}\n\n{label}: {t}"
+        else:
+            q = PROMPTS[a.prompt].format(lang=L, text=t)
+        line = f"\n{tgt['hint']} \"{h}\"" if tgt else HINT_LINE.format(hint=h)
+        return q + (line if a.hint != "none" and h else "")
     # The full instruction goes in the first user turn only; later turns are just "Sentence: ...".
     # With no shots and no hint this is exactly the zero-shot conversation.
     for r in shots:
@@ -328,6 +344,10 @@ for lang in langs:
         raws += generate([chat(texts[k], lang, shots, hint=hints[k]) for k in idx],
                          dry_out=[dry_answer(texts[k]) for k in idx])
     exprs, outs = map(list, zip(*[parse(r) for r in raws])) if raws else ([], [])
+    if a.instr == "target":                                 # drop a translated "Sentence:" prefix
+        with open("configs/prompts/v2_target.json", encoding="utf-8") as f:
+            label = json.load(f)[lang]["sentence"]
+        outs = [re.sub(rf"^{re.escape(label)}\s*[:：]\s*", "", y or "") for y in outs]
     outs = [y or t for y, t in zip(outs, texts)]          # empty output -> copy (scores 0)
     if a.prompt != "v3":                                    # v1/v2 name nothing: check the hint, if any
         exprs = list(hints)
