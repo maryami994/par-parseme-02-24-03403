@@ -86,10 +86,11 @@ m2() {   # variant, seed written to the log, extra options
   "$PY" scripts/run_zero_shot.py --variant "$1" --prompt v2 "${@:3}"
   "$PY" scripts/score_dev.py --variant "$1" --member M2 --seed "$2" "${EVAL_ARG[@]}"
 }
-for k in 1 3 5; do m2 "m2_fs$k" 0 --shots "$k"; done
-for k in 0 1 3; do m2 "m2_fs${k}_hint" 0 --shots "$k" "${HINT[@]}"; done
-m2 m2_fs1_hint_tgt 0 --shots 1 --instr target "${HINT[@]}"
-m2 m2_fs1_hint_retry 0 --shots 1 --retry "${HINT[@]}"
+# Default runs use the split seed 4417 for few-shot example selection; seed variants use S.
+for k in 1 3 5; do m2 "m2_fs$k" 4417 --shots "$k"; done
+for k in 0 1 3; do m2 "m2_fs${k}_hint" 4417 --shots "$k" "${HINT[@]}"; done
+m2 m2_fs1_hint_tgt 4417 --shots 1 --instr target "${HINT[@]}"
+m2 m2_fs1_hint_retry 4417 --shots 1 --retry "${HINT[@]}"
 for k in 1 3; do for s in 11 22 33; do m2 "m2_fs${k}_hint_s$s" "$s" --shots "$k" --shot-seed "$s" "${HINT[@]}"; done; done
 step "M2 error analysis"
 "$PY" scripts/export_error_analysis_m2.py
