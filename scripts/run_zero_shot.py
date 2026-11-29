@@ -64,13 +64,7 @@ PROMPTS = {
            "Rewrite the sentence in {lang} so that the idiom is replaced by a literal, non-idiomatic "
            "wording with the same meaning. Keep the rest of the sentence unchanged. "
            "Output only the rewritten sentence.\n\nSentence: {text}"),
-    "v2": ("The following {lang} sentence contains exactly one idiomatic multiword expression: a fixed "
-           "combination of words used as a unit. It can be verbal (like \"kick the bucket\"), nominal "
-           "(like \"red tape\" or \"high school\") or adjectival, and it may look literal.\n"
-           "Rewrite the sentence in {lang} so that this expression no longer occurs: replace its words "
-           "with different words that keep the same meaning. Do not reuse the words of the expression. "
-           "Keep the rest of the sentence as it is. Output only the rewritten sentence, with no "
-           "explanation.\n\nSentence: {text}"),
+    "v2": "",  # loaded from configs/prompts/v2_en.json after cfg is read
     "v3": ("The following {lang} sentence contains exactly one multiword expression: a fixed combination "
            "of words that works as a unit. It can be verbal (like \"take place\" or \"make a decision\"), "
            "nominal (like \"red tape\", \"high school\" or \"stepfather\") or adjectival (like "
@@ -118,13 +112,16 @@ if a.instr == "target" and (a.prompt != "v2" or a.retry):
     ap.error("--instr target is written for prompt v2 without --retry")
 
 cfg = load_cfg()
+with open("configs/prompts/v2_en.json", encoding="utf-8") as f:
+    v2_cfg = json.load(f)
+PROMPTS["v2"] = v2_cfg["instruction"]
 seeds = load_seeds()
 set_seed(seeds["seeds"][0])
 langs = a.langs or cfg["languages"]
 model_name = a.model or cfg["model_name"]
 # pinned revision for the config model (the one behind every logged result); other models: latest
 model_revision = cfg.get("model_revision") if model_name == cfg["model_name"] else None
-HINT_LINE = "\nThe multiword expression to replace is: \"{hint}\""
+HINT_LINE = v2_cfg["hint"]
 
 
 def load_model(name, quant, revision=None):
@@ -288,7 +285,7 @@ def generate(convs, dry_out):
     # add_special_tokens=False: the chat template already starts with <bos> where the model needs one.
     enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
     with torch.no_grad():
-        out = model.generate(**enc, max_new_tokens=cfg["max_new_tokens"] * 2, do_sample=False)
+        out = model.generate(**enc, max_new_tokens=cfg["max_new_tokens"], do_sample=False)
     return [tok.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True) for o in out]
 
 
@@ -300,7 +297,7 @@ def dry_answer(text, drop_first=False):
 os.makedirs(f"results/preds/{a.variant}", exist_ok=True)
 with open(f"results/preds/{a.variant}/run_config.json", "w", encoding="utf-8") as f:
     json.dump(dict(vars(a), model=None if a.dry else model_name, model_revision=model_revision,
-                   max_new_tokens=cfg["max_new_tokens"] * 2,
+                   max_new_tokens=cfg["max_new_tokens"],
                    decoding="greedy", quantization=a.quant), f, indent=1)
 
 
