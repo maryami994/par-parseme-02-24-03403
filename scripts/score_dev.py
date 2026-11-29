@@ -28,6 +28,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--variant", required=True)
 ap.add_argument("--langs", nargs="*")
 ap.add_argument("--member", default="M1")
+ap.add_argument("--seed", type=int, default=0, help="seed written to the log")
 ap.add_argument("--no-log", action="store_true", help="print scores but do not write results/log.csv")
 ap.add_argument("--evaluator", help="path to evaluate.py (default: the official one in data_dir/tools)")
 a = ap.parse_args()
@@ -146,8 +147,8 @@ for lang in a.langs or cfg["languages"]:
     auto, zero = float(m.group(1)), int(z.group(1)) / total
     scores[lang] = auto
     if not a.no_log:
-        log_result(a.member, a.variant, lang, 0, "dev", "auto_bertscore", round(auto, 2))
-        log_result(a.member, a.variant, lang, 0, "dev", "zero_rate", round(zero, 3))
+        log_result(a.member, a.variant, lang, a.seed, "dev", "auto_bertscore", round(auto, 2))
+        log_result(a.member, a.variant, lang, a.seed, "dev", "zero_rate", round(zero, 3))
     print(f"{lang}: auto={auto:.2f} zero_rate={zero:.2f} n={total}{note}")
 
 if scores:

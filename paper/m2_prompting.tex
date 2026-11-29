@@ -1,0 +1,83 @@
+\section{Prompted generator}
+\label{sec:prompting}
+
+\subsection{Setup}
+We prompt Qwen2.5-7B-Instruct (4-bit, greedy decoding, at most 192 new tokens) to rewrite the sentence in its own
+language without the multiword expression. The base instruction forbids reusing the words of the expression. We
+change one factor at a time: the number of solved examples (0, 1, 3, 5), a hint line naming the expression predicted
+by our XLM-R finder, the language of the instruction (English or the sentence's language), and a single retry when an
+answer would certainly score 0. Examples come from the training split of the same language. Translated instructions
+were written with an LLM and were not checked by native speakers.
+
+\subsection{Results}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llcc}
+\hline
+Row & Prompt & Score & Zero rate \\
+\hline
+1 & 0 shots (baseline) & 44.63 & 0.502 \\
+2 & 1 shot & 40.45 & 0.554 \\
+2a & 3 shots & 36.69 & 0.596 \\
+2b & 5 shots & 31.71 & 0.649 \\
+3a & 0 shots + hint & 70.29 & 0.238 \\
+3 & 1 shot + hint & 73.41 & 0.205 \\
+3b & 3 shots + hint & 72.76 & 0.213 \\
+3c & 1 shot + hint, target-language instruction & 66.50 & 0.273 \\
+3d & 1 shot + hint + retry & \textbf{76.02} & 0.177 \\
+\hline
+\end{tabular}
+\caption{Dev split (315 sentences), macro average over 13 languages of the official MWE-gated BERTScore. Few-shot
+examples chosen with seed 4417.}
+\label{tab:prompting}
+\end{table}
+
+Without a hint, each added group of examples lowered the score (Table~\ref{tab:prompting}). The predicted hint gave
+the largest gain. Over example seeds 11, 22 and 33 the 1-shot hint prompt scores 71.84 $\pm$ 0.13 and the 3-shot one
+71.47 $\pm$ 1.09, so the two are not clearly different, and both are only slightly above 0 shots with a hint (70.29).
+The seed-4417 results (73.41 and 72.76) are higher than these means. The target-language instruction was worse
+overall; it helped French and (slightly) Latvian but cost much on Georgian, Persian, Hebrew and Greek, and we cannot separate the
+language effect from translation quality. The retry raised the 1-shot hint run to 76.02 (one seed only). For
+comparison, the organizers' baseline re-scored on the same sentences reaches 70.53.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\hline
+Lang. & 3a & 2 & 3 & 3c & 3d \\
+\hline
+FR & 69.78 & 19.38 & 65.18 & 69.83 & 70.20 \\
+KA & 52.83 & 18.75 & 70.40 & 44.29 & 79.74 \\
+EL & 75.90 & 47.26 & 76.09 & 60.56 & 76.09 \\
+HE & 54.90 & 25.30 & 64.91 & 47.46 & 71.81 \\
+JA & 58.34 & 51.44 & 62.89 & 62.20 & 66.43 \\
+LV & 66.57 & 38.99 & 76.18 & 76.62 & 79.71 \\
+FA & 70.00 & 35.01 & 70.29 & 48.41 & 65.41 \\
+PL & 79.68 & 47.19 & 79.69 & 79.37 & 85.89 \\
+PT & 75.44 & 44.69 & 84.86 & 75.37 & 78.33 \\
+RO & 66.90 & 34.83 & 60.40 & 59.96 & 71.25 \\
+SL & 85.66 & 59.28 & 81.70 & 81.14 & 81.70 \\
+SV & 66.46 & 57.22 & 73.25 & 70.73 & 73.25 \\
+UK & 91.26 & 46.47 & 88.44 & 88.60 & 88.44 \\
+\hline
+\end{tabular}
+\caption{Per-language dev scores for the main prompting runs (row names as in Table~\ref{tab:prompting}).}
+\label{tab:prompting-lang}
+\end{table}
+
+\subsection{Error analysis}
+The final run has 55 zero-scored outputs of 315. In 44 of them the finder found no word of the expression and in 11
+only part of it. Nine outputs mix in a foreign writing system, one Georgian output is cut off at the token limit, and
+two are unchanged copies. We also judged 20 outputs with LLM assistance (not a manual or native-speaker evaluation;
+one sentence per language plus seven flagged outputs): 4 acceptable, 8 changed the wrong words, 5 lost meaning,
+1 kept the expression despite passing the gate, 1 was ungrammatical and 1 switched language.
+
+\subsection{Limitations}
+The configuration was selected on the dev split, which has only 13 to 30 sentences per language. English and Italian,
+which have no training data, were not evaluated. The automatic metric accepts outputs that change the meaning.
+
+% AI-tool declaration: merge into the paper's Ethics / AI-use section at the end.
+\paragraph{AI-assistant use (prompted generator).} Claude (Claude Sonnet 5.5, Anthropic) proposed the run plan, wrote
+the code changes, the notebook cells and the error-analysis script, translated the instructions, judged the 20-sentence
+sample, computed the summary tables and drafted the documentation and this section. Member 2 ran the
+experiments on Kaggle.

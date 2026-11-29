@@ -79,8 +79,22 @@ step "Row 4: generator + gold expression (upper bound, dev only)"
 step "M1 error analysis sheets (results/error_analysis/)"
 "$PY" scripts/export_error_analysis.py
 
+# ---------------------------------------------------------------- M2: prompted generator (GPU)
+HINT=(--hint pred --hint-dir results/spans/xlmr_base)
+m2() {   # variant, seed written to the log, extra options
+  step "M2: $1"
+  "$PY" scripts/run_zero_shot.py --variant "$1" --prompt v2 "${@:3}"
+  "$PY" scripts/score_dev.py --variant "$1" --member M2 --seed "$2" "${EVAL_ARG[@]}"
+}
+for k in 1 3 5; do m2 "m2_fs$k" 0 --shots "$k"; done
+for k in 0 1 3; do m2 "m2_fs${k}_hint" 0 --shots "$k" "${HINT[@]}"; done
+m2 m2_fs1_hint_tgt 0 --shots 1 --instr target "${HINT[@]}"
+m2 m2_fs1_hint_retry 0 --shots 1 --retry "${HINT[@]}"
+for k in 1 3; do for s in 11 22 33; do m2 "m2_fs${k}_hint_s$s" "$s" --shots "$k" --shot-seed "$s" "${HINT[@]}"; done; done
+step "M2 error analysis"
+"$PY" scripts/export_error_analysis_m2.py
+
 # ---------------------------------------------------------------- other members
-# TODO (M2): python src/generate.py --variant fewshot
 # TODO (M3): python src/finetune.py --mode pooled
 # TODO (M4): python src/filter_rerank.py --n 8
 # TODO (all): python src/pipeline.py --split dev
