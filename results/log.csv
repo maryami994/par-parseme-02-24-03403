@@ -1020,7 +1020,6 @@ time,member,variant,language,seed,split,metric,value
 2026-11-29 16:25,M2,m2_fs3_hint_s33,UK,33,dev,auto_bertscore,88.58
 2026-11-29 16:25,M2,m2_fs3_hint_s33,UK,33,dev,zero_rate,0.037
 2026-12-01 05:33,M3,pooled_pooled,ALL,11,dev,eval_loss,0.5117091536521912
-2026-12-01 05:35,M3,pooled_pooled,ALL,11,dev,token_accuracy,0.0019329896907216496
 2026-12-01 05:35,M3,pooled_pooled,ALL,11,train,train_rows,948
 2026-12-01 05:56,M3,m3_pooled_s11,FR,11,dev,auto_bertscore,35.13
 2026-12-01 05:56,M3,m3_pooled_s11,FR,11,dev,zero_rate,0.632
@@ -1049,7 +1048,6 @@ time,member,variant,language,seed,split,metric,value
 2026-12-01 05:58,M3,m3_pooled_s11,UK,11,dev,auto_bertscore,56.73
 2026-12-01 05:58,M3,m3_pooled_s11,UK,11,dev,zero_rate,0.37
 2026-12-01 10:04,M3,pooled_pooled,ALL,22,dev,eval_loss,0.5249733924865723
-2026-12-01 10:06,M3,pooled_pooled,ALL,22,dev,token_accuracy,0.0019329896907216496
 2026-12-01 10:06,M3,pooled_pooled,ALL,22,train,train_rows,948
 2026-12-01 10:26,M3,m3_pooled_s22,FR,22,dev,auto_bertscore,25.38
 2026-12-01 10:26,M3,m3_pooled_s22,FR,22,dev,zero_rate,0.737
@@ -1078,7 +1076,6 @@ time,member,variant,language,seed,split,metric,value
 2026-12-01 10:28,M3,m3_pooled_s22,UK,22,dev,auto_bertscore,56.24
 2026-12-01 10:28,M3,m3_pooled_s22,UK,22,dev,zero_rate,0.37
 2026-12-01 11:37,M3,pooled_pooled,ALL,33,dev,eval_loss,0.5199400782585144
-2026-12-01 11:38,M3,pooled_pooled,ALL,33,dev,token_accuracy,0.0019329896907216496
 2026-12-01 11:38,M3,pooled_pooled,ALL,33,train,train_rows,948
 2026-12-01 11:59,M3,m3_pooled_s33,FR,33,dev,auto_bertscore,40.48
 2026-12-01 11:59,M3,m3_pooled_s33,FR,33,dev,zero_rate,0.579
