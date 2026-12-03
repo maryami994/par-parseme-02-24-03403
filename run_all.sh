@@ -96,7 +96,15 @@ step "M2 error analysis"
 "$PY" scripts/export_error_analysis_m2.py
 
 # ---------------------------------------------------------------- other members
-# TODO (M3): python src/finetune.py --mode pooled
+if [ "${RUN_M3:-0}" = "1" ]; then
+  step "M3: LoRA fine-tuning and scoring (opt-in)"
+  for s in 12 22 33; do
+    "$PY" src/finetune.py --mode pooled --seed "$s" --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 1
+    "$PY" scripts/eval_m3.py --adapter "results/adapters/pooled_hint/seed$s" --variant "m3_pooled_hint_s${s}_hint_retry" --seed "$s" --max-input-len 512 --hint-dir results/spans/xlmr_base --retry
+  done
+else
+  echo "M3 skipped (set RUN_M3=1 to train adapters)"
+fi
 # TODO (M4): python src/filter_rerank.py --n 8
 # TODO (all): python src/pipeline.py --split dev
 step "Done. Every number is in results/log.csv"
