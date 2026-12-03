@@ -8,7 +8,7 @@ Task page: https://unidive.lisn.upsaclay.fr/doku.php?id=other-events:par-parseme
 ## Requirements
 - OS: Linux, macOS or Windows (Git Bash or PowerShell). Python 3.10 or newer. Git installed.
 - GPU: not needed for data loading, dev split and baseline scoring. A GPU with 16 GB (free Colab or Kaggle) is needed for the model steps.
-- RAM: 8 GB for data steps. M1 (measured on Kaggle, GPU T4 x2): the full M1 pipeline takes about 1 hour (setup about 5 minutes; one generator variant over all 13 languages 10 to 18 minutes; idiom finder training about 3 minutes; scoring a variant about 1 to 3 minutes). GPU memory: Qwen2.5-7B in 4-bit needs about 5 to 6 GB for its weights and XLM-R base about 1 GB (estimates from the model sizes, not measured). `run_all.sh --smoke` and the lexicon baseline need no GPU. M2 (Kaggle T4 x2, same generator): setup plus six prompting runs over all 13 languages took 82 minutes. M2 did not measure GPU memory (same model and quantization as M1). TODO (M3): add runtime and GPU memory per experiment.
+- RAM: 8 GB for data steps. M1 (measured on Kaggle, GPU T4 x2): the full M1 pipeline takes about 1 hour (setup about 5 minutes; one generator variant over all 13 languages 10 to 18 minutes; idiom finder training about 3 minutes; scoring a variant about 1 to 3 minutes). GPU memory: Qwen2.5-7B in 4-bit needs about 5 to 6 GB for its weights and XLM-R base about 1 GB (estimates from the model sizes, not measured). `run_all.sh --smoke` and the lexicon baseline need no GPU. M2 (Kaggle T4 x2, same generator): setup plus six prompting runs over all 13 languages took 82 minutes. M2 did not measure GPU memory (same model and quantization as M1). M3 (measured on a local 8GB GPU): training took about 15 minutes per seed; evaluation took about 20 minutes per seed. Training was stable at max-len 256; 4-bit NF4 LoRA used about 8GB observed under load.
 
 ## Setup
 ```bash
@@ -63,12 +63,12 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes: 5 sentences per language (all 13), generator in dry mode (no model download), official format check + evaluator; writes nothing to the log
 bash run_all.sh           # full run; M1's GPU steps (rows 1, 3, 4, finder) take about 1 h on a Kaggle T4; M2 adds 14 runs (its first 6, with setup, took 82 min)
 ```
-On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. TODO (M3, M4): add the runtime of your parts.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. M3 (local 8GB GPU): about 15 minutes training per seed and about 20 minutes evaluation per seed, stable at max-len 256 with 4-bit NF4 LoRA at about 8GB observed under load. TODO (M4): add the runtime of your parts.
 
 M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
-One command per table row of the paper. M1's rows are complete. TODO (M3, M4): add your rows.
+One command per table row of the paper. M1 and M2 rows are complete. M3 rows are listed below. TODO (M4): add your rows.
 
 | Row | Variant | Command | Owner |
 | --- | --- | --- | --- |
@@ -89,10 +89,25 @@ One command per table row of the paper. M1's rows are complete. TODO (M3, M4): a
 | 3c | Row 3, instruction in the sentence's language | `python scripts/run_zero_shot.py --variant m2_fs1_hint_tgt --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots 1 --instr target` then `python scripts/score_dev.py --variant m2_fs1_hint_tgt --member M2` | M2 |
 | 3d | Row 3 + retry (final M2 system) | `python scripts/run_zero_shot.py --variant m2_fs1_hint_retry --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots 1 --retry` then `python scripts/score_dev.py --variant m2_fs1_hint_retry --member M2` | M2 |
 | seeds | Rows 3 and 3b, example seeds S = 11, 22, 33, K = 1, 3 | `python scripts/run_zero_shot.py --variant m2_fs<K>_hint_s<S> --prompt v2 --hint pred --hint-dir results/spans/xlmr_base --shots <K> --shot-seed <S>` then `python scripts/score_dev.py --variant m2_fs<K>_hint_s<S> --member M2 --seed <S>` | M2 |
+| 5 | M3 no-hint LoRA/QLoRA (source adapter) | `python src/finetune.py --mode pooled --seed 11 --batch-size 1 --accum-steps 8 --max-len 256 --epochs 3 --eval` (score 41.19) | M3 |
+| 5a | M3 fixed-eval no-hint | `python scripts/eval_m3.py --adapter results/adapters/pooled/seed11 --variant m3_pooled_s11_fix --seed 11 --max-input-len 256` (score 42.45) | M3 |
+| 5b | M3 old adapters + hint+retry | `python scripts/eval_m3.py --adapter results/adapters/pooled/seed11 --variant m3_pooled_s11_hint_retry --seed 11 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 67.01 mean) | M3 |
+| 5c | M3 hint-trained best | `python src/finetune.py --mode pooled --seed 12 --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 1`, then `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry --seed 12 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 70.60 mean over seeds 12/22) | M3 |
+| 5d | M3 1-shot ablation | `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry_1shot --seed 12 --max-input-len 1024 --hint-dir results/spans/xlmr_base --retry --shots 1 --shot-seed 4417` (score 70.08 mean) | M3 |
 
 Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`.
 
 Prompt files: `configs/prompts/v2_en.json` (read by `--prompt v2`) and `v2_target.json` (read by `--instr target`). M2 error analysis: `python scripts/export_error_analysis_m2.py`. M2 choices: `docs/m2_design_choices.md`.
+
+## M3 handoff (LoRA/QLoRA)
+M3 adds hint-conditioned LoRA/QLoRA fine-tuning on the same pinned Qwen2.5-7B-Instruct base. The best M3 dev result is 70.60 (row 5c, mean over seeds 12/22), below M2's best dev result (76.02); M3 does not beat M2. Test data is not released until January 2027, so no test or leaderboard results are reported.
+
+- Code: `src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`
+- Design choices: `docs/m3_design_choices.md`
+- Discussion/Q&A: `docs/m3_discussion_qa.md`
+- Slide: `docs/m3_slide.md`
+- Paper section: `paper/m3_lora.tex`
+- Error analysis: `results/error_analysis/m3_error_counts.md`
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
 
@@ -123,7 +138,8 @@ Every external model, dataset, library and piece of code is listed here and cite
 - Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased` (revision `3f076fdb1ab68d5b2880cb87a0886f315b8146f8`; loaded by the official `evaluate.py`, which does not pin it), spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
 - M1 libraries (exact versions in `requirements.txt`, from `results/pip_freeze.txt`): PyTorch 2.11.0, Transformers 5.20.2, bitsandbytes 0.50.2, Accelerate 1.15.0, bert-score 0.3.13, spaCy 3.8.16, json-spec 0.12.0, diversutils (commit fe5936a), regex, NumPy, pandas, PyYAML.
 - M2 generator: the same `Qwen/Qwen2.5-7B-Instruct` revision as M1, 4-bit, greedy. The M2 Kaggle runs of 29 Nov 2026 used `scripts/kaggle_setup.sh` (Python 3.13); their library versions were not recorded separately. No new library.
-- TODO (M3, M4): add each model with its exact name and revision, and each library.
+- M3 fine-tuning: same pinned `Qwen/Qwen2.5-7B-Instruct` revision as M1/M2, 4-bit NF4 LoRA/QLoRA via `peft 0.21.2` and `bitsandbytes 0.50.2`. Local training used 1 epoch, LoRA r16, alpha 32, dropout 0.05, target modules q/k/v/o. M3 code: `src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`.
+- TODO (M4): add each model with its exact name and revision, and each library.
 
 ## AI-assistant use
 - M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, and `run_all.sh` . M1 reviewed the code, changed models used and code partitions according to observations, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.
@@ -131,7 +147,9 @@ Every external model, dataset, library and piece of code is listed here and cite
 
 - M2: Claude (Claude Sonnet 5.5) proposed the run plan, wrote the changes to `run_zero_shot.py` and `score_dev.py`, `export_error_analysis_m2.py`, the Kaggle notebook cells and the `run_all.sh` M2 lines, translated the instructions in `configs/prompts/v2_target.json`, made the 20-sentence judgement (`m2_sample_rated_llm.csv`), computed the summary tables and drafted M2's documents, README entries and paper section. M2 ran the experiments on Kaggle.
 
-TODO (M3, M4): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
+- M3: Sisyphus/OpenCode agent, model `opencode/hy4-flash-free`, drafted M3 code (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), run commands, docs, and the paper section. The M3 owner reviewed commands and numbers.
+
+TODO (M4): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
 
 ## Contribution table
 Experiments only.
@@ -140,7 +158,7 @@ Experiments only.
 | --- | --- | --- |
 | M1 | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
 | M2 | Prompted generator: number of examples (0 to 5), predicted-expression hint, instruction language, retry, example seeds; error analysis of the final prompt (dev 76.02, one seed) | 2, 2a, 2b, 3, 3a to 3d |
-| M3 | TODO: LoRA fine-tuning variants | 5 |
+| M3 | Hint-conditioned LoRA/QLoRA fine-tuning (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), ablations (no-hint, fixed truncation, hint+retry, hint-trained, 1-shot), error analysis; paper row 5. | 5 |
 | M4 | TODO: filter, repair, reranker, diversity | 6, 7, 8 |
 
 ## Repository layout
