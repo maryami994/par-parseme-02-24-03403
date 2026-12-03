@@ -9,3 +9,4 @@ results/preds/*
 !results/preds/.gitkeep
 .env
 results/gold_dev/
+results/adapters/
