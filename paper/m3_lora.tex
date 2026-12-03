@@ -1,0 +1,97 @@
+\section{LoRA fine-tuning}
+\label{sec:lora}
+
+\subsection{Setup}
+We fine-tune Qwen2.5-7B-Instruct at the pinned revision
+\texttt{a09a35458c702b33eeacc393d103063234e8bc28}. The model is loaded in 4-bit NF4 quantization through
+bitsandbytes. We attach LoRA adapters with rank $r=16$, $\alpha=32$ and dropout 0.05 to the query, key, value
+and output projections. Training uses a learning rate of 2e-4, a cosine schedule, a warmup ratio of 0.03,
+a per-device batch size of 1, gradient accumulation of 8 steps, a maximum sequence length of 256 and one epoch
+for the final hint-trained runs. The loss is computed on the paraphrase tokens only; prompt tokens are masked.
+Adapters are trained on the pooled training split of the 13 languages.
+
+The training prompt names the gold expression of the training row as a hint, so the model learns to rewrite the
+sentence without that expression. At inference the hint comes from the XLM-R base idiom finder used by M1, not
+from the gold data. We apply one retry when the first output copies the input or still contains the target
+expression, that is, when the MWE gate would reject it or give it a score of zero. All results are on the dev
+split (315 sentences) with the official MWE-gated BERTScore, macro-averaged over the 13 languages.
+
+\subsection{Results}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\hline
+System & Mean & Runs & Seeds \\
+\hline
+No hint, original adapters & 41.19 & 42.92 / 39.90 / 40.76 & 11/22/33 \\
+No hint, fixed adapters & 42.45 & 44.59 / 40.26 / 42.49 & 11/22/33 \\
+Old adapters, hint + retry & 67.01 $\pm$ 1.42 & 67.80 / 65.37 / 67.87 & -- \\
+Hint-trained, hint + retry & \textbf{70.60} $\pm$ 0.18 & 70.73 / 70.47 & 12/22 \\
+Hint-trained, hint + retry, 1 shot & 70.08 & 69.54 / 70.61 & 12/22 \\
+\hline
+M1 predicted hint (reference) & 73.72 & one run & -- \\
+M2 best (reference) & 76.02 & one run & -- \\
+\hline
+\end{tabular}
+\caption{Dev results (315 sentences), macro average over 13 languages of the official MWE-gated BERTScore. The M3 rows are LoRA runs; the last two rows are reference systems from M1 and M2 and are not M3 results.}
+\label{tab:lora-main}
+\end{table}
+
+Without a hint, the adapters stay near 41 to 42 points (Table~\ref{tab:lora-main}). The first no-hint runs average
+41.19, and a fix to the no-hint setup raises this to 42.45. Adding the predicted hint and the retry to these
+no-hint adapters gives 67.01 $\pm$ 1.42 over three runs. Training the adapters with the gold hint is better:
+the final hint-trained system with hint and retry reaches 70.60 $\pm$ 0.18 over seeds 12 and 22, the best M3
+result, 3.59 points above the old adapters. A 1-shot ablation reaches 70.08, so the extra example does not help
+on these two seeds. The best M3 mean remains below M2's best of 76.02 and below M1's predicted-hint run of 73.72.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcc}
+\hline
+Lang. & Mean & Zero rate \\
+\hline
+FR & 65.92 & 0.316 \\
+KA & 60.81 & 0.350 \\
+EL & 75.32 & 0.155 \\
+HE & 60.11 & 0.357 \\
+JA & 67.09 & 0.280 \\
+LV & 75.40 & 0.197 \\
+FA & 59.39 & 0.325 \\
+PL & 85.25 & 0.067 \\
+PT & 69.48 & 0.276 \\
+RO & 69.65 & 0.277 \\
+SL & 71.45 & 0.220 \\
+SV & 66.59 & 0.308 \\
+UK & 91.34 & 0.018 \\
+\hline
+\end{tabular}
+\caption{Per-language dev results for the final hint-trained system with hint and retry, mean over seeds 12 and 22, with the corresponding zero rate.}
+\label{tab:lora-lang}
+\end{table}
+
+The best languages are Ukrainian (91.34), Polish (85.25), Latvian (75.40) and Greek (75.32)
+(Table~\ref{tab:lora-lang}). The weakest are Persian (59.39), Hebrew (60.11), Georgian (60.81) and French
+(65.92). These four also have the highest zero rates, from 0.316 to 0.357, while Ukrainian and Polish have the
+lowest, 0.018 and 0.067. The two-seed means hide per-language variation, so we report the zero rate next to each
+score.
+
+\subsection{Error analysis}
+We inspect the zero-scored outputs of the two final runs. In seed 12, 76 of 315 outputs score zero and 19 of them
+are exact copies of the input (6.0\% of the 315). In seed 22, 77 outputs score zero and 12 are exact copies
+(3.8\% of the 315). Exact copies are therefore a minority of the zeros in both runs. We do not attribute the
+remaining zeros to specific causes, and we did not run a manual or native-speaker evaluation of M3 outputs; the
+numbers in this section come from the automatic metric only.
+
+\subsection{Limitations}
+The maximum length of 256 tokens kept 861 of the 1,286 training rows and dropped 425 rows. The prompt template
+used in these runs contained a literal \texttt{\{lang\}} placeholder that was not substituted, so the model saw
+the placeholder in training and inference. Training hints come from gold training expressions, while evaluation
+hints come from the XLM-R base finder, so a wrong predicted hint can remove the gain that the gold hint teaches.
+Seed 33 training failed twice because of GPU contention; the final hint-trained estimate therefore uses seeds 12
+and 22 only, and its $\pm$ 0.18 spread covers two seeds. The best M3 mean is below M2's best of 76.02 and below
+M1's predicted-hint run of 73.72. All M3 numbers are dev results; we make no leaderboard or test-set claim.
+
+% AI-tool declaration: merge into the paper's Ethics / AI-use section at the end.
+\paragraph{AI-assistant use (LoRA fine-tuning).} The Sisyphus/OpenCode agent, model \texttt{opencode/hy4-flash-free},
+drafted the fine-tuning code and documentation and ran local checks. The M3 owner reviewed the commands and the
+numbers reported in this section.
