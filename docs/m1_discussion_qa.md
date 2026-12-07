@@ -61,6 +61,13 @@ expression may be nominal and must have its words replaced (53.39 on French, 44.
 I tried it: it named the right expression in only 2 of 19 French sentences, then carefully rewrote the wrong
 words, so the score dropped (34.63). As a finder, prompting reaches span F1 31.7 (35.5 with 3 examples).
 
+**11b. Why is the organizers' baseline so much better than your row 1 (70.53 vs 44.63)? Is it their prompt?**
+No, it is the model. I ran their exact prompt (system message and user template from their code) on my
+model: 36.57, even lower than my prompt v2. With the same prompt, gpt-oss scores 70.53 and Qwen2.5-7B
+36.57, so the gap comes from the model: a 7B model in 4-bit does not know where the idiom is. When it does
+change the idiom, its outputs score about as well as theirs; it just fails the gate far more often (zero
+rate 0.50 vs 0.20). Giving it the idiom from my finder fixes that (73.72).
+
 **12. What is row 4, and can it be used at test time?**
 The generator gets the gold expression: an upper bound that shows how much perfect finding would give. It
 reads the gold span, so it is dev only; the script refuses it on any sentence without a gold span.
