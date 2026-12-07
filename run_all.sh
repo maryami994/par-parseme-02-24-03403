@@ -15,6 +15,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Kaggle mounts uploaded datasets read-only under /kaggle/input. Work from a
+# writable copy instead so data/, results/ and the log can be written.
+if [[ "$PWD" == /kaggle/input/* ]]; then
+  WORK="/kaggle/working/parseme-m4"
+  mkdir -p "$WORK"
+  cp -a "$PWD/." "$WORK/"
+  cd "$WORK"
+fi
+
 SMOKE=0
 [ "${1:-}" = "--smoke" ] && SMOKE=1
 PY=${PYTHON:-$(command -v python >/dev/null 2>&1 && echo python || echo python3)}
@@ -41,6 +50,7 @@ fi
 # ---------------------------------------------------------------- M1: data (CPU)
 step "M1 data: download (pinned in results/data_commit.txt), check, dev split, dev gold"
 "$PY" scripts/get_data.py
+"$PY" scripts/patch_evaluator.py
 "$PY" scripts/check_data.py
 "$PY" scripts/make_dev_split.py
 "$PY" scripts/make_dev_gold.py
@@ -53,6 +63,12 @@ if [ "$SMOKE" = "1" ]; then
   "$PY" scripts/run_zero_shot.py --dry --prompt v2 --variant smoke_dry --limit 5
   "$PY" scripts/score_dev.py --variant smoke_dry --no-log "${EVAL_ARG[@]}"
   rm -rf results/preds/smoke_dry
+  step "SMOKE: M4 dry pool + filter (no GPU) + official scorer + diversity"
+  "$PY" src/filter_rerank.py --dry --seed 11 --n 3 --methods filter --limit 5 \
+    --variant-prefix smoke_m4 --pool results/preds/smoke_m4_pool --no-log
+  "$PY" scripts/score_dev.py --variant smoke_m4_filter_s11 --no-log "${EVAL_ARG[@]}"
+  "$PY" scripts/score_diversity.py --variant smoke_m4_filter_s11 --no-log
+  rm -rf results/preds/smoke_m4_filter_s11 results/preds/smoke_m4_pool
   step "SMOKE OK"
   exit 0
 fi
@@ -108,6 +124,20 @@ if [ "${RUN_M3:-0}" = "1" ]; then
 else
   echo "M3 skipped (set RUN_M3=1 to train adapters)"
 fi
-# TODO (M4): python src/filter_rerank.py --n 8
+
+# ---------------------------------------------------------------- M4: selection (GPU/CPU, opt-in)
+if [ "${RUN_M4:-0}" = "1" ]; then
+  step "M4: candidate pool, filter, repair, LaBSE reranker and diversity (opt-in)"
+  for s in ${M4_SEEDS:-11}; do
+    # One pool per seed; rows 6-8 only change the selection policy.
+    "$PY" src/filter_rerank.py --seed "$s" --n 8 --methods filter repair rerank
+    for m in filter repair rerank; do
+      "$PY" scripts/score_dev.py --variant "m4_${m}_s${s}" --member M4 --seed "$s" "${EVAL_ARG[@]}"
+      "$PY" scripts/score_diversity.py --variant "m4_${m}_s${s}" --member M4 --seed "$s"
+    done
+  done
+else
+  echo "M4 skipped (set RUN_M4=1; optional M4_SEEDS=\"11 22 33\")"
+fi
 # TODO (all): python src/pipeline.py --split dev
 step "Done. Every number is in results/log.csv"

@@ -8,15 +8,18 @@ prompt/config files; it does not duplicate M2's experiment logic.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any, Sequence
 
 from src.common import load_cfg
 
 __all__ = ["SYSTEM", "build_messages", "paraphrase"]
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def _v2_prompt() -> dict[str, str]:
-    with open("configs/prompts/v2_en.json", encoding="utf-8") as f:
+    with (ROOT / "configs/prompts/v2_en.json").open(encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -52,14 +55,22 @@ def paraphrase(
     n: int = 1,
     temperature: float = 0.0,
     max_new_tokens: int | None = None,
+    enable_thinking: bool | None = None,
 ) -> list[str]:
-    """Generate ``n`` paraphrases with the pinned config token budget."""
+    """Generate ``n`` paraphrases with the pinned config token budget.
+
+    M2 passes ``enable_thinking=False`` to the chat template; M4 sets it too so
+    its greedy candidate is byte-for-byte the same prompt as ``m2_fs1_hint_retry``.
+    """
     import torch
 
     cfg = load_cfg()
     budget = cfg["max_new_tokens"] if max_new_tokens is None else max_new_tokens
+    template_kwargs = {"add_generation_prompt": True}
+    if enable_thinking is not None:
+        template_kwargs["enable_thinking"] = enable_thinking
     text = tok.apply_chat_template(
-        list(msgs), tokenize=False, add_generation_prompt=True
+        list(msgs), tokenize=False, **template_kwargs
     )
     enc = tok(text, return_tensors="pt", add_special_tokens=False).to(model.device)
     sample = temperature > 0

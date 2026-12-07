@@ -63,12 +63,12 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes: 5 sentences per language (all 13), generator in dry mode (no model download), official format check + evaluator; writes nothing to the log
 bash run_all.sh           # full run; M1's GPU steps (rows 1, 3, 4, finder) take about 1 h on a Kaggle T4; M2 adds 14 runs (its first 6, with setup, took 82 min)
 ```
-On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. M3 (local 8GB GPU): about 15 minutes training per seed and about 20 minutes evaluation per seed, stable at max-len 256 with 4-bit NF4 LoRA at about 8GB observed under load. TODO (M4): add the runtime of your parts.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. M3 (local 8GB GPU): about 15 minutes training per seed and about 20 minutes evaluation per seed, stable at max-len 256 with 4-bit NF4 LoRA at about 8GB observed under load. M4: one candidate pool of 8 generations per sentence is the expensive step; rows 7 and 8 reuse that pool, so only row 6 pays the generation cost. Runtime is measured on the Kaggle run that fills the M4 numbers below.
 
 M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
-One command per table row of the paper. M1 and M2 rows are complete. M3 rows are listed below. TODO (M4): add your rows.
+One command per table row of the paper. M1, M2, M3 and M4 rows are listed below. The M4 dev numbers are filled after `RUN_M4=1` is run on the full dev split.
 
 | Row | Variant | Command | Owner |
 | --- | --- | --- | --- |
@@ -95,6 +95,9 @@ One command per table row of the paper. M1 and M2 rows are complete. M3 rows are
 | 5b | M3 old adapters + hint+retry | `python scripts/eval_m3.py --adapter results/adapters/pooled/seed11 --variant m3_pooled_s11_hint_retry --seed 11 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 67.01 mean) | M3 |
 | 5c | M3 hint-trained best | `python src/finetune.py --mode pooled --seed 12 --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 1`, then `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry --seed 12 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 70.60 mean over seeds 12/22) | M3 |
 | 5d | M3 1-shot ablation | `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry_1shot --seed 12 --max-input-len 1024 --hint-dir results/spans/xlmr_base --retry --shots 1 --shot-seed 4417` (score 70.08 mean) | M3 |
+| 6 | M4 filter: best-of-8 candidates, finder-based gate | `python src/filter_rerank.py --seed 11 --n 8 --methods filter`, then `python scripts/score_dev.py --variant m4_filter_s11 --member M4 --seed 11` and `python scripts/score_diversity.py --variant m4_filter_s11 --member M4 --seed 11` | M4 |
+| 7 | M4 filter + one repair round when no candidate passes | `python src/filter_rerank.py --seed 11 --n 8 --methods repair` (reuses `results/preds/_m4_pool_s11`), then score `m4_repair_s11` with both scripts | M4 |
+| 8 | M4 + LaBSE/fluency reranker + diversity-aware selection | `python src/filter_rerank.py --seed 11 --n 8 --methods rerank` (reuses the same pool), then score `m4_rerank_s11` with both scripts | M4 |
 
 Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`. Row 1 check (organizers' prompt): `notebooks/m1_org_prompt.ipynb`.
 
@@ -111,6 +114,14 @@ M3 adds hint-conditioned LoRA/QLoRA fine-tuning on the same pinned Qwen2.5-7B-In
 - Error analysis: `results/error_analysis/m3_error_counts.md`
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
+
+## M4 handoff (candidate selection)
+M4 keeps M2's prompt fixed (`m2_fs1_hint_retry`: prompt v2, 1 train example, predicted finder hint, retry) and adds selection. It generates one cached pool of 8 candidates per sentence (1 greedy M2 output + 7 sampled), then rows 6-8 apply cumulative policies: filter on the finder-based gate (row 6), one repair round when nothing passes (row 7), and LaBSE meaning + Qwen fluency reranking with an MMR diversity penalty (row 8). Gold spans are never read; the verifier only uses `results/spans/xlmr_base`.
+
+- Code: `src/filter_rerank.py`, `src/m4_prompt.py`, `src/m4_verify.py`, `src/m4_rank.py`
+- Diversity scorer: `scripts/score_diversity.py` (official changed-token entropy/variety/balance)
+- Candidate pool: `results/preds/_m4_pool_s<seed>/<LANG>/candidates.json`; rows 7 and 8 reuse it
+- Opt-in run: `RUN_M4=1 bash run_all.sh` (one seed by default; `M4_SEEDS="11 22 33"` for the paper)
 
 ## Official checks
 - One language, any gold and prediction file: `bash scripts/eval_official.sh <LANG> <gold.json> <predictions.json>` (format check with the official schema, then `evaluate.py`).
@@ -140,7 +151,7 @@ Every external model, dataset, library and piece of code is listed here and cite
 - M1 libraries (exact versions in `requirements.txt`, from `results/pip_freeze.txt`): PyTorch 2.11.0, Transformers 5.20.2, bitsandbytes 0.50.2, Accelerate 1.15.0, bert-score 0.3.13, spaCy 3.8.16, json-spec 0.12.0, diversutils (commit fe5936a), regex, NumPy, pandas, PyYAML.
 - M2 generator: the same `Qwen/Qwen2.5-7B-Instruct` revision as M1, 4-bit, greedy. The M2 Kaggle runs of 29 Nov 2026 used `scripts/kaggle_setup.sh` (Python 3.13); their library versions were not recorded separately. No new library.
 - M3 fine-tuning: same pinned `Qwen/Qwen2.5-7B-Instruct` revision as M1/M2, 4-bit NF4 LoRA/QLoRA via `peft 0.21.2` and `bitsandbytes 0.50.2`. Local training used 1 epoch, LoRA r16, alpha 32, dropout 0.05, target modules q/k/v/o. M3 code: `src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`.
-- TODO (M4): add each model with its exact name and revision, and each library.
+- M4 reranker: `sentence-transformers/LaBSE` (Feng et al., 2022, *Language-agnostic BERT Sentence Embedding*), revision `836121a0533e5664b21c7aacc5d22951f2b8b25b`, pinned in `configs/config.yaml`; `sentence-transformers 5.7.0`. LaBSE truncates at 256 tokens. The fluency term uses the same pinned `Qwen/Qwen2.5-7B-Instruct` generator. Diversity uses `diversutils` (commit fe5936a), the same library as the official scorer.
 
 ## AI-assistant use
 - M1: Claude Code (Claude Opus 5.5) drafted `scripts/make_dev_gold.py`, `run_zero_shot.py`, `score_dev.py`, `check_expressions.py`, `find_spans.py`, `lexicon_baseline.py`, `export_error_analysis.py`, `kaggle_setup.sh`, and `run_all.sh` . M1 reviewed the code, changed models used and code partitions according to observations, ran every experiment on Kaggle, and checked the scoring against the official `evaluate.py`.
@@ -150,7 +161,7 @@ Every external model, dataset, library and piece of code is listed here and cite
 
 - M3: Sisyphus/OpenCode agent, model `opencode/hy4-flash-free`, drafted M3 code (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), run commands, docs, and the paper section. The M3 owner reviewed commands and numbers.
 
-TODO (M4): list each assistant used (name, version), what it produced (code, text), and who reviewed it. Example: "Claude (Sonnet 5.5) drafted the data loader; M1 reviewed and tested it." Each member can explain every line they submit.
+- M4: OpenCode agent, model `opencode/big-pickle`, drafted `src/filter_rerank.py`, `src/m4_prompt.py`, `src/m4_verify.py`, `src/m4_rank.py`, `scripts/score_diversity.py`, the config/`run_all.sh` integration and the README entries. The M4 owner reviews the code, runs the experiments and checks the numbers against `results/log.csv`.
 
 ## Contribution table
 Experiments only.
@@ -160,7 +171,7 @@ Experiments only.
 | M1 | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
 | M2 | Prompted generator: number of examples (0 to 5), predicted-expression hint, instruction language, retry, example seeds; error analysis of the final prompt (dev 76.02, one seed) | 2, 2a, 2b, 3, 3a to 3d |
 | M3 | Hint-conditioned LoRA/QLoRA fine-tuning (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), ablations (no-hint, fixed truncation, hint+retry, hint-trained, 1-shot), error analysis; paper row 5. | 5 |
-| M4 | TODO: filter, repair, reranker, diversity | 6, 7, 8 |
+| M4 | Candidate generation + finder-based filter, repair, LaBSE/fluency reranker and diversity-aware selection; diversity scoring; paper rows 6–8 (numbers added after the M4 dev runs) | 6, 7, 8 |
 
 ## Repository layout
 ```

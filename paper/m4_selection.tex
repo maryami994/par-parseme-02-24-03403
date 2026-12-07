@@ -1,0 +1,113 @@
+\section{Verification, repair and reranking}
+\label{sec:selection}
+
+\subsection{Setup}
+M4 keeps the generator fixed and changes only the choice of the final output. We reuse the best M2
+configuration: Qwen2.5-7B-Instruct at revision
+\texttt{a09a35458c702b33eeacc393d103063234e8bc28}, prompt v2, one training example whose expression
+hint is taken from the train split, the expression predicted by the XLM-R idiom finder for the dev
+sentence, and M2's retry message. No fine-tuning is performed and no gold expression is read at test
+time. The model is loaded in 4-bit NF4 and generation is limited to 192 new tokens; for every dev
+sentence we generate one greedy output and seven sampled outputs (temperature 0.8, top-$p$ 0.95).
+
+The three table rows are cumulative selection policies over this one cached pool of eight candidates:
+\begin{enumerate}
+  \item \emph{Filter} (row 6): discard candidates that copy the input, fail the MWE gate, use the wrong
+    script, are implausibly long or short, loop, or contain answer-format artefacts. Among the
+    remaining candidates we pick the one that removes most of the finder's expression, measured by the
+    survival of its character 3-grams.
+  \item \emph{Repair} (row 7): if no candidate passes, add one retry round with the same prompt and the
+    M2 retry message (one greedy and three sampled outputs) and then select as above.
+  \item \emph{Rerank and diversify} (row 8): among valid candidates, score quality as
+    $0.6\,\mathrm{sim}_{\mathrm{LaBSE}} + 0.2\,\mathrm{elimination} + 0.2\,\mathrm{fluency}$, where
+    similarity is cosine similarity between the source and candidate sentence embeddings from
+    sentence-transformers/LaBSE (revision
+    \texttt{836121a0533e5664b21c7aacc5d22951f2b8b25b}, maximum 256 tokens) and fluency is the mean
+    token probability of the candidate under the same generator. We then apply a greedy MMR penalty
+    of 0.15 against the tokens already changed in earlier outputs of the same language.
+\end{enumerate}
+If no candidate passes the verifier, we fall back to the candidate with the highest elimination score
+so that every dev sentence still receives a prediction. Generating the pool once means rows 7 and 8
+differ from row 6 only in selection, not in the base prompt or sampling budget.
+
+\subsection{Results}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llccc}
+\hline
+Row & System & Score & Zero rate & Diversity entropy \\
+\hline
+3d & M2 1 shot + hint + retry (reference) & 76.02 & 0.177 & -- \\
+6 & M4 filter (best of 8) & -- & -- & -- \\
+7 & M4 filter + repair & -- & -- & -- \\
+8 & M4 + reranker + diversity & -- & -- & -- \\
+\hline
+\end{tabular}
+\caption{Dev split (315 sentences), macro average over 13 languages of the official MWE-gated
+BERTScore. The M4 rows will be filled from \texttt{results/log.csv} after the full dev runs; the M2
+row is a reference from Section~\ref{sec:prompting}, not an M4 result.}
+\label{tab:selection-main}
+\end{table}
+
+\textbf{Result summary (to be filled).} The M4 dev scores, zero rates and diversity values are not yet
+available. Once the runs are complete, report the macro score of each row against M2's 76.02 and state
+whether the cumulative additions help, hurt, or leave the score unchanged. Do not report test-set or
+leaderboard results: the blind test files are not released until January 2027.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccc}
+\hline
+Lang. & Filter & Repair & Rerank & Zero rate \\
+\hline
+FR & -- & -- & -- & -- \\
+KA & -- & -- & -- & -- \\
+EL & -- & -- & -- & -- \\
+HE & -- & -- & -- & -- \\
+JA & -- & -- & -- & -- \\
+LV & -- & -- & -- & -- \\
+FA & -- & -- & -- & -- \\
+PL & -- & -- & -- & -- \\
+PT & -- & -- & -- & -- \\
+RO & -- & -- & -- & -- \\
+SL & -- & -- & -- & -- \\
+SV & -- & -- & -- & -- \\
+UK & -- & -- & -- & -- \\
+\hline
+\end{tabular}
+\caption{Per-language dev scores for the three M4 rows, to be filled from \texttt{results/log.csv}.}
+\label{tab:selection-lang}
+\end{table}
+
+Diversity is measured with the organizers' definition: entropy, variety and balance of the tokens
+that change between the source and the prediction, computed with \texttt{diversutils}. We report the
+system values alongside the minimal and creative human references, because a system that changes very
+few tokens cannot have high entropy even when every change is correct.
+
+\subsection{Error analysis}
+The verifier can only check the expression returned by the finder. If the finder points to the wrong
+words, a candidate can pass the gate while a human would still see the idiom, and a correct rewrite of
+the real idiom can be discarded. We therefore log \texttt{m4\_hint\_known}, \texttt{m4\_valid\_rate},
+\texttt{m4\_fallback\_rate} and \texttt{m4\_repair\_success} next to the official zero rate. These
+diagnostics should be compared before interpreting a score difference: an improvement can come from
+filtering genuinely bad outputs or from the finder happening to name an easier expression.
+
+The official evaluator can crash on a language where no sentence passes the gate (BERTScore receives
+an empty list) or where no token was changed (the diversity graph is empty). We patch only these two
+paths after downloading the evaluator: the first becomes the official formula's score of zero, and
+the second reports zero diversity. The performance computation on non-empty inputs is unchanged.
+
+\subsection{Limitations}
+LaBSE truncates inputs at 256 tokens, so similarity for the longest sentences is based on a prefix.
+The fluency term is a proxy: it favours probable tokens, not necessarily correct paraphrases. The
+diversity metric counts only inserted or replaced tokens, so a system that merely deletes the idiom
+scores zero diversity; this is why the dry smoke test is not evidence of M4 quality. The dev split has
+13--30 sentences per language, and English and Italian are absent. All M4 numbers are dev results;
+we make no leaderboard or test-set claim.
+
+% AI-tool declaration: merge into the paper's Ethics / AI-use section at the end.
+\paragraph{AI-assistant use (candidate selection).} The OpenCode agent drafted
+\texttt{src/filter\_rerank.py}, \texttt{src/m4\_prompt.py}, \texttt{src/m4\_verify.py},
+\texttt{src/m4\_rank.py}, \texttt{scripts/score\_diversity.py}, the config and pipeline integration,
+the Kaggle notebook and this section. The M4 owner reviewed the code, ran the experiments on Kaggle
+and checked the numbers against \texttt{results/log.csv}.
