@@ -12,6 +12,7 @@ Usage:
   python scripts/run_zero_shot.py --variant 5_fs3_v3_verify --prompt v3 --retry --shots 3
   python scripts/run_zero_shot.py --variant 7_gemma27b_v2 --prompt v2 --model google/gemma-3-27b-it
   python scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold   # dev upper bound
+  python scripts/run_zero_shot.py --variant 9_zs_org_prompt --prompt org                    # organizers' prompt
   options: [--langs FR PT] [--limit 20] [--batch 8] [--dry] [--show-prompt] [--quant 4bit|8bit|none]
 
 --prompt v1  "replace the idiom by a literal wording". On FR dev it copied 18/19 sentences.
@@ -19,6 +20,9 @@ Usage:
              must be replaced. FR dev: 53.39, but 5 of 8 zeros changed OTHER words of the sentence.
 --prompt v3  the model first names the expression, then rewrites it, keeping names, titles, numbers
              and dates unchanged. Answer format: "EXPRESSION: ..." and "SENTENCE: ..." lines.
+--prompt org the organizers' baseline prompt (racai-ai/mwe_baseline): their system message and user
+             template word for word, LANG filled in. Run it with no --retry, no --shots and no --hint to
+             match their setup; it changes only the model compared with row 0 (gpt-oss -> our model).
 --retry      ask again in the same chat when the answer certainly scores 0:
              the output equals the input, or (v3) every word of the named expression is still there.
              Uses only the model's own answer, no gold information, so it is allowed at test time.
@@ -81,6 +85,17 @@ PROMPTS = {
            "keep names, titles, numbers, dates and all other words exactly as they are.\n"
            "Answer in exactly two lines:\nEXPRESSION: <the expression>\nSENTENCE: <the rewritten sentence>"
            "\n\nSentence: {text}"),
+    # The organizers' baseline prompt (racai-ai/mwe_baseline, templates/template_paraphrasing_user.txt),
+    # copied word for word; only LANG is filled in, as their README asks. Sent with SYSTEM["org"] below.
+    "org": ("Rephrase the following sentence in the {lang} language to remove multiword expressions. "
+            "Keep the same meaning without multiword expressions. Preserve as many words as possible. "
+            "Do not provide explanations. Respond only with the rephrased sentence. SENTENCE\n```{text}```"),
+}
+# System messages (only the organizers' prompt has one: templates/template_paraphrasing_system.txt).
+SYSTEM = {
+    "org": ("You are a linguist specialized in identifying and working with multiword expressions. "
+            "Multiword expressions are idiosyncratic interpretations that cross word boundaries. "
+            "Named entities are not multiword expressions."),
 }
 RETRY_COPY = ("Your sentence is identical to the original, so the multiword expression is still there. "
               "Find the expression and rewrite the sentence again, replacing at least its main word with "
@@ -168,6 +183,8 @@ def clean(s):
 def parse(raw):
     """Model answer -> (expression or None, sentence)."""
     raw = re.sub(r"(?s)<think>.*?(</think>|$)", "", raw)      # thinking models, in case it is still on
+    if a.prompt == "org":                    # the prompt wraps the sentence in ```...```; the answer may too
+        raw = re.sub(r"```[a-zA-Z]*", "\n", raw)
     if a.prompt != "v3":
         return None, clean(raw)
     e = re.search(r"EXPRESSION\s*:\s*(.+)", raw, flags=re.I)
@@ -240,10 +257,11 @@ def chat(text, lang, shots, previous=None, expr=None, hint=None):
     """The conversation for one sentence: few-shot turns, the question, and optionally the retry turn.
     With a hint, every question (examples included) ends with the expression to replace."""
     L = NAMES[lang]
-    msgs = []
+    msgs = [{"role": "system", "content": SYSTEM[a.prompt]}] if a.prompt in SYSTEM else []
 
     def ask(t, h):
-        q = PROMPTS[a.prompt].format(lang=L, text=t) if not msgs else f"Sentence: {t}"
+        first = not any(m["role"] == "user" for m in msgs)
+        q = PROMPTS[a.prompt].format(lang=L, text=t) if first else f"Sentence: {t}"
         return q + (HINT_LINE.format(hint=h) if a.hint != "none" and h else "")
     # The full instruction goes in the first user turn only; later turns are just "Sentence: ...".
     # With no shots and no hint this is exactly the zero-shot conversation.

@@ -74,6 +74,7 @@ One command per table row of the paper. M1's rows are complete. TODO (M2, M3, M4
 | --- | --- | --- | --- |
 | 0 | Organizers' baseline, re-scored on dev | `python scripts/score_dev.py --variant 0_organizer_baseline` | M1 |
 | 1 | Zero-shot LLM, no hint (Qwen2.5-7B-Instruct, 4-bit, prompt v2) | `python scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2` then `python scripts/score_dev.py --variant 2_zs_prompt_v2` | M1 |
+| 1 check | Zero-shot LLM with the organizers' own prompt (their system and user template, word for word): same prompt as row 0, our model, so it separates the effect of the model from that of the prompt | `python scripts/run_zero_shot.py --variant 9_zs_org_prompt --prompt org` then `python scripts/score_dev.py --variant 9_zs_org_prompt` | M1 |
 | 3 | Zero-shot LLM + expression predicted by the idiom finder | `python scripts/find_spans.py --name xlmr_base`, then `python scripts/run_zero_shot.py --variant 3_v2_predhint --prompt v2 --retry --hint pred --hint-dir results/spans/xlmr_base` and `score_dev.py` | M1 |
 | 4 | Zero-shot LLM + gold expression (upper bound, dev only) | `python scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold` then `score_dev.py` | M1 |
 | finder | Idiom finder span F1 and exact match on dev | `python scripts/find_spans.py --name xlmr_base` (logs `span_f1`, `span_exact`); seeds 22 and 33: `--name xlmr_base_s22 --seed 22`, `--name xlmr_base_s33 --seed 33` | M1 |
@@ -81,7 +82,7 @@ One command per table row of the paper. M1's rows are complete. TODO (M2, M3, M4
 | test spans | Finder predictions for the blind test set (January 2027) | `python scripts/find_spans.py --name xlmr_final --train-on all --save --predict-split test.blind` → `results/spans/xlmr_final/test.blind/<LANG>/expressions.json` | M1 |
 | c | Lexicon baseline (no neural model): training idioms matched in the sentence, learned minimal edit or deletion | `python scripts/lexicon_baseline.py` (logs finder_lexicon `span_f1`, `span_exact`, `coverage`), then `python scripts/score_dev.py --variant c_lexicon` | M1 |
 
-Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`.
+Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`. Row 1 check (organizers' prompt): `notebooks/m1_org_prompt.ipynb`.
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
 
