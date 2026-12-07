@@ -74,6 +74,7 @@ One command per table row of the paper. M1 and M2 rows are complete. M3 rows are
 | --- | --- | --- | --- |
 | 0 | Organizers' baseline, re-scored on dev | `python scripts/score_dev.py --variant 0_organizer_baseline` | M1 |
 | 1 | Zero-shot LLM, no hint (Qwen2.5-7B-Instruct, 4-bit, prompt v2) | `python scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2` then `python scripts/score_dev.py --variant 2_zs_prompt_v2` | M1 |
+| 1 check | Zero-shot LLM with the organizers' own prompt (their system and user template, word for word): same prompt as row 0, our model, so it separates the effect of the model from that of the prompt (dev macro 36.57 vs row 0's 70.53: the gap is the model) | `python scripts/run_zero_shot.py --variant 9_zs_org_prompt --prompt org` then `python scripts/score_dev.py --variant 9_zs_org_prompt` | M1 |
 | 3 | Zero-shot LLM + expression predicted by the idiom finder | `python scripts/find_spans.py --name xlmr_base`, then `python scripts/run_zero_shot.py --variant 3_v2_predhint --prompt v2 --retry --hint pred --hint-dir results/spans/xlmr_base` and `score_dev.py` | M1 |
 | 4 | Zero-shot LLM + gold expression (upper bound, dev only) | `python scripts/run_zero_shot.py --variant 8_v2_goldhint --prompt v2 --retry --hint gold` then `score_dev.py` | M1 |
 | finder | Idiom finder span F1 and exact match on dev | `python scripts/find_spans.py --name xlmr_base` (logs `span_f1`, `span_exact`); seeds 22 and 33: `--name xlmr_base_s22 --seed 22`, `--name xlmr_base_s33 --seed 33` | M1 |
@@ -95,7 +96,7 @@ One command per table row of the paper. M1 and M2 rows are complete. M3 rows are
 | 5c | M3 hint-trained best | `python src/finetune.py --mode pooled --seed 12 --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 1`, then `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry --seed 12 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 70.60 mean over seeds 12/22) | M3 |
 | 5d | M3 1-shot ablation | `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry_1shot --seed 12 --max-input-len 1024 --hint-dir results/spans/xlmr_base --retry --shots 1 --shot-seed 4417` (score 70.08 mean) | M3 |
 
-Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`.
+Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`. Row 1 check (organizers' prompt): `notebooks/m1_org_prompt.ipynb`.
 
 Prompt files: `configs/prompts/v2_en.json` (read by `--prompt v2`) and `v2_target.json` (read by `--instr target`). M2 error analysis: `python scripts/export_error_analysis_m2.py`. M2 choices: `docs/m2_design_choices.md`.
 

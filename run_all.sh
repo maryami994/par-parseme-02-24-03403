@@ -68,6 +68,9 @@ step "Row c: lexicon baseline"
 step "Row 1: zero-shot Qwen2.5-7B-Instruct, prompt v2, no hint"
 "$PY" scripts/run_zero_shot.py --variant 2_zs_prompt_v2 --prompt v2
 "$PY" scripts/score_dev.py --variant 2_zs_prompt_v2 "${EVAL_ARG[@]}"
+step "Row 1 check: zero-shot Qwen2.5-7B-Instruct with the organizers' prompt (model vs prompt)"
+"$PY" scripts/run_zero_shot.py --variant 9_zs_org_prompt --prompt org
+"$PY" scripts/score_dev.py --variant 9_zs_org_prompt "${EVAL_ARG[@]}"
 step "Idiom finder: XLM-RoBERTa token tagger (span F1 on dev)"
 "$PY" scripts/find_spans.py --name xlmr_base
 step "Row 3: generator + predicted expression"
