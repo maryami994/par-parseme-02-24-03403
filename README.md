@@ -1,4 +1,4 @@
-# Par-PARSEME (SemEval-2027 Task 4): Team <TEAM-NAME>-<COURSE-CODE>
+# Par-PARSEME (SemEval-2027 Task 4): Team TransformersPrime-02-24-03403
 
 Multilingual paraphrasing of idioms. Input: a plain sentence with one unmarked idiom. Output: a paraphrase in which the idiom is gone and the meaning is kept.
 Task page: https://unidive.lisn.upsaclay.fr/doku.php?id=other-events:par-parseme
