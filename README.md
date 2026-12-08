@@ -120,7 +120,10 @@ M4 keeps M2's prompt fixed (`m2_fs1_hint_retry`: prompt v2, 1 train example, pre
 
 - Code: `src/filter_rerank.py`, `src/m4_prompt.py`, `src/m4_verify.py`, `src/m4_rank.py`
 - Diversity scorer: `scripts/score_diversity.py` (official changed-token entropy/variety/balance)
+- Design choices: `docs/m4_design_choices.md`
+- Discussion/Q&A: `docs/m4_discussion_qa.md`
 - Slide: `docs/m4_slide.md`
+- Error analysis: `results/error_analysis/m4_error_counts.md` (regenerate with `python scripts/export_error_analysis_m4.py`)
 - Candidate pool: `results/preds/_m4_pool_s<seed>/<LANG>/candidates.json`; rows 7 and 8 reuse it
 - Opt-in run: `RUN_M4=1 bash run_all.sh` (one seed by default; `M4_SEEDS="11 22 33"` for the paper)
 
