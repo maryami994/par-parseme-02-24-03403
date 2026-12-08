@@ -1391,3 +1391,1368 @@ time,member,variant,language,seed,split,metric,value
 2026-12-07 15:49,M1,9_zs_org_prompt,SV,0,dev,zero_rate,0.462
 2026-12-07 15:49,M1,9_zs_org_prompt,UK,0,dev,auto_bertscore,52.55
 2026-12-07 15:49,M1,9_zs_org_prompt,UK,0,dev,zero_rate,0.407
+2026-12-07 00:57,M4,m4_filter_s11,FR,11,dev,m4_hint_known,0.9474
+2026-12-07 00:57,M4,m4_filter_s11,FR,11,dev,m4_valid_rate,0.9474
+2026-12-07 00:57,M4,m4_filter_s11,FR,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,FR,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,FR,11,dev,m4_fallback_rate,0.0526
+2026-12-07 00:57,M4,m4_filter_s11,FR,11,dev,m4_mean_elimination,0.8947
+2026-12-07 00:57,M4,m4_filter_s11,FR,11,dev,m4_mean_candidates,2.8947
+2026-12-07 00:57,M4,m4_filter_s11,KA,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,KA,11,dev,m4_valid_rate,0.9
+2026-12-07 00:57,M4,m4_filter_s11,KA,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,KA,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,KA,11,dev,m4_fallback_rate,0.1
+2026-12-07 00:57,M4,m4_filter_s11,KA,11,dev,m4_mean_elimination,0.9
+2026-12-07 00:57,M4,m4_filter_s11,KA,11,dev,m4_mean_candidates,6.3667
+2026-12-07 00:57,M4,m4_filter_s11,EL,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,EL,11,dev,m4_valid_rate,0.9655
+2026-12-07 00:57,M4,m4_filter_s11,EL,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,EL,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,EL,11,dev,m4_fallback_rate,0.0345
+2026-12-07 00:57,M4,m4_filter_s11,EL,11,dev,m4_mean_elimination,0.8621
+2026-12-07 00:57,M4,m4_filter_s11,EL,11,dev,m4_mean_candidates,6.3103
+2026-12-07 00:57,M4,m4_filter_s11,HE,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,HE,11,dev,m4_valid_rate,0.9286
+2026-12-07 00:57,M4,m4_filter_s11,HE,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,HE,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,HE,11,dev,m4_fallback_rate,0.0714
+2026-12-07 00:57,M4,m4_filter_s11,HE,11,dev,m4_mean_elimination,0.8929
+2026-12-07 00:57,M4,m4_filter_s11,HE,11,dev,m4_mean_candidates,7.1429
+2026-12-07 00:57,M4,m4_filter_s11,JA,11,dev,m4_hint_known,0.88
+2026-12-07 00:57,M4,m4_filter_s11,JA,11,dev,m4_valid_rate,0.84
+2026-12-07 00:57,M4,m4_filter_s11,JA,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,JA,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,JA,11,dev,m4_fallback_rate,0.16
+2026-12-07 00:57,M4,m4_filter_s11,JA,11,dev,m4_mean_elimination,0.96
+2026-12-07 00:57,M4,m4_filter_s11,JA,11,dev,m4_mean_candidates,4.28
+2026-12-07 00:57,M4,m4_filter_s11,LV,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,LV,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_filter_s11,LV,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,LV,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,LV,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,LV,11,dev,m4_mean_elimination,0.9286
+2026-12-07 00:57,M4,m4_filter_s11,LV,11,dev,m4_mean_candidates,5.9643
+2026-12-07 00:57,M4,m4_filter_s11,FA,11,dev,m4_hint_known,0.95
+2026-12-07 00:57,M4,m4_filter_s11,FA,11,dev,m4_valid_rate,0.95
+2026-12-07 00:57,M4,m4_filter_s11,FA,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,FA,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,FA,11,dev,m4_fallback_rate,0.05
+2026-12-07 00:57,M4,m4_filter_s11,FA,11,dev,m4_mean_elimination,0.95
+2026-12-07 00:57,M4,m4_filter_s11,FA,11,dev,m4_mean_candidates,5.3
+2026-12-07 00:57,M4,m4_filter_s11,PL,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,PL,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_filter_s11,PL,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,PL,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,PL,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,PL,11,dev,m4_mean_elimination,0.8
+2026-12-07 00:57,M4,m4_filter_s11,PL,11,dev,m4_mean_candidates,4.3333
+2026-12-07 00:57,M4,m4_filter_s11,PT,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,PT,11,dev,m4_valid_rate,0.9655
+2026-12-07 00:57,M4,m4_filter_s11,PT,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,PT,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,PT,11,dev,m4_fallback_rate,0.0345
+2026-12-07 00:57,M4,m4_filter_s11,PT,11,dev,m4_mean_elimination,0.8276
+2026-12-07 00:57,M4,m4_filter_s11,PT,11,dev,m4_mean_candidates,2.8621
+2026-12-07 00:57,M4,m4_filter_s11,RO,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,RO,11,dev,m4_valid_rate,0.963
+2026-12-07 00:57,M4,m4_filter_s11,RO,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,RO,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,RO,11,dev,m4_fallback_rate,0.037
+2026-12-07 00:57,M4,m4_filter_s11,RO,11,dev,m4_mean_elimination,0.8889
+2026-12-07 00:57,M4,m4_filter_s11,RO,11,dev,m4_mean_candidates,4.4444
+2026-12-07 00:57,M4,m4_filter_s11,SL,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,SL,11,dev,m4_valid_rate,0.96
+2026-12-07 00:57,M4,m4_filter_s11,SL,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,SL,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,SL,11,dev,m4_fallback_rate,0.04
+2026-12-07 00:57,M4,m4_filter_s11,SL,11,dev,m4_mean_elimination,0.76
+2026-12-07 00:57,M4,m4_filter_s11,SL,11,dev,m4_mean_candidates,6.48
+2026-12-07 00:57,M4,m4_filter_s11,SV,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,SV,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_filter_s11,SV,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,SV,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,SV,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,SV,11,dev,m4_mean_elimination,0.8462
+2026-12-07 00:57,M4,m4_filter_s11,SV,11,dev,m4_mean_candidates,4.3846
+2026-12-07 00:57,M4,m4_filter_s11,UK,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_filter_s11,UK,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_filter_s11,UK,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,UK,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_filter_s11,UK,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_filter_s11,UK,11,dev,m4_mean_elimination,0.963
+2026-12-07 00:57,M4,m4_filter_s11,UK,11,dev,m4_mean_candidates,5.5185
+2026-12-07 00:57,M4,m4_repair_s11,FR,11,dev,m4_hint_known,0.9474
+2026-12-07 00:57,M4,m4_repair_s11,FR,11,dev,m4_valid_rate,0.9474
+2026-12-07 00:57,M4,m4_repair_s11,FR,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,FR,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_repair_s11,FR,11,dev,m4_fallback_rate,0.0526
+2026-12-07 00:57,M4,m4_repair_s11,FR,11,dev,m4_mean_elimination,0.8947
+2026-12-07 00:57,M4,m4_repair_s11,FR,11,dev,m4_mean_candidates,2.8947
+2026-12-07 00:57,M4,m4_repair_s11,KA,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,KA,11,dev,m4_valid_rate,0.9333
+2026-12-07 00:57,M4,m4_repair_s11,KA,11,dev,m4_repair_rate,0.0333
+2026-12-07 00:57,M4,m4_repair_s11,KA,11,dev,m4_repair_success,1.0
+2026-12-07 00:57,M4,m4_repair_s11,KA,11,dev,m4_fallback_rate,0.0667
+2026-12-07 00:57,M4,m4_repair_s11,KA,11,dev,m4_mean_elimination,0.9333
+2026-12-07 00:57,M4,m4_repair_s11,KA,11,dev,m4_mean_candidates,6.5
+2026-12-07 00:57,M4,m4_repair_s11,EL,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,EL,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,EL,11,dev,m4_repair_rate,0.0345
+2026-12-07 00:57,M4,m4_repair_s11,EL,11,dev,m4_repair_success,1.0
+2026-12-07 00:57,M4,m4_repair_s11,EL,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,EL,11,dev,m4_mean_elimination,0.8966
+2026-12-07 00:57,M4,m4_repair_s11,EL,11,dev,m4_mean_candidates,6.3793
+2026-12-07 00:57,M4,m4_repair_s11,HE,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,HE,11,dev,m4_valid_rate,0.9643
+2026-12-07 00:57,M4,m4_repair_s11,HE,11,dev,m4_repair_rate,0.0714
+2026-12-07 00:57,M4,m4_repair_s11,HE,11,dev,m4_repair_success,0.5
+2026-12-07 00:57,M4,m4_repair_s11,HE,11,dev,m4_fallback_rate,0.0357
+2026-12-07 00:57,M4,m4_repair_s11,HE,11,dev,m4_mean_elimination,0.8929
+2026-12-07 00:57,M4,m4_repair_s11,HE,11,dev,m4_mean_candidates,7.4286
+2026-12-07 00:57,M4,m4_repair_s11,JA,11,dev,m4_hint_known,0.88
+2026-12-07 00:57,M4,m4_repair_s11,JA,11,dev,m4_valid_rate,0.84
+2026-12-07 00:57,M4,m4_repair_s11,JA,11,dev,m4_repair_rate,0.04
+2026-12-07 00:57,M4,m4_repair_s11,JA,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_repair_s11,JA,11,dev,m4_fallback_rate,0.16
+2026-12-07 00:57,M4,m4_repair_s11,JA,11,dev,m4_mean_elimination,0.96
+2026-12-07 00:57,M4,m4_repair_s11,JA,11,dev,m4_mean_candidates,4.4
+2026-12-07 00:57,M4,m4_repair_s11,LV,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,LV,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,LV,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,LV,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_repair_s11,LV,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,LV,11,dev,m4_mean_elimination,0.9286
+2026-12-07 00:57,M4,m4_repair_s11,LV,11,dev,m4_mean_candidates,5.9643
+2026-12-07 00:57,M4,m4_repair_s11,FA,11,dev,m4_hint_known,0.95
+2026-12-07 00:57,M4,m4_repair_s11,FA,11,dev,m4_valid_rate,0.95
+2026-12-07 00:57,M4,m4_repair_s11,FA,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,FA,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_repair_s11,FA,11,dev,m4_fallback_rate,0.05
+2026-12-07 00:57,M4,m4_repair_s11,FA,11,dev,m4_mean_elimination,0.95
+2026-12-07 00:57,M4,m4_repair_s11,FA,11,dev,m4_mean_candidates,5.3
+2026-12-07 00:57,M4,m4_repair_s11,PL,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,PL,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,PL,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,PL,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_repair_s11,PL,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,PL,11,dev,m4_mean_elimination,0.8
+2026-12-07 00:57,M4,m4_repair_s11,PL,11,dev,m4_mean_candidates,4.3333
+2026-12-07 00:57,M4,m4_repair_s11,PT,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,PT,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,PT,11,dev,m4_repair_rate,0.0345
+2026-12-07 00:57,M4,m4_repair_s11,PT,11,dev,m4_repair_success,1.0
+2026-12-07 00:57,M4,m4_repair_s11,PT,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,PT,11,dev,m4_mean_elimination,0.8621
+2026-12-07 00:57,M4,m4_repair_s11,PT,11,dev,m4_mean_candidates,2.9655
+2026-12-07 00:57,M4,m4_repair_s11,RO,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,RO,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,RO,11,dev,m4_repair_rate,0.037
+2026-12-07 00:57,M4,m4_repair_s11,RO,11,dev,m4_repair_success,1.0
+2026-12-07 00:57,M4,m4_repair_s11,RO,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,RO,11,dev,m4_mean_elimination,0.9259
+2026-12-07 00:57,M4,m4_repair_s11,RO,11,dev,m4_mean_candidates,4.5926
+2026-12-07 00:57,M4,m4_repair_s11,SL,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,SL,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,SL,11,dev,m4_repair_rate,0.04
+2026-12-07 00:57,M4,m4_repair_s11,SL,11,dev,m4_repair_success,1.0
+2026-12-07 00:57,M4,m4_repair_s11,SL,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,SL,11,dev,m4_mean_elimination,0.8
+2026-12-07 00:57,M4,m4_repair_s11,SL,11,dev,m4_mean_candidates,6.56
+2026-12-07 00:57,M4,m4_repair_s11,SV,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,SV,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,SV,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,SV,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_repair_s11,SV,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,SV,11,dev,m4_mean_elimination,0.8462
+2026-12-07 00:57,M4,m4_repair_s11,SV,11,dev,m4_mean_candidates,4.3846
+2026-12-07 00:57,M4,m4_repair_s11,UK,11,dev,m4_hint_known,1.0
+2026-12-07 00:57,M4,m4_repair_s11,UK,11,dev,m4_valid_rate,1.0
+2026-12-07 00:57,M4,m4_repair_s11,UK,11,dev,m4_repair_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,UK,11,dev,m4_repair_success,0.0
+2026-12-07 00:57,M4,m4_repair_s11,UK,11,dev,m4_fallback_rate,0.0
+2026-12-07 00:57,M4,m4_repair_s11,UK,11,dev,m4_mean_elimination,0.963
+2026-12-07 00:57,M4,m4_repair_s11,UK,11,dev,m4_mean_candidates,5.5185
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_hint_known,0.9474
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_valid_rate,0.9474
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_repair_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_repair_success,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_fallback_rate,0.0526
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_mean_elimination,0.8947
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_mean_candidates,2.8947
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_mean_semantic,0.9685
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_mean_fluency,0.0725
+2026-12-07 01:00,M4,m4_rerank_s11,FR,11,dev,m4_mean_diversity_penalty,0.0121
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_valid_rate,0.9333
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_repair_rate,0.0333
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_repair_success,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_fallback_rate,0.0667
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_mean_elimination,0.9333
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_mean_candidates,6.5
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_mean_semantic,0.9462
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_mean_fluency,0.2263
+2026-12-07 01:00,M4,m4_rerank_s11,KA,11,dev,m4_mean_diversity_penalty,0.0013
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_repair_rate,0.0345
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_repair_success,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_mean_elimination,0.8966
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_mean_candidates,6.3793
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_mean_semantic,0.9329
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_mean_fluency,0.1982
+2026-12-07 01:00,M4,m4_rerank_s11,EL,11,dev,m4_mean_diversity_penalty,0.0043
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_valid_rate,0.9643
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_repair_rate,0.0714
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_repair_success,0.5
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_fallback_rate,0.0357
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_mean_elimination,0.8929
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_mean_candidates,7.4286
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_mean_semantic,0.9625
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_mean_fluency,0.0103
+2026-12-07 01:00,M4,m4_rerank_s11,HE,11,dev,m4_mean_diversity_penalty,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_hint_known,0.88
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_valid_rate,0.84
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_repair_rate,0.04
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_repair_success,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_fallback_rate,0.16
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_mean_elimination,0.92
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_mean_candidates,4.4
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_mean_semantic,0.9475
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_mean_fluency,0.0339
+2026-12-07 01:00,M4,m4_rerank_s11,JA,11,dev,m4_mean_diversity_penalty,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_repair_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_repair_success,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_mean_elimination,0.9286
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_mean_candidates,5.9643
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_mean_semantic,0.9442
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_mean_fluency,0.0249
+2026-12-07 01:00,M4,m4_rerank_s11,LV,11,dev,m4_mean_diversity_penalty,0.0039
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_hint_known,0.95
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_valid_rate,0.95
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_repair_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_repair_success,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_fallback_rate,0.05
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_mean_elimination,0.95
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_mean_candidates,5.3
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_mean_semantic,0.9646
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_mean_fluency,0.0757
+2026-12-07 01:00,M4,m4_rerank_s11,FA,11,dev,m4_mean_diversity_penalty,0.0163
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_repair_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_repair_success,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_mean_elimination,0.8
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_mean_candidates,4.3333
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_mean_semantic,0.9568
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_mean_fluency,0.0364
+2026-12-07 01:00,M4,m4_rerank_s11,PL,11,dev,m4_mean_diversity_penalty,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_repair_rate,0.0345
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_repair_success,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_mean_elimination,0.8621
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_mean_candidates,2.9655
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_mean_semantic,0.9744
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_mean_fluency,0.0521
+2026-12-07 01:00,M4,m4_rerank_s11,PT,11,dev,m4_mean_diversity_penalty,0.0107
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_repair_rate,0.037
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_repair_success,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_mean_elimination,0.9259
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_mean_candidates,4.5926
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_mean_semantic,0.9823
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_mean_fluency,0.0396
+2026-12-07 01:00,M4,m4_rerank_s11,RO,11,dev,m4_mean_diversity_penalty,0.0074
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_repair_rate,0.04
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_repair_success,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_mean_elimination,0.8
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_mean_candidates,6.56
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_mean_semantic,0.9657
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_mean_fluency,0.0114
+2026-12-07 01:00,M4,m4_rerank_s11,SL,11,dev,m4_mean_diversity_penalty,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_repair_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_repair_success,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_mean_elimination,0.8462
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_mean_candidates,4.3846
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_mean_semantic,0.988
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_mean_fluency,0.0284
+2026-12-07 01:00,M4,m4_rerank_s11,SV,11,dev,m4_mean_diversity_penalty,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_hint_known,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_valid_rate,1.0
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_repair_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_repair_success,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_fallback_rate,0.0
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_mean_elimination,0.963
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_mean_candidates,5.5185
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_mean_semantic,0.9501
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_mean_fluency,0.0672
+2026-12-07 01:00,M4,m4_rerank_s11,UK,11,dev,m4_mean_diversity_penalty,0.0053
+2026-12-07 01:00,M4,m4_filter_s11,FR,11,dev,auto_bertscore,70.23
+2026-12-07 01:00,M4,m4_filter_s11,FR,11,dev,zero_rate,0.263
+2026-12-07 01:00,M4,m4_filter_s11,KA,11,dev,auto_bertscore,80.02
+2026-12-07 01:00,M4,m4_filter_s11,KA,11,dev,zero_rate,0.133
+2026-12-07 01:00,M4,m4_filter_s11,EL,11,dev,auto_bertscore,75.99
+2026-12-07 01:00,M4,m4_filter_s11,EL,11,dev,zero_rate,0.138
+2026-12-07 01:01,M4,m4_filter_s11,HE,11,dev,auto_bertscore,68.56
+2026-12-07 01:01,M4,m4_filter_s11,HE,11,dev,zero_rate,0.25
+2026-12-07 01:01,M4,m4_filter_s11,JA,11,dev,auto_bertscore,65.97
+2026-12-07 01:01,M4,m4_filter_s11,JA,11,dev,zero_rate,0.28
+2026-12-07 01:01,M4,m4_filter_s11,LV,11,dev,auto_bertscore,79.83
+2026-12-07 01:01,M4,m4_filter_s11,LV,11,dev,zero_rate,0.143
+2026-12-07 01:02,M4,m4_filter_s11,FA,11,dev,auto_bertscore,69.86
+2026-12-07 01:02,M4,m4_filter_s11,FA,11,dev,zero_rate,0.2
+2026-12-07 01:02,M4,m4_filter_s11,PL,11,dev,auto_bertscore,85.7
+2026-12-07 01:02,M4,m4_filter_s11,PL,11,dev,zero_rate,0.067
+2026-12-07 01:02,M4,m4_filter_s11,PT,11,dev,auto_bertscore,81.73
+2026-12-07 01:02,M4,m4_filter_s11,PT,11,dev,zero_rate,0.138
+2026-12-07 01:02,M4,m4_filter_s11,RO,11,dev,auto_bertscore,71.35
+2026-12-07 01:02,M4,m4_filter_s11,RO,11,dev,zero_rate,0.259
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,auto_bertscore,81.67
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,zero_rate,0.12
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,auto_bertscore,73.31
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,zero_rate,0.231
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,auto_bertscore,87.51
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,zero_rate,0.037
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_entropy,3.283
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_variety,27.0
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_balance,0.996
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_entropy_minimal,3.679
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_variety_minimal,46.0
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_balance_minimal,0.961
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_entropy_creative,4.118
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_variety_creative,68.0
+2026-12-07 01:03,M4,m4_filter_s11,FR,11,dev,diversity_balance_creative,0.976
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_entropy,4.071
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_variety,59.0
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_balance,0.998
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_entropy_minimal,3.54
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_variety_minimal,36.0
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_balance_minimal,0.988
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_entropy_creative,4.08
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_variety_creative,62.0
+2026-12-07 01:03,M4,m4_filter_s11,KA,11,dev,diversity_balance_creative,0.988
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_entropy,4.169
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_variety,65.0
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_balance,0.999
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_entropy_minimal,4.326
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_variety_minimal,77.0
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_balance_minimal,0.996
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_entropy_creative,4.638
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_variety_creative,113.0
+2026-12-07 01:03,M4,m4_filter_s11,EL,11,dev,diversity_balance_creative,0.981
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_entropy,4.105
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_variety,61.0
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_balance,0.999
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_entropy_minimal,3.917
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_variety_minimal,52.0
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_balance_minimal,0.991
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_entropy_creative,4.34
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_variety_creative,81.0
+2026-12-07 01:03,M4,m4_filter_s11,HE,11,dev,diversity_balance_creative,0.988
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_entropy,3.332
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_variety,28.0
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_balance,1.0
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_entropy_minimal,3.753
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_variety_minimal,43.0
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_balance_minimal,0.998
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_entropy_creative,3.401
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_variety_creative,30.0
+2026-12-07 01:03,M4,m4_filter_s11,JA,11,dev,diversity_balance_creative,1.0
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_entropy,4.054
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_variety,58.0
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_balance,0.998
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_entropy_minimal,3.994
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_variety_minimal,55.0
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_balance_minimal,0.997
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_entropy_creative,4.313
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_variety_creative,76.0
+2026-12-07 01:03,M4,m4_filter_s11,LV,11,dev,diversity_balance_creative,0.996
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_entropy,3.62
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_variety,39.0
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_balance,0.988
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_entropy_minimal,3.77
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_variety_minimal,47.0
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_balance_minimal,0.979
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_entropy_creative,4.285
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_variety_creative,80.0
+2026-12-07 01:03,M4,m4_filter_s11,FA,11,dev,diversity_balance_creative,0.978
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_entropy,3.205
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_variety,25.0
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_balance,0.996
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_entropy_minimal,3.379
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_variety_minimal,30.0
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_balance_minimal,0.994
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_entropy_creative,4.524
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_variety_creative,96.0
+2026-12-07 01:03,M4,m4_filter_s11,PL,11,dev,diversity_balance_creative,0.991
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_entropy,4.007
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_variety,57.0
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_balance,0.991
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_entropy_minimal,4.251
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_variety_minimal,78.0
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_balance_minimal,0.976
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_entropy_creative,4.545
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_variety_creative,108.0
+2026-12-07 01:03,M4,m4_filter_s11,PT,11,dev,diversity_balance_creative,0.971
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_entropy,3.791
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_variety,45.0
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_balance,0.996
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_entropy_minimal,3.871
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_variety_minimal,48.0
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_balance_minimal,1.0
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_entropy_creative,4.457
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_variety_creative,92.0
+2026-12-07 01:03,M4,m4_filter_s11,RO,11,dev,diversity_balance_creative,0.986
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_entropy,4.025
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_variety,57.0
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_balance,0.996
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_entropy_minimal,3.866
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_variety_minimal,49.0
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_balance_minimal,0.993
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_entropy_creative,4.237
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_variety_creative,77.0
+2026-12-07 01:03,M4,m4_filter_s11,SL,11,dev,diversity_balance_creative,0.975
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_entropy,2.944
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_variety,19.0
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_balance,1.0
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_entropy_minimal,3.244
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_variety_minimal,26.0
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_balance_minimal,0.996
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_entropy_creative,4.146
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_variety_creative,65.0
+2026-12-07 01:03,M4,m4_filter_s11,SV,11,dev,diversity_balance_creative,0.993
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_entropy,4.094
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_variety,60.0
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_balance,1.0
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_entropy_minimal,4.037
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_variety_minimal,57.0
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_balance_minimal,0.998
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_entropy_creative,4.813
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_variety_creative,132.0
+2026-12-07 01:03,M4,m4_filter_s11,UK,11,dev,diversity_balance_creative,0.986
+2026-12-07 01:03,M4,m4_repair_s11,FR,11,dev,auto_bertscore,70.23
+2026-12-07 01:03,M4,m4_repair_s11,FR,11,dev,zero_rate,0.263
+2026-12-07 01:04,M4,m4_repair_s11,KA,11,dev,auto_bertscore,83.05
+2026-12-07 01:04,M4,m4_repair_s11,KA,11,dev,zero_rate,0.1
+2026-12-07 01:04,M4,m4_repair_s11,EL,11,dev,auto_bertscore,79.0
+2026-12-07 01:04,M4,m4_repair_s11,EL,11,dev,zero_rate,0.103
+2026-12-07 01:04,M4,m4_repair_s11,HE,11,dev,auto_bertscore,69.52
+2026-12-07 01:04,M4,m4_repair_s11,HE,11,dev,zero_rate,0.25
+2026-12-07 01:04,M4,m4_repair_s11,JA,11,dev,auto_bertscore,65.97
+2026-12-07 01:04,M4,m4_repair_s11,JA,11,dev,zero_rate,0.28
+2026-12-07 01:05,M4,m4_repair_s11,LV,11,dev,auto_bertscore,79.83
+2026-12-07 01:05,M4,m4_repair_s11,LV,11,dev,zero_rate,0.143
+2026-12-07 01:05,M4,m4_repair_s11,FA,11,dev,auto_bertscore,69.86
+2026-12-07 01:05,M4,m4_repair_s11,FA,11,dev,zero_rate,0.2
+2026-12-07 01:05,M4,m4_repair_s11,PL,11,dev,auto_bertscore,85.7
+2026-12-07 01:05,M4,m4_repair_s11,PL,11,dev,zero_rate,0.067
+2026-12-07 01:06,M4,m4_repair_s11,PT,11,dev,auto_bertscore,78.29
+2026-12-07 01:06,M4,m4_repair_s11,PT,11,dev,zero_rate,0.172
+2026-12-07 01:06,M4,m4_repair_s11,RO,11,dev,auto_bertscore,71.35
+2026-12-07 01:06,M4,m4_repair_s11,RO,11,dev,zero_rate,0.259
+2026-12-07 01:06,M4,m4_repair_s11,SL,11,dev,auto_bertscore,81.67
+2026-12-07 01:06,M4,m4_repair_s11,SL,11,dev,zero_rate,0.12
+2026-12-07 01:06,M4,m4_repair_s11,SV,11,dev,auto_bertscore,73.31
+2026-12-07 01:06,M4,m4_repair_s11,SV,11,dev,zero_rate,0.231
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,auto_bertscore,87.51
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,zero_rate,0.037
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_entropy,3.283
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_variety,27.0
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_balance,0.996
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_entropy_minimal,3.679
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_variety_minimal,46.0
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_balance_minimal,0.961
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_entropy_creative,4.118
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_variety_creative,68.0
+2026-12-07 01:07,M4,m4_repair_s11,FR,11,dev,diversity_balance_creative,0.976
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_entropy,4.071
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_variety,59.0
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_balance,0.998
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_entropy_minimal,3.54
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_variety_minimal,36.0
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_balance_minimal,0.988
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_entropy_creative,4.08
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_variety_creative,62.0
+2026-12-07 01:07,M4,m4_repair_s11,KA,11,dev,diversity_balance_creative,0.988
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_entropy,4.184
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_variety,66.0
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_balance,0.999
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_entropy_minimal,4.326
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_variety_minimal,77.0
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_balance_minimal,0.996
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_entropy_creative,4.638
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_variety_creative,113.0
+2026-12-07 01:07,M4,m4_repair_s11,EL,11,dev,diversity_balance_creative,0.981
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_entropy,4.019
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_variety,56.0
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_balance,0.998
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_entropy_minimal,3.917
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_variety_minimal,52.0
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_balance_minimal,0.991
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_entropy_creative,4.34
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_variety_creative,81.0
+2026-12-07 01:07,M4,m4_repair_s11,HE,11,dev,diversity_balance_creative,0.988
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_entropy,3.332
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_variety,28.0
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_balance,1.0
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_entropy_minimal,3.753
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_variety_minimal,43.0
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_balance_minimal,0.998
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_entropy_creative,3.401
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_variety_creative,30.0
+2026-12-07 01:07,M4,m4_repair_s11,JA,11,dev,diversity_balance_creative,1.0
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_entropy,4.054
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_variety,58.0
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_balance,0.998
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_entropy_minimal,3.994
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_variety_minimal,55.0
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_balance_minimal,0.997
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_entropy_creative,4.313
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_variety_creative,76.0
+2026-12-07 01:07,M4,m4_repair_s11,LV,11,dev,diversity_balance_creative,0.996
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_entropy,3.62
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_variety,39.0
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_balance,0.988
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_entropy_minimal,3.77
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_variety_minimal,47.0
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_balance_minimal,0.979
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_entropy_creative,4.285
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_variety_creative,80.0
+2026-12-07 01:07,M4,m4_repair_s11,FA,11,dev,diversity_balance_creative,0.978
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_entropy,3.205
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_variety,25.0
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_balance,0.996
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_entropy_minimal,3.379
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_variety_minimal,30.0
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_balance_minimal,0.994
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_entropy_creative,4.524
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_variety_creative,96.0
+2026-12-07 01:07,M4,m4_repair_s11,PL,11,dev,diversity_balance_creative,0.991
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_entropy,4.007
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_variety,57.0
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_balance,0.991
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_entropy_minimal,4.251
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_variety_minimal,78.0
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_balance_minimal,0.976
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_entropy_creative,4.545
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_variety_creative,108.0
+2026-12-07 01:07,M4,m4_repair_s11,PT,11,dev,diversity_balance_creative,0.971
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_entropy,3.835
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_variety,47.0
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_balance,0.996
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_entropy_minimal,3.871
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_variety_minimal,48.0
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_balance_minimal,1.0
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_entropy_creative,4.457
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_variety_creative,92.0
+2026-12-07 01:07,M4,m4_repair_s11,RO,11,dev,diversity_balance_creative,0.986
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_entropy,4.043
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_variety,58.0
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_balance,0.996
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_entropy_minimal,3.866
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_variety_minimal,49.0
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_balance_minimal,0.993
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_entropy_creative,4.237
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_variety_creative,77.0
+2026-12-07 01:07,M4,m4_repair_s11,SL,11,dev,diversity_balance_creative,0.975
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_entropy,2.944
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_variety,19.0
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_balance,1.0
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_entropy_minimal,3.244
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_variety_minimal,26.0
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_balance_minimal,0.996
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_entropy_creative,4.146
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_variety_creative,65.0
+2026-12-07 01:07,M4,m4_repair_s11,SV,11,dev,diversity_balance_creative,0.993
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_entropy,4.094
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_variety,60.0
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_balance,1.0
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_entropy_minimal,4.037
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_variety_minimal,57.0
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_balance_minimal,0.998
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_entropy_creative,4.813
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_variety_creative,132.0
+2026-12-07 01:07,M4,m4_repair_s11,UK,11,dev,diversity_balance_creative,0.986
+2026-12-07 01:07,M4,m4_rerank_s11,FR,11,dev,auto_bertscore,70.41
+2026-12-07 01:07,M4,m4_rerank_s11,FR,11,dev,zero_rate,0.263
+2026-12-07 01:07,M4,m4_rerank_s11,KA,11,dev,auto_bertscore,83.11
+2026-12-07 01:07,M4,m4_rerank_s11,KA,11,dev,zero_rate,0.1
+2026-12-07 01:07,M4,m4_rerank_s11,EL,11,dev,auto_bertscore,79.44
+2026-12-07 01:07,M4,m4_rerank_s11,EL,11,dev,zero_rate,0.103
+2026-12-07 01:08,M4,m4_rerank_s11,HE,11,dev,auto_bertscore,67.44
+2026-12-07 01:08,M4,m4_rerank_s11,HE,11,dev,zero_rate,0.286
+2026-12-07 01:08,M4,m4_rerank_s11,JA,11,dev,auto_bertscore,66.43
+2026-12-07 01:08,M4,m4_rerank_s11,JA,11,dev,zero_rate,0.28
+2026-12-07 01:08,M4,m4_rerank_s11,LV,11,dev,auto_bertscore,76.61
+2026-12-07 01:08,M4,m4_rerank_s11,LV,11,dev,zero_rate,0.179
+2026-12-07 01:09,M4,m4_rerank_s11,FA,11,dev,auto_bertscore,62.58
+2026-12-07 01:09,M4,m4_rerank_s11,FA,11,dev,zero_rate,0.3
+2026-12-07 01:09,M4,m4_rerank_s11,PL,11,dev,auto_bertscore,86.15
+2026-12-07 01:09,M4,m4_rerank_s11,PL,11,dev,zero_rate,0.067
+2026-12-07 01:09,M4,m4_rerank_s11,PT,11,dev,auto_bertscore,75.18
+2026-12-07 01:09,M4,m4_rerank_s11,PT,11,dev,zero_rate,0.207
+2026-12-07 01:09,M4,m4_rerank_s11,RO,11,dev,auto_bertscore,71.34
+2026-12-07 01:09,M4,m4_rerank_s11,RO,11,dev,zero_rate,0.259
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,auto_bertscore,81.86
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,zero_rate,0.12
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,auto_bertscore,73.59
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,zero_rate,0.231
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,auto_bertscore,91.83
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,zero_rate,0.0
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_entropy,3.332
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_variety,28.0
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_entropy_minimal,3.679
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_variety_minimal,46.0
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_balance_minimal,0.961
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_entropy_creative,4.118
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_variety_creative,68.0
+2026-12-07 01:10,M4,m4_rerank_s11,FR,11,dev,diversity_balance_creative,0.976
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_entropy,4.105
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_variety,61.0
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_balance,0.999
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_entropy_minimal,3.54
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_variety_minimal,36.0
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_balance_minimal,0.988
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_entropy_creative,4.08
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_variety_creative,62.0
+2026-12-07 01:10,M4,m4_rerank_s11,KA,11,dev,diversity_balance_creative,0.988
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_entropy,4.214
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_variety,68.0
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_balance,0.999
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_entropy_minimal,4.326
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_variety_minimal,77.0
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_balance_minimal,0.996
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_entropy_creative,4.638
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_variety_creative,113.0
+2026-12-07 01:10,M4,m4_rerank_s11,EL,11,dev,diversity_balance_creative,0.981
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_entropy,3.989
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_variety,54.0
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_entropy_minimal,3.917
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_variety_minimal,52.0
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_balance_minimal,0.991
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_entropy_creative,4.34
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_variety_creative,81.0
+2026-12-07 01:10,M4,m4_rerank_s11,HE,11,dev,diversity_balance_creative,0.988
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_entropy,3.258
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_variety,26.0
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_entropy_minimal,3.753
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_variety_minimal,43.0
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_balance_minimal,0.998
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_entropy_creative,3.401
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_variety_creative,30.0
+2026-12-07 01:10,M4,m4_rerank_s11,JA,11,dev,diversity_balance_creative,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_entropy,3.951
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_variety,52.0
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_entropy_minimal,3.994
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_variety_minimal,55.0
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_balance_minimal,0.997
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_entropy_creative,4.313
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_variety_creative,76.0
+2026-12-07 01:10,M4,m4_rerank_s11,LV,11,dev,diversity_balance_creative,0.996
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_entropy,3.522
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_variety,35.0
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_balance,0.991
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_entropy_minimal,3.77
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_variety_minimal,47.0
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_balance_minimal,0.979
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_entropy_creative,4.285
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_variety_creative,80.0
+2026-12-07 01:10,M4,m4_rerank_s11,FA,11,dev,diversity_balance_creative,0.978
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_entropy,3.332
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_variety,28.0
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_entropy_minimal,3.379
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_variety_minimal,30.0
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_balance_minimal,0.994
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_entropy_creative,4.524
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_variety_creative,96.0
+2026-12-07 01:10,M4,m4_rerank_s11,PL,11,dev,diversity_balance_creative,0.991
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_entropy,4.034
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_variety,58.0
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_balance,0.994
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_entropy_minimal,4.251
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_variety_minimal,78.0
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_balance_minimal,0.976
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_entropy_creative,4.545
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_variety_creative,108.0
+2026-12-07 01:10,M4,m4_rerank_s11,PT,11,dev,diversity_balance_creative,0.971
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_entropy,3.912
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_variety,50.0
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_entropy_minimal,3.871
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_variety_minimal,48.0
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_balance_minimal,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_entropy_creative,4.457
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_variety_creative,92.0
+2026-12-07 01:10,M4,m4_rerank_s11,RO,11,dev,diversity_balance_creative,0.986
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_entropy,3.951
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_variety,52.0
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_entropy_minimal,3.866
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_variety_minimal,49.0
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_balance_minimal,0.993
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_entropy_creative,4.237
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_variety_creative,77.0
+2026-12-07 01:10,M4,m4_rerank_s11,SL,11,dev,diversity_balance_creative,0.975
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_entropy,2.833
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_variety,17.0
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_balance,1.0
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_entropy_minimal,3.244
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_variety_minimal,26.0
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_balance_minimal,0.996
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_entropy_creative,4.146
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_variety_creative,65.0
+2026-12-07 01:10,M4,m4_rerank_s11,SV,11,dev,diversity_balance_creative,0.993
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_entropy,4.054
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_variety,58.0
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_balance,0.998
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_entropy_minimal,4.037
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_variety_minimal,57.0
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_balance_minimal,0.998
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_entropy_creative,4.813
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_variety_creative,132.0
+2026-12-07 01:10,M4,m4_rerank_s11,UK,11,dev,diversity_balance_creative,0.986
+,M4,m4_filter_s22,FR,22,dev,auto_bertscore,70.34
+,M4,m4_filter_s22,FR,22,dev,zero_rate,0.26
+,M4,m4_filter_s22,KA,22,dev,auto_bertscore,73.87
+,M4,m4_filter_s22,KA,22,dev,zero_rate,0.2
+,M4,m4_filter_s22,EL,22,dev,auto_bertscore,76.14
+,M4,m4_filter_s22,EL,22,dev,zero_rate,0.14
+,M4,m4_filter_s22,HE,22,dev,auto_bertscore,68.55
+,M4,m4_filter_s22,HE,22,dev,zero_rate,0.25
+,M4,m4_filter_s22,JA,22,dev,auto_bertscore,66.45
+,M4,m4_filter_s22,JA,22,dev,zero_rate,0.28
+,M4,m4_filter_s22,LV,22,dev,auto_bertscore,80.1
+,M4,m4_filter_s22,LV,22,dev,zero_rate,0.14
+,M4,m4_filter_s22,FA,22,dev,auto_bertscore,65.41
+,M4,m4_filter_s22,FA,22,dev,zero_rate,0.25
+,M4,m4_filter_s22,PL,22,dev,auto_bertscore,78.77
+,M4,m4_filter_s22,PL,22,dev,zero_rate,0.13
+,M4,m4_filter_s22,PT,22,dev,auto_bertscore,81.73
+,M4,m4_filter_s22,PT,22,dev,zero_rate,0.14
+,M4,m4_filter_s22,RO,22,dev,auto_bertscore,71.34
+,M4,m4_filter_s22,RO,22,dev,zero_rate,0.26
+,M4,m4_filter_s22,SL,22,dev,auto_bertscore,80.95
+,M4,m4_filter_s22,SL,22,dev,zero_rate,0.12
+,M4,m4_filter_s22,SV,22,dev,auto_bertscore,73.34
+,M4,m4_filter_s22,SV,22,dev,zero_rate,0.23
+,M4,m4_filter_s22,UK,22,dev,auto_bertscore,87.89
+,M4,m4_filter_s22,UK,22,dev,zero_rate,0.04
+,M4,m4_filter_s22,FR,22,dev,diversity_entropy,3.12
+,M4,m4_filter_s22,FR,22,dev,diversity_variety,23.0
+,M4,m4_filter_s22,FR,22,dev,diversity_balance,0.995
+,M4,m4_filter_s22,KA,22,dev,diversity_entropy,3.982
+,M4,m4_filter_s22,KA,22,dev,diversity_variety,54.0
+,M4,m4_filter_s22,KA,22,dev,diversity_balance,0.998
+,M4,m4_filter_s22,EL,22,dev,diversity_entropy,4.159
+,M4,m4_filter_s22,EL,22,dev,diversity_variety,64.0
+,M4,m4_filter_s22,EL,22,dev,diversity_balance,1.0
+,M4,m4_filter_s22,HE,22,dev,diversity_entropy,4.054
+,M4,m4_filter_s22,HE,22,dev,diversity_variety,58.0
+,M4,m4_filter_s22,HE,22,dev,diversity_balance,0.998
+,M4,m4_filter_s22,JA,22,dev,diversity_entropy,3.258
+,M4,m4_filter_s22,JA,22,dev,diversity_variety,26.0
+,M4,m4_filter_s22,JA,22,dev,diversity_balance,1.0
+,M4,m4_filter_s22,LV,22,dev,diversity_entropy,3.976
+,M4,m4_filter_s22,LV,22,dev,diversity_variety,54.0
+,M4,m4_filter_s22,LV,22,dev,diversity_balance,0.997
+,M4,m4_filter_s22,FA,22,dev,diversity_entropy,3.478
+,M4,m4_filter_s22,FA,22,dev,diversity_variety,34.0
+,M4,m4_filter_s22,FA,22,dev,diversity_balance,0.986
+,M4,m4_filter_s22,PL,22,dev,diversity_entropy,3.219
+,M4,m4_filter_s22,PL,22,dev,diversity_variety,25.0
+,M4,m4_filter_s22,PL,22,dev,diversity_balance,1.0
+,M4,m4_filter_s22,PT,22,dev,diversity_entropy,4.007
+,M4,m4_filter_s22,PT,22,dev,diversity_variety,57.0
+,M4,m4_filter_s22,PT,22,dev,diversity_balance,0.991
+,M4,m4_filter_s22,RO,22,dev,diversity_entropy,3.791
+,M4,m4_filter_s22,RO,22,dev,diversity_variety,45.0
+,M4,m4_filter_s22,RO,22,dev,diversity_balance,0.996
+,M4,m4_filter_s22,SL,22,dev,diversity_entropy,4.02
+,M4,m4_filter_s22,SL,22,dev,diversity_variety,57.0
+,M4,m4_filter_s22,SL,22,dev,diversity_balance,0.994
+,M4,m4_filter_s22,SV,22,dev,diversity_entropy,2.944
+,M4,m4_filter_s22,SV,22,dev,diversity_variety,19.0
+,M4,m4_filter_s22,SV,22,dev,diversity_balance,1.0
+,M4,m4_filter_s22,UK,22,dev,diversity_entropy,4.078
+,M4,m4_filter_s22,UK,22,dev,diversity_variety,59.0
+,M4,m4_filter_s22,UK,22,dev,diversity_balance,1.0
+,M4,m4_filter_s22,FR,22,dev,m4_valid_rate,0.95
+,M4,m4_filter_s22,FR,22,dev,m4_fallback_rate,0.05
+,M4,m4_filter_s22,FR,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,KA,22,dev,m4_valid_rate,0.9
+,M4,m4_filter_s22,KA,22,dev,m4_fallback_rate,0.1
+,M4,m4_filter_s22,KA,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,EL,22,dev,m4_valid_rate,0.97
+,M4,m4_filter_s22,EL,22,dev,m4_fallback_rate,0.03
+,M4,m4_filter_s22,EL,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,HE,22,dev,m4_valid_rate,0.96
+,M4,m4_filter_s22,HE,22,dev,m4_fallback_rate,0.04
+,M4,m4_filter_s22,HE,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,JA,22,dev,m4_valid_rate,0.84
+,M4,m4_filter_s22,JA,22,dev,m4_fallback_rate,0.16
+,M4,m4_filter_s22,JA,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,LV,22,dev,m4_valid_rate,1.0
+,M4,m4_filter_s22,LV,22,dev,m4_fallback_rate,0.0
+,M4,m4_filter_s22,LV,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,FA,22,dev,m4_valid_rate,0.95
+,M4,m4_filter_s22,FA,22,dev,m4_fallback_rate,0.05
+,M4,m4_filter_s22,FA,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,PL,22,dev,m4_valid_rate,0.93
+,M4,m4_filter_s22,PL,22,dev,m4_fallback_rate,0.07
+,M4,m4_filter_s22,PL,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,PT,22,dev,m4_valid_rate,0.97
+,M4,m4_filter_s22,PT,22,dev,m4_fallback_rate,0.03
+,M4,m4_filter_s22,PT,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,RO,22,dev,m4_valid_rate,0.96
+,M4,m4_filter_s22,RO,22,dev,m4_fallback_rate,0.04
+,M4,m4_filter_s22,RO,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,SL,22,dev,m4_valid_rate,0.96
+,M4,m4_filter_s22,SL,22,dev,m4_fallback_rate,0.04
+,M4,m4_filter_s22,SL,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,SV,22,dev,m4_valid_rate,1.0
+,M4,m4_filter_s22,SV,22,dev,m4_fallback_rate,0.0
+,M4,m4_filter_s22,SV,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s22,UK,22,dev,m4_valid_rate,1.0
+,M4,m4_filter_s22,UK,22,dev,m4_fallback_rate,0.0
+,M4,m4_filter_s22,UK,22,dev,m4_repair_rate,0.0
+,M4,m4_repair_s22,FR,22,dev,auto_bertscore,70.34
+,M4,m4_repair_s22,FR,22,dev,zero_rate,0.26
+,M4,m4_repair_s22,KA,22,dev,auto_bertscore,77.04
+,M4,m4_repair_s22,KA,22,dev,zero_rate,0.17
+,M4,m4_repair_s22,EL,22,dev,auto_bertscore,76.14
+,M4,m4_repair_s22,EL,22,dev,zero_rate,0.14
+,M4,m4_repair_s22,HE,22,dev,auto_bertscore,68.55
+,M4,m4_repair_s22,HE,22,dev,zero_rate,0.25
+,M4,m4_repair_s22,JA,22,dev,auto_bertscore,66.45
+,M4,m4_repair_s22,JA,22,dev,zero_rate,0.28
+,M4,m4_repair_s22,LV,22,dev,auto_bertscore,80.1
+,M4,m4_repair_s22,LV,22,dev,zero_rate,0.14
+,M4,m4_repair_s22,FA,22,dev,auto_bertscore,65.41
+,M4,m4_repair_s22,FA,22,dev,zero_rate,0.25
+,M4,m4_repair_s22,PL,22,dev,auto_bertscore,84.97
+,M4,m4_repair_s22,PL,22,dev,zero_rate,0.07
+,M4,m4_repair_s22,PT,22,dev,auto_bertscore,78.29
+,M4,m4_repair_s22,PT,22,dev,zero_rate,0.17
+,M4,m4_repair_s22,RO,22,dev,auto_bertscore,71.34
+,M4,m4_repair_s22,RO,22,dev,zero_rate,0.26
+,M4,m4_repair_s22,SL,22,dev,auto_bertscore,80.95
+,M4,m4_repair_s22,SL,22,dev,zero_rate,0.12
+,M4,m4_repair_s22,SV,22,dev,auto_bertscore,73.34
+,M4,m4_repair_s22,SV,22,dev,zero_rate,0.23
+,M4,m4_repair_s22,UK,22,dev,auto_bertscore,87.89
+,M4,m4_repair_s22,UK,22,dev,zero_rate,0.04
+,M4,m4_repair_s22,FR,22,dev,diversity_entropy,3.12
+,M4,m4_repair_s22,FR,22,dev,diversity_variety,23.0
+,M4,m4_repair_s22,FR,22,dev,diversity_balance,0.995
+,M4,m4_repair_s22,KA,22,dev,diversity_entropy,3.944
+,M4,m4_repair_s22,KA,22,dev,diversity_variety,52.0
+,M4,m4_repair_s22,KA,22,dev,diversity_balance,0.998
+,M4,m4_repair_s22,EL,22,dev,diversity_entropy,4.159
+,M4,m4_repair_s22,EL,22,dev,diversity_variety,64.0
+,M4,m4_repair_s22,EL,22,dev,diversity_balance,1.0
+,M4,m4_repair_s22,HE,22,dev,diversity_entropy,4.054
+,M4,m4_repair_s22,HE,22,dev,diversity_variety,58.0
+,M4,m4_repair_s22,HE,22,dev,diversity_balance,0.998
+,M4,m4_repair_s22,JA,22,dev,diversity_entropy,3.258
+,M4,m4_repair_s22,JA,22,dev,diversity_variety,26.0
+,M4,m4_repair_s22,JA,22,dev,diversity_balance,1.0
+,M4,m4_repair_s22,LV,22,dev,diversity_entropy,3.976
+,M4,m4_repair_s22,LV,22,dev,diversity_variety,54.0
+,M4,m4_repair_s22,LV,22,dev,diversity_balance,0.997
+,M4,m4_repair_s22,FA,22,dev,diversity_entropy,3.478
+,M4,m4_repair_s22,FA,22,dev,diversity_variety,34.0
+,M4,m4_repair_s22,FA,22,dev,diversity_balance,0.986
+,M4,m4_repair_s22,PL,22,dev,diversity_entropy,3.258
+,M4,m4_repair_s22,PL,22,dev,diversity_variety,26.0
+,M4,m4_repair_s22,PL,22,dev,diversity_balance,1.0
+,M4,m4_repair_s22,PT,22,dev,diversity_entropy,4.007
+,M4,m4_repair_s22,PT,22,dev,diversity_variety,57.0
+,M4,m4_repair_s22,PT,22,dev,diversity_balance,0.991
+,M4,m4_repair_s22,RO,22,dev,diversity_entropy,3.835
+,M4,m4_repair_s22,RO,22,dev,diversity_variety,47.0
+,M4,m4_repair_s22,RO,22,dev,diversity_balance,0.996
+,M4,m4_repair_s22,SL,22,dev,diversity_entropy,4.038
+,M4,m4_repair_s22,SL,22,dev,diversity_variety,58.0
+,M4,m4_repair_s22,SL,22,dev,diversity_balance,0.994
+,M4,m4_repair_s22,SV,22,dev,diversity_entropy,2.944
+,M4,m4_repair_s22,SV,22,dev,diversity_variety,19.0
+,M4,m4_repair_s22,SV,22,dev,diversity_balance,1.0
+,M4,m4_repair_s22,UK,22,dev,diversity_entropy,4.078
+,M4,m4_repair_s22,UK,22,dev,diversity_variety,59.0
+,M4,m4_repair_s22,UK,22,dev,diversity_balance,1.0
+,M4,m4_repair_s22,FR,22,dev,m4_valid_rate,0.95
+,M4,m4_repair_s22,FR,22,dev,m4_fallback_rate,0.05
+,M4,m4_repair_s22,FR,22,dev,m4_repair_rate,0.0
+,M4,m4_repair_s22,KA,22,dev,m4_valid_rate,0.93
+,M4,m4_repair_s22,KA,22,dev,m4_fallback_rate,0.07
+,M4,m4_repair_s22,KA,22,dev,m4_repair_rate,0.03
+,M4,m4_repair_s22,EL,22,dev,m4_valid_rate,0.97
+,M4,m4_repair_s22,EL,22,dev,m4_fallback_rate,0.03
+,M4,m4_repair_s22,EL,22,dev,m4_repair_rate,0.03
+,M4,m4_repair_s22,HE,22,dev,m4_valid_rate,0.96
+,M4,m4_repair_s22,HE,22,dev,m4_fallback_rate,0.04
+,M4,m4_repair_s22,HE,22,dev,m4_repair_rate,0.04
+,M4,m4_repair_s22,JA,22,dev,m4_valid_rate,0.84
+,M4,m4_repair_s22,JA,22,dev,m4_fallback_rate,0.16
+,M4,m4_repair_s22,JA,22,dev,m4_repair_rate,0.04
+,M4,m4_repair_s22,LV,22,dev,m4_valid_rate,1.0
+,M4,m4_repair_s22,LV,22,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s22,LV,22,dev,m4_repair_rate,0.0
+,M4,m4_repair_s22,FA,22,dev,m4_valid_rate,0.95
+,M4,m4_repair_s22,FA,22,dev,m4_fallback_rate,0.05
+,M4,m4_repair_s22,FA,22,dev,m4_repair_rate,0.0
+,M4,m4_repair_s22,PL,22,dev,m4_valid_rate,1.0
+,M4,m4_repair_s22,PL,22,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s22,PL,22,dev,m4_repair_rate,0.07
+,M4,m4_repair_s22,PT,22,dev,m4_valid_rate,1.0
+,M4,m4_repair_s22,PT,22,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s22,PT,22,dev,m4_repair_rate,0.03
+,M4,m4_repair_s22,RO,22,dev,m4_valid_rate,1.0
+,M4,m4_repair_s22,RO,22,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s22,RO,22,dev,m4_repair_rate,0.04
+,M4,m4_repair_s22,SL,22,dev,m4_valid_rate,1.0
+,M4,m4_repair_s22,SL,22,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s22,SL,22,dev,m4_repair_rate,0.04
+,M4,m4_repair_s22,SV,22,dev,m4_valid_rate,1.0
+,M4,m4_repair_s22,SV,22,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s22,SV,22,dev,m4_repair_rate,0.0
+,M4,m4_repair_s22,UK,22,dev,m4_valid_rate,1.0
+,M4,m4_repair_s22,UK,22,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s22,UK,22,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s22,FR,22,dev,auto_bertscore,70.33
+,M4,m4_rerank_s22,FR,22,dev,zero_rate,0.26
+,M4,m4_rerank_s22,KA,22,dev,auto_bertscore,77.67
+,M4,m4_rerank_s22,KA,22,dev,zero_rate,0.17
+,M4,m4_rerank_s22,EL,22,dev,auto_bertscore,73.44
+,M4,m4_rerank_s22,EL,22,dev,zero_rate,0.17
+,M4,m4_rerank_s22,HE,22,dev,auto_bertscore,66.51
+,M4,m4_rerank_s22,HE,22,dev,zero_rate,0.29
+,M4,m4_rerank_s22,JA,22,dev,auto_bertscore,66.9
+,M4,m4_rerank_s22,JA,22,dev,zero_rate,0.28
+,M4,m4_rerank_s22,LV,22,dev,auto_bertscore,77.22
+,M4,m4_rerank_s22,LV,22,dev,zero_rate,0.18
+,M4,m4_rerank_s22,FA,22,dev,auto_bertscore,57.98
+,M4,m4_rerank_s22,FA,22,dev,zero_rate,0.35
+,M4,m4_rerank_s22,PL,22,dev,auto_bertscore,85.82
+,M4,m4_rerank_s22,PL,22,dev,zero_rate,0.07
+,M4,m4_rerank_s22,PT,22,dev,auto_bertscore,78.24
+,M4,m4_rerank_s22,PT,22,dev,zero_rate,0.17
+,M4,m4_rerank_s22,RO,22,dev,auto_bertscore,75.07
+,M4,m4_rerank_s22,RO,22,dev,zero_rate,0.22
+,M4,m4_rerank_s22,SL,22,dev,auto_bertscore,82.34
+,M4,m4_rerank_s22,SL,22,dev,zero_rate,0.12
+,M4,m4_rerank_s22,SV,22,dev,auto_bertscore,73.03
+,M4,m4_rerank_s22,SV,22,dev,zero_rate,0.23
+,M4,m4_rerank_s22,UK,22,dev,auto_bertscore,91.54
+,M4,m4_rerank_s22,UK,22,dev,zero_rate,0.0
+,M4,m4_rerank_s22,FR,22,dev,diversity_entropy,3.178
+,M4,m4_rerank_s22,FR,22,dev,diversity_variety,24.0
+,M4,m4_rerank_s22,FR,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,KA,22,dev,diversity_entropy,3.871
+,M4,m4_rerank_s22,KA,22,dev,diversity_variety,48.0
+,M4,m4_rerank_s22,KA,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,EL,22,dev,diversity_entropy,4.143
+,M4,m4_rerank_s22,EL,22,dev,diversity_variety,63.0
+,M4,m4_rerank_s22,EL,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,HE,22,dev,diversity_entropy,4.019
+,M4,m4_rerank_s22,HE,22,dev,diversity_variety,56.0
+,M4,m4_rerank_s22,HE,22,dev,diversity_balance,0.998
+,M4,m4_rerank_s22,JA,22,dev,diversity_entropy,3.258
+,M4,m4_rerank_s22,JA,22,dev,diversity_variety,26.0
+,M4,m4_rerank_s22,JA,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,LV,22,dev,diversity_entropy,3.85
+,M4,m4_rerank_s22,LV,22,dev,diversity_variety,47.0
+,M4,m4_rerank_s22,LV,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,FA,22,dev,diversity_entropy,3.516
+,M4,m4_rerank_s22,FA,22,dev,diversity_variety,34.0
+,M4,m4_rerank_s22,FA,22,dev,diversity_balance,0.997
+,M4,m4_rerank_s22,PL,22,dev,diversity_entropy,3.178
+,M4,m4_rerank_s22,PL,22,dev,diversity_variety,24.0
+,M4,m4_rerank_s22,PL,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,PT,22,dev,diversity_entropy,4.016
+,M4,m4_rerank_s22,PT,22,dev,diversity_variety,57.0
+,M4,m4_rerank_s22,PT,22,dev,diversity_balance,0.993
+,M4,m4_rerank_s22,RO,22,dev,diversity_entropy,3.864
+,M4,m4_rerank_s22,RO,22,dev,diversity_variety,48.0
+,M4,m4_rerank_s22,RO,22,dev,diversity_balance,0.998
+,M4,m4_rerank_s22,SL,22,dev,diversity_entropy,3.799
+,M4,m4_rerank_s22,SL,22,dev,diversity_variety,45.0
+,M4,m4_rerank_s22,SL,22,dev,diversity_balance,0.998
+,M4,m4_rerank_s22,SV,22,dev,diversity_entropy,3.219
+,M4,m4_rerank_s22,SV,22,dev,diversity_variety,25.0
+,M4,m4_rerank_s22,SV,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,UK,22,dev,diversity_entropy,3.989
+,M4,m4_rerank_s22,UK,22,dev,diversity_variety,54.0
+,M4,m4_rerank_s22,UK,22,dev,diversity_balance,1.0
+,M4,m4_rerank_s22,FR,22,dev,m4_valid_rate,0.95
+,M4,m4_rerank_s22,FR,22,dev,m4_fallback_rate,0.05
+,M4,m4_rerank_s22,FR,22,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s22,KA,22,dev,m4_valid_rate,0.93
+,M4,m4_rerank_s22,KA,22,dev,m4_fallback_rate,0.07
+,M4,m4_rerank_s22,KA,22,dev,m4_repair_rate,0.03
+,M4,m4_rerank_s22,EL,22,dev,m4_valid_rate,0.97
+,M4,m4_rerank_s22,EL,22,dev,m4_fallback_rate,0.03
+,M4,m4_rerank_s22,EL,22,dev,m4_repair_rate,0.03
+,M4,m4_rerank_s22,HE,22,dev,m4_valid_rate,0.96
+,M4,m4_rerank_s22,HE,22,dev,m4_fallback_rate,0.04
+,M4,m4_rerank_s22,HE,22,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s22,JA,22,dev,m4_valid_rate,0.84
+,M4,m4_rerank_s22,JA,22,dev,m4_fallback_rate,0.16
+,M4,m4_rerank_s22,JA,22,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s22,LV,22,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s22,LV,22,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s22,LV,22,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s22,FA,22,dev,m4_valid_rate,0.95
+,M4,m4_rerank_s22,FA,22,dev,m4_fallback_rate,0.05
+,M4,m4_rerank_s22,FA,22,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s22,PL,22,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s22,PL,22,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s22,PL,22,dev,m4_repair_rate,0.07
+,M4,m4_rerank_s22,PT,22,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s22,PT,22,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s22,PT,22,dev,m4_repair_rate,0.03
+,M4,m4_rerank_s22,RO,22,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s22,RO,22,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s22,RO,22,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s22,SL,22,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s22,SL,22,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s22,SL,22,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s22,SV,22,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s22,SV,22,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s22,SV,22,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s22,UK,22,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s22,UK,22,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s22,UK,22,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,FR,33,dev,auto_bertscore,70.31
+,M4,m4_filter_s33,FR,33,dev,zero_rate,0.26
+,M4,m4_filter_s33,KA,33,dev,auto_bertscore,79.05
+,M4,m4_filter_s33,KA,33,dev,zero_rate,0.13
+,M4,m4_filter_s33,EL,33,dev,auto_bertscore,76.08
+,M4,m4_filter_s33,EL,33,dev,zero_rate,0.14
+,M4,m4_filter_s33,HE,33,dev,auto_bertscore,62.42
+,M4,m4_filter_s33,HE,33,dev,zero_rate,0.32
+,M4,m4_filter_s33,JA,33,dev,auto_bertscore,66.7
+,M4,m4_filter_s33,JA,33,dev,zero_rate,0.28
+,M4,m4_filter_s33,LV,33,dev,auto_bertscore,80.1
+,M4,m4_filter_s33,LV,33,dev,zero_rate,0.14
+,M4,m4_filter_s33,FA,33,dev,auto_bertscore,69.97
+,M4,m4_filter_s33,FA,33,dev,zero_rate,0.2
+,M4,m4_filter_s33,PL,33,dev,auto_bertscore,85.35
+,M4,m4_filter_s33,PL,33,dev,zero_rate,0.07
+,M4,m4_filter_s33,PT,33,dev,auto_bertscore,78.33
+,M4,m4_filter_s33,PT,33,dev,zero_rate,0.17
+,M4,m4_filter_s33,RO,33,dev,auto_bertscore,71.22
+,M4,m4_filter_s33,RO,33,dev,zero_rate,0.26
+,M4,m4_filter_s33,SL,33,dev,auto_bertscore,81.55
+,M4,m4_filter_s33,SL,33,dev,zero_rate,0.12
+,M4,m4_filter_s33,SV,33,dev,auto_bertscore,73.45
+,M4,m4_filter_s33,SV,33,dev,zero_rate,0.23
+,M4,m4_filter_s33,UK,33,dev,auto_bertscore,88.28
+,M4,m4_filter_s33,UK,33,dev,zero_rate,0.04
+,M4,m4_filter_s33,FR,33,dev,diversity_entropy,3.12
+,M4,m4_filter_s33,FR,33,dev,diversity_variety,23.0
+,M4,m4_filter_s33,FR,33,dev,diversity_balance,0.995
+,M4,m4_filter_s33,KA,33,dev,diversity_entropy,3.982
+,M4,m4_filter_s33,KA,33,dev,diversity_variety,54.0
+,M4,m4_filter_s33,KA,33,dev,diversity_balance,0.998
+,M4,m4_filter_s33,EL,33,dev,diversity_entropy,4.159
+,M4,m4_filter_s33,EL,33,dev,diversity_variety,64.0
+,M4,m4_filter_s33,EL,33,dev,diversity_balance,1.0
+,M4,m4_filter_s33,HE,33,dev,diversity_entropy,3.982
+,M4,m4_filter_s33,HE,33,dev,diversity_variety,54.0
+,M4,m4_filter_s33,HE,33,dev,diversity_balance,0.998
+,M4,m4_filter_s33,JA,33,dev,diversity_entropy,3.258
+,M4,m4_filter_s33,JA,33,dev,diversity_variety,26.0
+,M4,m4_filter_s33,JA,33,dev,diversity_balance,1.0
+,M4,m4_filter_s33,LV,33,dev,diversity_entropy,3.976
+,M4,m4_filter_s33,LV,33,dev,diversity_variety,54.0
+,M4,m4_filter_s33,LV,33,dev,diversity_balance,0.997
+,M4,m4_filter_s33,FA,33,dev,diversity_entropy,3.672
+,M4,m4_filter_s33,FA,33,dev,diversity_variety,41.0
+,M4,m4_filter_s33,FA,33,dev,diversity_balance,0.989
+,M4,m4_filter_s33,PL,33,dev,diversity_entropy,3.258
+,M4,m4_filter_s33,PL,33,dev,diversity_variety,26.0
+,M4,m4_filter_s33,PL,33,dev,diversity_balance,1.0
+,M4,m4_filter_s33,PT,33,dev,diversity_entropy,4.007
+,M4,m4_filter_s33,PT,33,dev,diversity_variety,57.0
+,M4,m4_filter_s33,PT,33,dev,diversity_balance,0.991
+,M4,m4_filter_s33,RO,33,dev,diversity_entropy,3.957
+,M4,m4_filter_s33,RO,33,dev,diversity_variety,53.0
+,M4,m4_filter_s33,RO,33,dev,diversity_balance,0.997
+,M4,m4_filter_s33,SL,33,dev,diversity_entropy,4.013
+,M4,m4_filter_s33,SL,33,dev,diversity_variety,56.0
+,M4,m4_filter_s33,SL,33,dev,diversity_balance,0.997
+,M4,m4_filter_s33,SV,33,dev,diversity_entropy,2.833
+,M4,m4_filter_s33,SV,33,dev,diversity_variety,17.0
+,M4,m4_filter_s33,SV,33,dev,diversity_balance,1.0
+,M4,m4_filter_s33,UK,33,dev,diversity_entropy,4.071
+,M4,m4_filter_s33,UK,33,dev,diversity_variety,59.0
+,M4,m4_filter_s33,UK,33,dev,diversity_balance,0.998
+,M4,m4_filter_s33,FR,33,dev,m4_valid_rate,0.95
+,M4,m4_filter_s33,FR,33,dev,m4_fallback_rate,0.05
+,M4,m4_filter_s33,FR,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,KA,33,dev,m4_valid_rate,0.87
+,M4,m4_filter_s33,KA,33,dev,m4_fallback_rate,0.13
+,M4,m4_filter_s33,KA,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,EL,33,dev,m4_valid_rate,0.97
+,M4,m4_filter_s33,EL,33,dev,m4_fallback_rate,0.03
+,M4,m4_filter_s33,EL,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,HE,33,dev,m4_valid_rate,0.96
+,M4,m4_filter_s33,HE,33,dev,m4_fallback_rate,0.04
+,M4,m4_filter_s33,HE,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,JA,33,dev,m4_valid_rate,0.84
+,M4,m4_filter_s33,JA,33,dev,m4_fallback_rate,0.16
+,M4,m4_filter_s33,JA,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,LV,33,dev,m4_valid_rate,1.0
+,M4,m4_filter_s33,LV,33,dev,m4_fallback_rate,0.0
+,M4,m4_filter_s33,LV,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,FA,33,dev,m4_valid_rate,0.95
+,M4,m4_filter_s33,FA,33,dev,m4_fallback_rate,0.05
+,M4,m4_filter_s33,FA,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,PL,33,dev,m4_valid_rate,1.0
+,M4,m4_filter_s33,PL,33,dev,m4_fallback_rate,0.0
+,M4,m4_filter_s33,PL,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,PT,33,dev,m4_valid_rate,1.0
+,M4,m4_filter_s33,PT,33,dev,m4_fallback_rate,0.0
+,M4,m4_filter_s33,PT,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,RO,33,dev,m4_valid_rate,0.96
+,M4,m4_filter_s33,RO,33,dev,m4_fallback_rate,0.04
+,M4,m4_filter_s33,RO,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,SL,33,dev,m4_valid_rate,0.96
+,M4,m4_filter_s33,SL,33,dev,m4_fallback_rate,0.04
+,M4,m4_filter_s33,SL,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,SV,33,dev,m4_valid_rate,0.92
+,M4,m4_filter_s33,SV,33,dev,m4_fallback_rate,0.08
+,M4,m4_filter_s33,SV,33,dev,m4_repair_rate,0.0
+,M4,m4_filter_s33,UK,33,dev,m4_valid_rate,1.0
+,M4,m4_filter_s33,UK,33,dev,m4_fallback_rate,0.0
+,M4,m4_filter_s33,UK,33,dev,m4_repair_rate,0.0
+,M4,m4_repair_s33,FR,33,dev,auto_bertscore,70.31
+,M4,m4_repair_s33,FR,33,dev,zero_rate,0.26
+,M4,m4_repair_s33,KA,33,dev,auto_bertscore,82.22
+,M4,m4_repair_s33,KA,33,dev,zero_rate,0.1
+,M4,m4_repair_s33,EL,33,dev,auto_bertscore,76.08
+,M4,m4_repair_s33,EL,33,dev,zero_rate,0.14
+,M4,m4_repair_s33,HE,33,dev,auto_bertscore,65.84
+,M4,m4_repair_s33,HE,33,dev,zero_rate,0.29
+,M4,m4_repair_s33,JA,33,dev,auto_bertscore,66.7
+,M4,m4_repair_s33,JA,33,dev,zero_rate,0.28
+,M4,m4_repair_s33,LV,33,dev,auto_bertscore,80.1
+,M4,m4_repair_s33,LV,33,dev,zero_rate,0.14
+,M4,m4_repair_s33,FA,33,dev,auto_bertscore,69.97
+,M4,m4_repair_s33,FA,33,dev,zero_rate,0.2
+,M4,m4_repair_s33,PL,33,dev,auto_bertscore,85.35
+,M4,m4_repair_s33,PL,33,dev,zero_rate,0.07
+,M4,m4_repair_s33,PT,33,dev,auto_bertscore,78.33
+,M4,m4_repair_s33,PT,33,dev,zero_rate,0.17
+,M4,m4_repair_s33,RO,33,dev,auto_bertscore,71.22
+,M4,m4_repair_s33,RO,33,dev,zero_rate,0.26
+,M4,m4_repair_s33,SL,33,dev,auto_bertscore,81.55
+,M4,m4_repair_s33,SL,33,dev,zero_rate,0.12
+,M4,m4_repair_s33,SV,33,dev,auto_bertscore,73.45
+,M4,m4_repair_s33,SV,33,dev,zero_rate,0.23
+,M4,m4_repair_s33,UK,33,dev,auto_bertscore,88.28
+,M4,m4_repair_s33,UK,33,dev,zero_rate,0.04
+,M4,m4_repair_s33,FR,33,dev,diversity_entropy,3.12
+,M4,m4_repair_s33,FR,33,dev,diversity_variety,23.0
+,M4,m4_repair_s33,FR,33,dev,diversity_balance,0.995
+,M4,m4_repair_s33,KA,33,dev,diversity_entropy,3.944
+,M4,m4_repair_s33,KA,33,dev,diversity_variety,52.0
+,M4,m4_repair_s33,KA,33,dev,diversity_balance,0.998
+,M4,m4_repair_s33,EL,33,dev,diversity_entropy,4.159
+,M4,m4_repair_s33,EL,33,dev,diversity_variety,64.0
+,M4,m4_repair_s33,EL,33,dev,diversity_balance,1.0
+,M4,m4_repair_s33,HE,33,dev,diversity_entropy,3.982
+,M4,m4_repair_s33,HE,33,dev,diversity_variety,54.0
+,M4,m4_repair_s33,HE,33,dev,diversity_balance,0.998
+,M4,m4_repair_s33,JA,33,dev,diversity_entropy,3.258
+,M4,m4_repair_s33,JA,33,dev,diversity_variety,26.0
+,M4,m4_repair_s33,JA,33,dev,diversity_balance,1.0
+,M4,m4_repair_s33,LV,33,dev,diversity_entropy,3.976
+,M4,m4_repair_s33,LV,33,dev,diversity_variety,54.0
+,M4,m4_repair_s33,LV,33,dev,diversity_balance,0.997
+,M4,m4_repair_s33,FA,33,dev,diversity_entropy,3.672
+,M4,m4_repair_s33,FA,33,dev,diversity_variety,41.0
+,M4,m4_repair_s33,FA,33,dev,diversity_balance,0.989
+,M4,m4_repair_s33,PL,33,dev,diversity_entropy,3.258
+,M4,m4_repair_s33,PL,33,dev,diversity_variety,26.0
+,M4,m4_repair_s33,PL,33,dev,diversity_balance,1.0
+,M4,m4_repair_s33,PT,33,dev,diversity_entropy,4.007
+,M4,m4_repair_s33,PT,33,dev,diversity_variety,57.0
+,M4,m4_repair_s33,PT,33,dev,diversity_balance,0.991
+,M4,m4_repair_s33,RO,33,dev,diversity_entropy,3.994
+,M4,m4_repair_s33,RO,33,dev,diversity_variety,55.0
+,M4,m4_repair_s33,RO,33,dev,diversity_balance,0.997
+,M4,m4_repair_s33,SL,33,dev,diversity_entropy,4.031
+,M4,m4_repair_s33,SL,33,dev,diversity_variety,57.0
+,M4,m4_repair_s33,SL,33,dev,diversity_balance,0.997
+,M4,m4_repair_s33,SV,33,dev,diversity_entropy,2.833
+,M4,m4_repair_s33,SV,33,dev,diversity_variety,17.0
+,M4,m4_repair_s33,SV,33,dev,diversity_balance,1.0
+,M4,m4_repair_s33,UK,33,dev,diversity_entropy,4.071
+,M4,m4_repair_s33,UK,33,dev,diversity_variety,59.0
+,M4,m4_repair_s33,UK,33,dev,diversity_balance,0.998
+,M4,m4_repair_s33,FR,33,dev,m4_valid_rate,0.95
+,M4,m4_repair_s33,FR,33,dev,m4_fallback_rate,0.05
+,M4,m4_repair_s33,FR,33,dev,m4_repair_rate,0.0
+,M4,m4_repair_s33,KA,33,dev,m4_valid_rate,0.9
+,M4,m4_repair_s33,KA,33,dev,m4_fallback_rate,0.1
+,M4,m4_repair_s33,KA,33,dev,m4_repair_rate,0.07
+,M4,m4_repair_s33,EL,33,dev,m4_valid_rate,0.97
+,M4,m4_repair_s33,EL,33,dev,m4_fallback_rate,0.03
+,M4,m4_repair_s33,EL,33,dev,m4_repair_rate,0.03
+,M4,m4_repair_s33,HE,33,dev,m4_valid_rate,1.0
+,M4,m4_repair_s33,HE,33,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s33,HE,33,dev,m4_repair_rate,0.04
+,M4,m4_repair_s33,JA,33,dev,m4_valid_rate,0.84
+,M4,m4_repair_s33,JA,33,dev,m4_fallback_rate,0.16
+,M4,m4_repair_s33,JA,33,dev,m4_repair_rate,0.04
+,M4,m4_repair_s33,LV,33,dev,m4_valid_rate,1.0
+,M4,m4_repair_s33,LV,33,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s33,LV,33,dev,m4_repair_rate,0.0
+,M4,m4_repair_s33,FA,33,dev,m4_valid_rate,0.95
+,M4,m4_repair_s33,FA,33,dev,m4_fallback_rate,0.05
+,M4,m4_repair_s33,FA,33,dev,m4_repair_rate,0.0
+,M4,m4_repair_s33,PL,33,dev,m4_valid_rate,1.0
+,M4,m4_repair_s33,PL,33,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s33,PL,33,dev,m4_repair_rate,0.0
+,M4,m4_repair_s33,PT,33,dev,m4_valid_rate,1.0
+,M4,m4_repair_s33,PT,33,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s33,PT,33,dev,m4_repair_rate,0.0
+,M4,m4_repair_s33,RO,33,dev,m4_valid_rate,1.0
+,M4,m4_repair_s33,RO,33,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s33,RO,33,dev,m4_repair_rate,0.04
+,M4,m4_repair_s33,SL,33,dev,m4_valid_rate,1.0
+,M4,m4_repair_s33,SL,33,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s33,SL,33,dev,m4_repair_rate,0.04
+,M4,m4_repair_s33,SV,33,dev,m4_valid_rate,0.92
+,M4,m4_repair_s33,SV,33,dev,m4_fallback_rate,0.08
+,M4,m4_repair_s33,SV,33,dev,m4_repair_rate,0.0
+,M4,m4_repair_s33,UK,33,dev,m4_valid_rate,1.0
+,M4,m4_repair_s33,UK,33,dev,m4_fallback_rate,0.0
+,M4,m4_repair_s33,UK,33,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s33,FR,33,dev,auto_bertscore,70.37
+,M4,m4_rerank_s33,FR,33,dev,zero_rate,0.26
+,M4,m4_rerank_s33,KA,33,dev,auto_bertscore,82.96
+,M4,m4_rerank_s33,KA,33,dev,zero_rate,0.1
+,M4,m4_rerank_s33,EL,33,dev,auto_bertscore,73.26
+,M4,m4_rerank_s33,EL,33,dev,zero_rate,0.17
+,M4,m4_rerank_s33,HE,33,dev,auto_bertscore,70.32
+,M4,m4_rerank_s33,HE,33,dev,zero_rate,0.25
+,M4,m4_rerank_s33,JA,33,dev,auto_bertscore,66.97
+,M4,m4_rerank_s33,JA,33,dev,zero_rate,0.28
+,M4,m4_rerank_s33,LV,33,dev,auto_bertscore,76.91
+,M4,m4_rerank_s33,LV,33,dev,zero_rate,0.18
+,M4,m4_rerank_s33,FA,33,dev,auto_bertscore,62.83
+,M4,m4_rerank_s33,FA,33,dev,zero_rate,0.3
+,M4,m4_rerank_s33,PL,33,dev,auto_bertscore,85.82
+,M4,m4_rerank_s33,PL,33,dev,zero_rate,0.07
+,M4,m4_rerank_s33,PT,33,dev,auto_bertscore,72.19
+,M4,m4_rerank_s33,PT,33,dev,zero_rate,0.24
+,M4,m4_rerank_s33,RO,33,dev,auto_bertscore,71.37
+,M4,m4_rerank_s33,RO,33,dev,zero_rate,0.26
+,M4,m4_rerank_s33,SL,33,dev,auto_bertscore,82.52
+,M4,m4_rerank_s33,SL,33,dev,zero_rate,0.12
+,M4,m4_rerank_s33,SV,33,dev,auto_bertscore,73.65
+,M4,m4_rerank_s33,SV,33,dev,zero_rate,0.23
+,M4,m4_rerank_s33,UK,33,dev,auto_bertscore,92.12
+,M4,m4_rerank_s33,UK,33,dev,zero_rate,0.0
+,M4,m4_rerank_s33,FR,33,dev,diversity_entropy,3.178
+,M4,m4_rerank_s33,FR,33,dev,diversity_variety,24.0
+,M4,m4_rerank_s33,FR,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,KA,33,dev,diversity_entropy,3.85
+,M4,m4_rerank_s33,KA,33,dev,diversity_variety,47.0
+,M4,m4_rerank_s33,KA,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,EL,33,dev,diversity_entropy,4.127
+,M4,m4_rerank_s33,EL,33,dev,diversity_variety,62.0
+,M4,m4_rerank_s33,EL,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,HE,33,dev,diversity_entropy,4.099
+,M4,m4_rerank_s33,HE,33,dev,diversity_variety,61.0
+,M4,m4_rerank_s33,HE,33,dev,diversity_balance,0.997
+,M4,m4_rerank_s33,JA,33,dev,diversity_entropy,3.258
+,M4,m4_rerank_s33,JA,33,dev,diversity_variety,26.0
+,M4,m4_rerank_s33,JA,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,LV,33,dev,diversity_entropy,3.951
+,M4,m4_rerank_s33,LV,33,dev,diversity_variety,52.0
+,M4,m4_rerank_s33,LV,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,FA,33,dev,diversity_entropy,3.628
+,M4,m4_rerank_s33,FA,33,dev,diversity_variety,38.0
+,M4,m4_rerank_s33,FA,33,dev,diversity_balance,0.997
+,M4,m4_rerank_s33,PL,33,dev,diversity_entropy,3.178
+,M4,m4_rerank_s33,PL,33,dev,diversity_variety,24.0
+,M4,m4_rerank_s33,PL,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,PT,33,dev,diversity_entropy,3.98
+,M4,m4_rerank_s33,PT,33,dev,diversity_variety,55.0
+,M4,m4_rerank_s33,PT,33,dev,diversity_balance,0.993
+,M4,m4_rerank_s33,RO,33,dev,diversity_entropy,3.871
+,M4,m4_rerank_s33,RO,33,dev,diversity_variety,48.0
+,M4,m4_rerank_s33,RO,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,SL,33,dev,diversity_entropy,3.85
+,M4,m4_rerank_s33,SL,33,dev,diversity_variety,47.0
+,M4,m4_rerank_s33,SL,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,SV,33,dev,diversity_entropy,3.045
+,M4,m4_rerank_s33,SV,33,dev,diversity_variety,21.0
+,M4,m4_rerank_s33,SV,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,UK,33,dev,diversity_entropy,4.043
+,M4,m4_rerank_s33,UK,33,dev,diversity_variety,57.0
+,M4,m4_rerank_s33,UK,33,dev,diversity_balance,1.0
+,M4,m4_rerank_s33,FR,33,dev,m4_valid_rate,0.95
+,M4,m4_rerank_s33,FR,33,dev,m4_fallback_rate,0.05
+,M4,m4_rerank_s33,FR,33,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s33,KA,33,dev,m4_valid_rate,0.9
+,M4,m4_rerank_s33,KA,33,dev,m4_fallback_rate,0.1
+,M4,m4_rerank_s33,KA,33,dev,m4_repair_rate,0.07
+,M4,m4_rerank_s33,EL,33,dev,m4_valid_rate,0.97
+,M4,m4_rerank_s33,EL,33,dev,m4_fallback_rate,0.03
+,M4,m4_rerank_s33,EL,33,dev,m4_repair_rate,0.03
+,M4,m4_rerank_s33,HE,33,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s33,HE,33,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s33,HE,33,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s33,JA,33,dev,m4_valid_rate,0.84
+,M4,m4_rerank_s33,JA,33,dev,m4_fallback_rate,0.16
+,M4,m4_rerank_s33,JA,33,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s33,LV,33,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s33,LV,33,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s33,LV,33,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s33,FA,33,dev,m4_valid_rate,0.95
+,M4,m4_rerank_s33,FA,33,dev,m4_fallback_rate,0.05
+,M4,m4_rerank_s33,FA,33,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s33,PL,33,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s33,PL,33,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s33,PL,33,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s33,PT,33,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s33,PT,33,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s33,PT,33,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s33,RO,33,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s33,RO,33,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s33,RO,33,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s33,SL,33,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s33,SL,33,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s33,SL,33,dev,m4_repair_rate,0.04
+,M4,m4_rerank_s33,SV,33,dev,m4_valid_rate,0.92
+,M4,m4_rerank_s33,SV,33,dev,m4_fallback_rate,0.08
+,M4,m4_rerank_s33,SV,33,dev,m4_repair_rate,0.0
+,M4,m4_rerank_s33,UK,33,dev,m4_valid_rate,1.0
+,M4,m4_rerank_s33,UK,33,dev,m4_fallback_rate,0.0
+,M4,m4_rerank_s33,UK,33,dev,m4_repair_rate,0.0

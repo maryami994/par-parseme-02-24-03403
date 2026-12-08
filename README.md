@@ -63,12 +63,12 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes: 5 sentences per language (all 13), generator in dry mode (no model download), official format check + evaluator; writes nothing to the log
 bash run_all.sh           # full run; M1's GPU steps (rows 1, 3, 4, finder) take about 1 h on a Kaggle T4; M2 adds 14 runs (its first 6, with setup, took 82 min)
 ```
-On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. M3 (local 8GB GPU): about 15 minutes training per seed and about 20 minutes evaluation per seed, stable at max-len 256 with 4-bit NF4 LoRA at about 8GB observed under load. M4: one candidate pool of 8 generations per sentence is the expensive step; rows 7 and 8 reuse that pool, so only row 6 pays the generation cost. Runtime is measured on the Kaggle run that fills the M4 numbers below.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. M3 (local 8GB GPU): about 15 minutes training per seed and about 20 minutes evaluation per seed, stable at max-len 256 with 4-bit NF4 LoRA at about 8GB observed under load. M4: one candidate pool of 8 generations per sentence is the expensive step; rows 7 and 8 reuse that pool, so only row 6 pays the generation cost. Wall-clock time was not recorded in the Kaggle notebook; only dev scores are logged.
 
 M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
-One command per table row of the paper. M1, M2, M3 and M4 rows are listed below. The M4 dev numbers are filled after `RUN_M4=1` is run on the full dev split.
+One command per table row of the paper. M1, M2, M3 and M4 rows are listed below. M4 dev scores are means over seeds 11, 22 and 33; full diagnostics and reference diversity were logged for seed 11 only (see `paper/m4_selection.tex`).
 
 | Row | Variant | Command | Owner |
 | --- | --- | --- | --- |
@@ -95,9 +95,9 @@ One command per table row of the paper. M1, M2, M3 and M4 rows are listed below.
 | 5b | M3 old adapters + hint+retry | `python scripts/eval_m3.py --adapter results/adapters/pooled/seed11 --variant m3_pooled_s11_hint_retry --seed 11 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 67.01 mean) | M3 |
 | 5c | M3 hint-trained best | `python src/finetune.py --mode pooled --seed 12 --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 1`, then `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry --seed 12 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 70.60 mean over seeds 12/22) | M3 |
 | 5d | M3 1-shot ablation | `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry_1shot --seed 12 --max-input-len 1024 --hint-dir results/spans/xlmr_base --retry --shots 1 --shot-seed 4417` (score 70.08 mean) | M3 |
-| 6 | M4 filter: best-of-8 candidates, finder-based gate | `python src/filter_rerank.py --seed 11 --n 8 --methods filter`, then `python scripts/score_dev.py --variant m4_filter_s11 --member M4 --seed 11` and `python scripts/score_diversity.py --variant m4_filter_s11 --member M4 --seed 11` | M4 |
-| 7 | M4 filter + one repair round when no candidate passes | `python src/filter_rerank.py --seed 11 --n 8 --methods repair` (reuses `results/preds/_m4_pool_s11`), then score `m4_repair_s11` with both scripts | M4 |
-| 8 | M4 + LaBSE/fluency reranker + diversity-aware selection | `python src/filter_rerank.py --seed 11 --n 8 --methods rerank` (reuses the same pool), then score `m4_rerank_s11` with both scripts | M4 |
+| 6 | M4 filter: best-of-8 candidates, finder-based gate (75.63 mean over seeds 11/22/33) | `python src/filter_rerank.py --seed 11 --n 8 --methods filter`, then `python scripts/score_dev.py --variant m4_filter_s11 --member M4 --seed 11` and `python scripts/score_diversity.py --variant m4_filter_s11 --member M4 --seed 11` | M4 |
+| 7 | M4 filter + one repair round when no candidate passes (76.04 mean over seeds 11/22/33) | `python src/filter_rerank.py --seed 11 --n 8 --methods repair` (reuses `results/preds/_m4_pool_s11`), then score `m4_repair_s11` with both scripts | M4 |
+| 8 | M4 + LaBSE/fluency reranker + diversity-aware selection (75.47 mean over seeds 11/22/33) | `python src/filter_rerank.py --seed 11 --n 8 --methods rerank` (reuses the same pool), then score `m4_rerank_s11` with both scripts | M4 |
 
 Runs for the finder variants, the seeds and the fresh-environment smoke test: `notebooks/m1_extra_runs.ipynb`. Row 1 check (organizers' prompt): `notebooks/m1_org_prompt.ipynb`.
 
@@ -120,6 +120,7 @@ M4 keeps M2's prompt fixed (`m2_fs1_hint_retry`: prompt v2, 1 train example, pre
 
 - Code: `src/filter_rerank.py`, `src/m4_prompt.py`, `src/m4_verify.py`, `src/m4_rank.py`
 - Diversity scorer: `scripts/score_diversity.py` (official changed-token entropy/variety/balance)
+- Slide: `docs/m4_slide.md`
 - Candidate pool: `results/preds/_m4_pool_s<seed>/<LANG>/candidates.json`; rows 7 and 8 reuse it
 - Opt-in run: `RUN_M4=1 bash run_all.sh` (one seed by default; `M4_SEEDS="11 22 33"` for the paper)
 

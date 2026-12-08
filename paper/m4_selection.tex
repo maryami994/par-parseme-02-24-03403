@@ -33,64 +33,80 @@ differ from row 6 only in selection, not in the base prompt or sampling budget.
 \subsection{Results}
 \begin{table}[h]
 \centering\small
-\begin{tabular}{llccc}
+\begin{tabular}{llcccc}
 \hline
-Row & System & Score & Zero rate & Diversity entropy \\
+Row & System & Score & Seeds 11/22/33 & Zero rate & Diversity entropy \\
 \hline
-3d & M2 1 shot + hint + retry (reference) & 76.02 & 0.177 & -- \\
-6 & M4 filter (best of 8) & -- & -- & -- \\
-7 & M4 filter + repair & -- & -- & -- \\
-8 & M4 + reranker + diversity & -- & -- & -- \\
+3d & M2 1 shot + hint + retry (reference) & 76.02 & one seed & 0.177 & -- \\
+6 & M4 filter (best of 8) & 75.63 $\pm$ 0.65 & 76.29 / 74.99 / 75.60 & 0.181 & 3.720 \\
+7 & M4 filter + repair & \textbf{76.04} $\pm$ 0.56 & 76.56 / 75.45 / 76.11 & 0.177 & 3.722 \\
+8 & M4 + reranker + diversity & 75.47 $\pm$ 0.38 & 75.84 / 75.08 / 75.48 & 0.189 & 3.704 \\
 \hline
 \end{tabular}
 \caption{Dev split (315 sentences), macro average over 13 languages of the official MWE-gated
-BERTScore. The M4 rows will be filled from \texttt{results/log.csv} after the full dev runs; the M2
-row is a reference from Section~\ref{sec:prompting}, not an M4 result.}
+BERTScore. M4 rows are means $\pm$ standard deviation over seeds 11, 22 and 33; the M2 row is a
+one-seed reference from Section~\ref{sec:prompting}, not an M4 result. All numbers are from
+\texttt{results/log.csv}.}
 \label{tab:selection-main}
 \end{table}
 
-\textbf{Result summary (to be filled).} The M4 dev scores, zero rates and diversity values are not yet
-available. Once the runs are complete, report the macro score of each row against M2's 76.02 and state
-whether the cumulative additions help, hurt, or leave the score unchanged. Do not report test-set or
-leaderboard results: the blind test files are not released until January 2027.
+Averaged over three seeds, the filter row reaches 75.63, 0.39 points below M2's one-seed 76.02
+(Table~\ref{tab:selection-main}). Adding one repair round raises it to 76.04, which is 0.41 points
+above filtering alone and only 0.02 above M2, but the seed standard deviation of 0.56 is larger than
+either gap, so we do not claim that M4 beats M2. The reranker lowers the mean to 75.47 and raises the
+zero rate from 0.177 to 0.189; the extra meaning, fluency and diversity scoring did not help overall.
+Diversity entropy stays around 3.72 in every row. For seed 11 the minimal and creative references
+reach 3.817 and 4.300, so M4 paraphrases are about as varied as the minimal references and clearly
+less varied than the creative ones. The blind test files are not released until January 2027, so we
+report no test-set or leaderboard result.
 
 \begin{table}[h]
 \centering\small
 \begin{tabular}{lcccc}
 \hline
-Lang. & Filter & Repair & Rerank & Zero rate \\
+Lang. & Filter & Repair & Rerank & Zero rate (repair) \\
 \hline
-FR & -- & -- & -- & -- \\
-KA & -- & -- & -- & -- \\
-EL & -- & -- & -- & -- \\
-HE & -- & -- & -- & -- \\
-JA & -- & -- & -- & -- \\
-LV & -- & -- & -- & -- \\
-FA & -- & -- & -- & -- \\
-PL & -- & -- & -- & -- \\
-PT & -- & -- & -- & -- \\
-RO & -- & -- & -- & -- \\
-SL & -- & -- & -- & -- \\
-SV & -- & -- & -- & -- \\
-UK & -- & -- & -- & -- \\
+FR & 70.29 & 70.29 & 70.37 & 0.261 \\
+KA & 77.65 & 80.77 & 81.25 & 0.123 \\
+EL & 76.07 & 77.07 & 75.38 & 0.128 \\
+HE & 66.51 & 67.97 & 68.09 & 0.263 \\
+JA & 66.37 & 66.37 & 66.77 & 0.280 \\
+LV & 80.01 & 80.01 & 76.91 & 0.141 \\
+FA & 68.41 & 68.41 & 61.13 & 0.217 \\
+PL & 83.27 & 85.34 & 85.93 & 0.069 \\
+PT & 80.60 & 78.30 & 75.20 & 0.171 \\
+RO & 71.30 & 71.30 & 72.59 & 0.260 \\
+SL & 81.39 & 81.39 & 82.24 & 0.120 \\
+SV & 73.37 & 73.37 & 73.42 & 0.230 \\
+UK & 87.89 & 87.89 & 91.83 & 0.039 \\
 \hline
 \end{tabular}
-\caption{Per-language dev scores for the three M4 rows, to be filled from \texttt{results/log.csv}.}
+\caption{Per-language dev scores for the three M4 rows, mean over seeds 11, 22 and 33, with the
+corresponding mean zero rate for row 7. All numbers are from \texttt{results/log.csv}.}
 \label{tab:selection-lang}
 \end{table}
+
+The reranker helps Georgian (81.25), Ukrainian (91.83), Polish (85.93), Slovenian (82.24) and Romanian
+(72.59), but it costs 7.28 points on Persian, 3.10 on Portuguese and Latvian and 1.69 on Greek. This
+is consistent with a selection score that rewards fluent, meaning-preserving candidates but can prefer
+a bland literal rewrite over a good creative one.
 
 Diversity is measured with the organizers' definition: entropy, variety and balance of the tokens
 that change between the source and the prediction, computed with \texttt{diversutils}. We report the
 system values alongside the minimal and creative human references, because a system that changes very
-few tokens cannot have high entropy even when every change is correct.
+few tokens cannot have high entropy even when every change is correct. Reference values were logged
+only for seed 11; the logged seeds 22 and 33 contain the system diversity values but not the reference
+breakdown.
 
 \subsection{Error analysis}
 The verifier can only check the expression returned by the finder. If the finder points to the wrong
 words, a candidate can pass the gate while a human would still see the idiom, and a correct rewrite of
 the real idiom can be discarded. We therefore log \texttt{m4\_hint\_known}, \texttt{m4\_valid\_rate},
-\texttt{m4\_fallback\_rate} and \texttt{m4\_repair\_success} next to the official zero rate. These
-diagnostics should be compared before interpreting a score difference: an improvement can come from
-filtering genuinely bad outputs or from the finder happening to name an easier expression.
+\texttt{m4\_fallback\_rate} and \texttt{m4\_repair\_success} next to the official zero rate. For seed
+11, 95.5\% of sentences have at least one filtered candidate; repair and rerank raise this to 97.2\%,
+and 2.8\% still fall back to the best-elimination candidate after repair. These diagnostics should be
+compared before interpreting a score difference: an improvement can come from filtering genuinely bad
+outputs or from the finder happening to name an easier expression.
 
 The official evaluator can crash on a language where no sentence passes the gate (BERTScore receives
 an empty list) or where no token was changed (the diversity graph is empty). We patch only these two
@@ -102,8 +118,12 @@ LaBSE truncates inputs at 256 tokens, so similarity for the longest sentences is
 The fluency term is a proxy: it favours probable tokens, not necessarily correct paraphrases. The
 diversity metric counts only inserted or replaced tokens, so a system that merely deletes the idiom
 scores zero diversity; this is why the dry smoke test is not evidence of M4 quality. The dev split has
-13--30 sentences per language, and English and Italian are absent. All M4 numbers are dev results;
-we make no leaderboard or test-set claim.
+13--30 sentences per language, and English and Italian are absent. The Kaggle notebook used for the
+logged runs copied the code from an earlier \texttt{trials} dataset snapshot: seed 11 logged the full
+diagnostics, while seeds 22 and 33 logged only the score, zero rate, system diversity and three
+summary rates. Reference diversity and reranker internals are therefore reported for seed 11 only;
+rerunning seeds 22 and 33 with the final repository code is future work. All M4 numbers are dev
+results; we make no leaderboard or test-set claim.
 
 % AI-tool declaration: merge into the paper's Ethics / AI-use section at the end.
 \paragraph{AI-assistant use (candidate selection).} The OpenCode agent drafted
