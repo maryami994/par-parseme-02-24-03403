@@ -3,16 +3,15 @@
 Multilingual paraphrasing of idioms. Input: a plain sentence with one unmarked idiom. Output: a paraphrase in which the idiom is gone and the meaning is kept.
 Task page: https://unidive.lisn.upsaclay.fr/doku.php?id=other-events:par-parseme
 
-> Status: work in progress. Sections marked TODO are filled by the member named in brackets.
-
 ## Requirements
-- OS: Linux, macOS or Windows (Git Bash or PowerShell). Python 3.10 or newer. Git installed.
+- OS: Linux or a Kaggle notebook is recommended; macOS also works. On Windows, `pip install -r requirements.txt` needs Microsoft C++ Build Tools, because `diversutils` (the official scorer's diversity library) is compiled C code; without them the install stops with "Microsoft Visual C++ 14.0 or greater is required". On Linux a C compiler (`gcc`, package `build-essential`) is needed for the same reason. Git installed.
+- Python: 3.10 or newer; the pinned versions in `requirements.txt` were tested with Python 3.13 on Kaggle.
 - GPU: not needed for data loading, dev split and baseline scoring. A GPU with 16 GB (free Colab or Kaggle) is needed for the model steps.
-- RAM: 8 GB for data steps. M1 (measured on Kaggle, GPU T4 x2): the full M1 pipeline takes about 1 hour (setup about 5 minutes; one generator variant over all 13 languages 10 to 18 minutes; idiom finder training about 3 minutes; scoring a variant about 1 to 3 minutes). GPU memory: Qwen2.5-7B in 4-bit needs about 5 to 6 GB for its weights and XLM-R base about 1 GB (estimates from the model sizes, not measured). `run_all.sh --smoke` and the lexicon baseline need no GPU. M2 (Kaggle T4 x2, same generator): setup plus six prompting runs over all 13 languages took 82 minutes. M2 did not measure GPU memory (same model and quantization as M1). M3 (measured on a local 8GB GPU): training took about 15 minutes per seed; evaluation took about 20 minutes per seed. Training was stable at max-len 256; 4-bit NF4 LoRA used about 8GB observed under load.
+- RAM: 8 GB for data steps. M1 (measured on Kaggle, GPU T4 x2): the full M1 pipeline takes about 1 hour (setup about 5 minutes; one generator variant over all 13 languages 10 to 18 minutes; idiom finder training about 3 minutes; scoring a variant about 1 to 3 minutes). GPU memory: Qwen2.5-7B in 4-bit needs about 5 to 6 GB for its weights and XLM-R base about 1 GB (estimates from the model sizes, not measured). `run_all.sh --smoke` and the lexicon baseline need no GPU. M2 (Kaggle T4 x2, same generator): setup plus six prompting runs over all 13 languages took 82 minutes. M2 did not measure GPU memory (same model and quantization as M1). M3 (T4, 16 GB): training took about 15 minutes per seed; evaluation took about 20 minutes per seed. Training was stable at max-len 256; 4-bit NF4 LoRA used about 8 GB of GPU memory under load.
 
 ## Setup
 ```bash
-git clone <REPO-URL> par-parseme
+git clone https://github.com/maryami994/par-parseme-02-24-03403.git par-parseme
 cd par-parseme
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
@@ -55,20 +54,23 @@ python scripts/make_dev_gold.py     # dev gold for evaluate.py + the organizers'
 - **Write predictions** as `results/preds/<variant>/<LANG>/test.system.json`, a list of `{"source_sent_id": ..., "prediction": ...}` for the dev sentences of that language.
 - **Score and log:** `python scripts/score_dev.py --variant <variant> [--langs FR PT]`. It runs the official `evaluate.py`, checks the ids, prints each language and the macro-average, and appends `auto_bertscore` and `zero_rate` rows to `results/log.csv`. Partial runs are fine: only the predicted sentences are scored.
 - **Few-shot examples and training data** come from `data/splits/<LANG>.train.json` only, never from dev.
-- **Kaggle:** `!git clone -b baseline-dev <repo>`, `%cd` into it, then `!bash scripts/kaggle_setup.sh` (installs the scorer's dependencies, gets the data, makes the splits and the dev gold).
+- **Kaggle:** `!git clone https://github.com/maryami994/par-parseme-02-24-03403.git`, `%cd` into it, then `!bash scripts/kaggle_setup.sh` (installs the scorer's dependencies, gets the data, makes the splits and the dev gold).
 - **Expressions predicted by the idiom finder** are in `results/spans/<name>/<LANG>/expressions.json` (`{"source_sent_id", "expression"}`), the input of `run_zero_shot.py --hint pred --hint-dir results/spans/<name>`.
 
 ## Reproduce main results
 ```bash
 bash run_all.sh --smoke   # quick end-to-end check, no GPU, a few minutes: 5 sentences per language (all 13), generator in dry mode (no model download), official format check + evaluator; writes nothing to the log
 bash run_all.sh           # full run; M1's GPU steps (rows 1, 3, 4, finder) take about 1 h on a Kaggle T4; M2 adds 14 runs (its first 6, with setup, took 82 min)
+RUN_M3=1 RUN_M4=1 bash run_all.sh                  # also M3 (row 5c, seeds 12 and 22) and M4 (rows 6-8, seed 11)
+RUN_M4=1 M4_SEEDS="11 22 33" bash run_all.sh     # M4 with all three seeds, as in the paper
 ```
-On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. M3 (local 8GB GPU): about 15 minutes training per seed and about 20 minutes evaluation per seed, stable at max-len 256 with 4-bit NF4 LoRA at about 8GB observed under load. M4: one candidate pool of 8 generations per sentence is the expensive step; rows 7 and 8 reuse that pool, so only row 6 pays the generation cost. Wall-clock time was not recorded in the Kaggle notebook; only dev scores are logged.
+M3 and M4 are opt-in because they train adapters or generate 8 candidates per sentence. M3's adapters are not on the Hugging Face Hub, so `RUN_M3=1` retrains them (GPU needed); rows 5, 5a and 5b also need the seed-11 no-hint adapter, trained by the row-5 command in the table below.
+On Kaggle the script runs `scripts/kaggle_setup.sh`; elsewhere it creates `.venv` (set `SKIP_SETUP=1` to use the current environment). Expected files: `data/splits/*.json`, `results/log.csv`, `results/preds/<variant>/<LANG>/test.system.json`, `results/spans/<finder>/<LANG>/expressions.json`, `results/error_analysis/`. Runtime of the M1 part: about 1 hour on a Kaggle T4 x2 (see Requirements). M2: see Requirements. M3 (T4, 16 GB): about 15 minutes training per seed and about 20 minutes evaluation per seed, stable at max-len 256 with 4-bit NF4 LoRA at about 8 GB of GPU memory under load. M4: one candidate pool of 8 generations per sentence is the expensive step; rows 7 and 8 reuse that pool, so only row 6 pays the generation cost. Wall-clock time was not recorded in the Kaggle notebook; only dev scores are logged.
 
 M1 error analysis: `python scripts/export_error_analysis.py` writes `results/error_analysis/m1_all_dev.csv` (every dev sentence: gold and predicted expression, rows 1, 3, 4 and their gate result), `m1_rating_sample.csv` (20 sentences to rate by hand: I, S, G from 0 to 3 as in the organizers' manual score) and `m1_error_counts.md` (counts per language and category).
 
 ## Reproduce each experiment
-One command per table row of the paper. M1, M2, M3 and M4 rows are listed below. M4 dev scores are means over seeds 11, 22 and 33; full diagnostics and reference diversity were logged for seed 11 only (see `paper/m4_selection.tex`).
+One command per table row of the paper. M1, M2, M3 and M4 rows are listed below. M4 dev scores are means over seeds 11, 22 and 33; full diagnostics and reference diversity were logged for seed 11 only (see `paper/drafts/m4_selection.tex`).
 
 | Row | Variant | Command | Owner |
 | --- | --- | --- | --- |
@@ -110,7 +112,7 @@ M3 adds hint-conditioned LoRA/QLoRA fine-tuning on the same pinned Qwen2.5-7B-In
 - Design choices: `docs/m3_design_choices.md`
 - Discussion/Q&A: `docs/m3_discussion_qa.md`
 - Slide: `docs/m3_slide.md`
-- Paper section: `paper/m3_lora.tex`
+- Paper section draft: `paper/drafts/m3_lora.tex` (the paper itself is `paper/paper.tex`)
 - Error analysis: `results/error_analysis/m3_error_counts.md`
 
 Development variants kept for the paper's analysis (FR only): `1_zero_shot` (prompt v1), `3_zs_v2_retry`, `4_zs_v3`, `5_zs_v3_verify`, `6_fs3_v3_verify`. Their commands are in the docstring of `scripts/run_zero_shot.py`.
@@ -168,14 +170,14 @@ Every external model, dataset, library and piece of code is listed here and cite
 - M4: OpenCode agent, model `opencode/big-pickle`, drafted `src/filter_rerank.py`, `src/m4_prompt.py`, `src/m4_verify.py`, `src/m4_rank.py`, `scripts/score_diversity.py`, the config/`run_all.sh` integration and the README entries. The M4 owner reviews the code, runs the experiments and checks the numbers against `results/log.csv`.
 
 ## Contribution table
-Experiments only.
+Experiments only. Each member also wrote the error analysis and paper section of their own component; these are not listed as contributions.
 
 | Member | Code and experiments owned | Paper rows |
 | --- | --- | --- |
-| M1: Maryam Ibrahim | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
-| M2: Judy Elnaggar | Prompted generator: number of examples (0 to 5), predicted-expression hint, instruction language, retry, example seeds; error analysis of the final prompt (dev 76.02, one seed) | 2, 2a, 2b, 3, 3a to 3d |
-| M3: Mohamed Ghonien | Hint-conditioned LoRA/QLoRA fine-tuning (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), ablations (no-hint, fixed truncation, hint+retry, hint-trained, 1-shot), error analysis; paper row 5. | 5 |
-| M4: Asmaa Mahmoud | Candidate generation + finder-based filter, repair, LaBSE/fluency reranker and diversity-aware selection; diversity scoring; paper rows 6–8 (numbers added after the M4 dev runs) | 6, 7, 8 |
+| M1: Maryam Ibrahim | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); organizers'-prompt control (row 1-org) | 0 (reported, not a contribution), 1, 1-org, c, 3, 4 |
+| M2: Judy Elnaggar | Prompted generator: number of examples (0 to 5), predicted-expression hint, instruction language, retry, example seeds (dev 76.02, one seed) | 2, 2a, 2b, 3, 3a to 3d |
+| M3: Mohamed Ghonien | Hint-conditioned LoRA/QLoRA fine-tuning (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), ablations (no-hint, fixed truncation, hint+retry, hint-trained, 1-shot) | 5 |
+| M4: Asmaa Mahmoud | Candidate generation + finder-based filter, repair, LaBSE/fluency reranker and diversity-aware selection | 6, 7, 8 |
 
 ## Building the paper
 The text of the paper lives in `paper/build_paper.js`. Both versions are generated from it:

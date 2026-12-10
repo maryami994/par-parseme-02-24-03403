@@ -117,12 +117,13 @@ step "M2 error analysis"
 # ---------------------------------------------------------------- other members
 if [ "${RUN_M3:-0}" = "1" ]; then
   step "M3: LoRA fine-tuning and scoring (opt-in)"
-  for s in 12 22 33; do
+  # Seeds 12 and 22 are the two runs reported in the paper (seed 33 did not finish).
+  for s in ${M3_SEEDS:-12 22}; do
     "$PY" src/finetune.py --mode pooled --seed "$s" --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 3
     "$PY" scripts/eval_m3.py --adapter "results/adapters/pooled_hint/seed$s" --variant "m3_pooled_hint_s${s}_hint_retry" --seed "$s" --max-input-len 512 --hint-dir results/spans/xlmr_base --retry
   done
 else
-  echo "M3 skipped (set RUN_M3=1 to train adapters)"
+  echo "M3 skipped (set RUN_M3=1 to train adapters; optional M3_SEEDS=\"12 22\")"
 fi
 
 # ---------------------------------------------------------------- M4: selection (GPU/CPU, opt-in)
@@ -139,5 +140,4 @@ if [ "${RUN_M4:-0}" = "1" ]; then
 else
   echo "M4 skipped (set RUN_M4=1; optional M4_SEEDS=\"11 22 33\")"
 fi
-# TODO (all): python src/pipeline.py --split dev
 step "Done. Every number is in results/log.csv"

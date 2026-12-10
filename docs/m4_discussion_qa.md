@@ -1,7 +1,7 @@
 # M4 discussion preparation: likely questions and answers
 
 Read each answer, then say it in your own words. Every number is in `results/log.csv`; the method is
-described in `paper/m4_selection.tex`; the slide and demo are in `docs/m4_slide.md`. The M4 owner must
+described in `paper/drafts/m4_selection.tex`; the slide and demo are in `docs/m4_slide.md`. The M4 owner must
 be able to explain every line of the submitted code.
 
 ## My part and the result

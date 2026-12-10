@@ -490,10 +490,10 @@ Contributions are experiments for model building, as the course requires; the sh
 \toprule
 \textbf{Member} & \textbf{Code and experiments owned} & \textbf{Rows} \\
 \midrule
-M1: Maryam Ibrahim & Data loader, dev split; baselines: zero-shot Qwen2.5-7B with prompt variants v1--v3 and the organizers'-prompt control, lexicon baseline; idiom finder: prompted (v3, zero- and 3-shot) and fine-tuned XLM-R token tagger with 3 seeds; hint ablation (none, predicted, gold); error analysis of the finder and row 3. Re-scoring of the organizers' baseline (reported, not a contribution). & 1, 1-org, c, 3, 4 \\
-M2: Judy Elnaggar & Prompted generator: number of examples (0--5), predicted-expression hint, instruction language, retry, example seeds; error analysis of the final prompt. & 2, 2a, 2b, 3, 3a--3d \\
-M3: Mohamed Ghonien & Hint-conditioned QLoRA fine-tuning (\texttt{src/\allowbreak{}finetune.py}, \texttt{scripts/\allowbreak{}eval\_\allowbreak{}m3.py}, \texttt{src/\allowbreak{}m3\_\allowbreak{}shots.py}); ablations: no hint, fixed truncation, hint + retry, hint-trained, 1-shot; error analysis. & 5 \\
-M4: Asmaa Mahmoud & Candidate generation, finder-based filter, repair loop, LaBSE/fluency reranker and diversity-aware selection; diversity scoring; error analysis. & 6, 7, 8 \\
+M1: Maryam Ibrahim & Baselines: zero-shot Qwen2.5-7B with prompt variants v1--v3 and the organizers'-prompt control, lexicon baseline; idiom finder: prompted (v3, zero- and 3-shot) and fine-tuned XLM-R token tagger with 3 seeds; hint ablation (none, predicted, gold). Re-scoring of the organizers' baseline (reported, not a contribution). & 1, 1-org, c, 3, 4 \\
+M2: Judy Elnaggar & Prompted generator: number of examples (0--5), predicted-expression hint, instruction language, retry, example seeds. & 2, 2a, 2b, 3, 3a--3d \\
+M3: Mohamed Ghonien & Hint-conditioned QLoRA fine-tuning (\texttt{src/\allowbreak{}finetune.py}, \texttt{scripts/\allowbreak{}eval\_\allowbreak{}m3.py}, \texttt{src/\allowbreak{}m3\_\allowbreak{}shots.py}); ablations: no hint, fixed truncation, hint + retry, hint-trained, 1-shot. & 5 \\
+M4: Asmaa Mahmoud & Candidate generation, finder-based filter, repair loop, LaBSE/fluency reranker and diversity-aware selection. & 6, 7, 8 \\
 \bottomrule
 \end{tabular}
 \caption{Author contributions (also in the repository README).}\label{tab:13}

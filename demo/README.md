@@ -20,8 +20,9 @@ runs, so download them from the Space before running the demo locally.
 Run locally from the repository root:
 
 ```bash
-pip install gradio==5.25.2
+pip install -r demo/requirements.txt
 python -c "from demo.ui.app import build_demo; build_demo().launch()"
+python -m uvicorn demo.api.main:app --host 127.0.0.1 --port 8000   # FastAPI version
 ```
 
 The cloud load test and failure test of the public Space are in `proof/bonus/cloud_loadtest/`.
