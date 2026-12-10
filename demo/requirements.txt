@@ -1,0 +1,5 @@
+# Demo only (the Space installs gradio from demo/hf_space/requirements.txt)
+gradio==5.25.2
+fastapi
+uvicorn
+pydantic
