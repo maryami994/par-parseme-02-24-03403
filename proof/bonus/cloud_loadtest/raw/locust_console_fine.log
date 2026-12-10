@@ -1,0 +1,38 @@
+[2026-12-10 16:57:43,114] Jamaica/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-10 16:57:43,115] Jamaica/INFO/locust.runners: Shape test starting.
+[2026-12-10 16:57:43,115] Jamaica/INFO/locust.runners: Shape worker starting
+[2026-12-10 16:57:43,116] Jamaica/INFO/locust.runners: Shape test updating to 20 users at 20.00 spawn rate
+[2026-12-10 16:57:43,116] Jamaica/INFO/locust.runners: Ramping to 20 users at a rate of 20.00 per second
+[2026-12-10 16:57:43,117] Jamaica/INFO/locust.runners: All users spawned: {"SpaceUser": 20} (20 total users)
+[2026-12-10 16:58:43,510] Jamaica/INFO/locust.runners: Shape test updating to 25 users at 25.00 spawn rate
+[2026-12-10 16:58:43,510] Jamaica/INFO/locust.runners: Ramping to 25 users at a rate of 25.00 per second
+[2026-12-10 16:58:43,515] Jamaica/INFO/locust.runners: All users spawned: {"SpaceUser": 25} (25 total users)
+[2026-12-10 16:59:19,733] Jamaica/INFO/locust.runners: Shape test stopping
+[2026-12-10 16:59:19,849] Jamaica/INFO/locust.main: Shape test completed, shutting down
+[2026-12-10 16:59:19,849] Jamaica/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /call/run/[id]                                                               835     2(0.24%) |    158     132     406    150 |    8.63        0.02
+POST     POST /call/run                                                                   934   99(10.60%) |    165     125     618    150 |    9.66        1.02
+E2E      paraphrase (end-to-end)                                                          934  101(10.81%) |    306     125     792    300 |    9.66        1.04
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2703   202(7.47%) |    211     125     792    150 |   27.94        2.09
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /call/run/[id]                                                                    150    150    160    160    180    190    240    340    406    406    406    835
+POST     POST /call/run                                                                        150    150    160    160    180    240    470    520    618    618    618    934
+E2E      paraphrase (end-to-end)                                                               300    310    320    320    370    460    630    670    790    790    790    934
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            150    210    300    300    320    360    490    600    710    790    790   2703
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+99                 POST POST /call/run: HTTPError('429 Client Error: Too Many Requests for url: POST /call/run')       
+99                 E2E paraphrase (end-to-end): HTTPError('429 Client Error: Too Many Requests for url: https://12412mohamed-idiomclear-demo.hf.space/gradio_api/call/run')
+2                  GET GET /call/run/[id]: no complete event: <!doctype html> <html class="" lang="en">     <head>         <meta charset="utf-
+2                  E2E paraphrase (end-to-end): RuntimeError('stream did not complete')                                
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
