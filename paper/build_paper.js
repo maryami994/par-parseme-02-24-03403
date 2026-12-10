@@ -1,4 +1,5 @@
 // Builds paper/paper.docx (ACL-style two-column layout) from the text below and paper/figures/*.png.
+// The submitted paper is the ACL LaTeX version: node paper/make_tex.js turns this same text into paper/paper.tex.
 //   node paper/build_paper.js            (needs the npm package "docx")
 // Every number in this file is a dev-split row of results/log.csv or a count from results/error_analysis/.
 const fs = require("fs");
