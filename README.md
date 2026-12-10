@@ -177,13 +177,22 @@ Experiments only.
 | M3: Mohamed Ghonien | Hint-conditioned LoRA/QLoRA fine-tuning (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), ablations (no-hint, fixed truncation, hint+retry, hint-trained, 1-shot), error analysis; paper row 5. | 5 |
 | M4: Asmaa Mahmoud | Candidate generation + finder-based filter, repair, LaBSE/fluency reranker and diversity-aware selection; diversity scoring; paper rows 6–8 (numbers added after the M4 dev runs) | 6, 7, 8 |
 
+## Building the paper
+The text of the paper lives in `paper/build_paper.js`. Both versions are generated from it:
+```bash
+node paper/make_tex.js       # writes paper/paper.tex (ACL template, no npm packages needed)
+cd paper && pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper   # writes paper/paper.pdf
+node paper/build_paper.js    # optional Word copy, paper/paper.docx (needs the npm package "docx")
+```
+Instead of a local LaTeX install, the `paper/` folder can be uploaded to Overleaf (main file `paper.tex`). Figures: `python paper/figures/make_figures.py`.
+
 ## Repository layout
 ```
 configs/    config.yaml, seeds.yaml, prompts/
 data/       downloaded data and dev splits (not committed)
 demo/       IdiomClear demo (M3), copied from the Hugging Face Space; see demo/README.md
 notebooks/  exploration only
-paper/      paper source
+paper/      paper.tex (official ACL template: acl.sty, acl_natbib.bst, custom.bib) and paper.pdf; build steps below
 proof/      registration screenshots; bonus/ holds the cloud design document (design_document.pdf), load test, failure test and raw data
 results/    log.csv (every number in the paper), preds/
 scripts/    get_data.py, inspect_data.py, check_data.py, make_dev_split.py, eval_official.sh
