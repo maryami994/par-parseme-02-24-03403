@@ -93,7 +93,7 @@ One command per table row of the paper. M1, M2, M3 and M4 rows are listed below.
 | 5 | M3 no-hint LoRA/QLoRA (source adapter) | `python src/finetune.py --mode pooled --seed 11 --batch-size 1 --accum-steps 8 --max-len 256 --epochs 3 --eval` (score 41.19) | M3 |
 | 5a | M3 fixed-eval no-hint | `python scripts/eval_m3.py --adapter results/adapters/pooled/seed11 --variant m3_pooled_s11_fix --seed 11 --max-input-len 256` (score 42.45) | M3 |
 | 5b | M3 old adapters + hint+retry | `python scripts/eval_m3.py --adapter results/adapters/pooled/seed11 --variant m3_pooled_s11_hint_retry --seed 11 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 67.01 mean) | M3 |
-| 5c | M3 hint-trained best | `python src/finetune.py --mode pooled --seed 12 --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 1`, then `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry --seed 12 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 70.60 mean over seeds 12/22) | M3 |
+| 5c | M3 hint-trained best | `python src/finetune.py --mode pooled --seed 12 --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 3`, then `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry --seed 12 --max-input-len 512 --hint-dir results/spans/xlmr_base --retry` (score 70.60 mean over seeds 12/22) | M3 |
 | 5d | M3 1-shot ablation | `python scripts/eval_m3.py --adapter results/adapters/pooled_hint/seed12 --variant m3_pooled_hint_s12_hint_retry_1shot --seed 12 --max-input-len 1024 --hint-dir results/spans/xlmr_base --retry --shots 1 --shot-seed 4417` (score 70.08 mean) | M3 |
 | 6 | M4 filter: best-of-8 candidates, finder-based gate (75.63 mean over seeds 11/22/33) | `python src/filter_rerank.py --seed 11 --n 8 --methods filter`, then `python scripts/score_dev.py --variant m4_filter_s11 --member M4 --seed 11` and `python scripts/score_diversity.py --variant m4_filter_s11 --member M4 --seed 11` | M4 |
 | 7 | M4 filter + one repair round when no candidate passes (76.04 mean over seeds 11/22/33) | `python src/filter_rerank.py --seed 11 --n 8 --methods repair` (reuses `results/preds/_m4_pool_s11`), then score `m4_repair_s11` with both scripts | M4 |
@@ -154,7 +154,7 @@ Every external model, dataset, library and piece of code is listed here and cite
 - Official scorer dependencies: `bert-score` with `bert-base-multilingual-cased` (revision `3f076fdb1ab68d5b2880cb87a0886f315b8146f8`; loaded by the official `evaluate.py`, which does not pin it), spaCy `ja_core_news_sm`, `diversutils` (https://github.com/estevelouis/WG4).
 - M1 libraries (exact versions in `requirements.txt`, from `results/pip_freeze.txt`): PyTorch 2.11.0, Transformers 5.20.2, bitsandbytes 0.50.2, Accelerate 1.15.0, bert-score 0.3.13, spaCy 3.8.16, json-spec 0.12.0, diversutils (commit fe5936a), regex, NumPy, pandas, PyYAML.
 - M2 generator: the same `Qwen/Qwen2.5-7B-Instruct` revision as M1, 4-bit, greedy. The M2 Kaggle runs of 29 Nov 2026 used `scripts/kaggle_setup.sh` (Python 3.13); their library versions were not recorded separately. No new library.
-- M3 fine-tuning: same pinned `Qwen/Qwen2.5-7B-Instruct` revision as M1/M2, 4-bit NF4 LoRA/QLoRA via `peft 0.21.2` and `bitsandbytes 0.50.2`. Local training used 1 epoch, LoRA r16, alpha 32, dropout 0.05, target modules q/k/v/o. M3 code: `src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`.
+- M3 fine-tuning: same pinned `Qwen/Qwen2.5-7B-Instruct` revision as M1/M2, 4-bit NF4 LoRA/QLoRA via `peft 0.21.2` and `bitsandbytes 0.50.2`. Local training used 3 epochs, LoRA r16, alpha 32, dropout 0.05, target modules q/k/v/o. M3 code: `src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`.
 - M4 reranker: `sentence-transformers/LaBSE` (Feng et al., 2022, *Language-agnostic BERT Sentence Embedding*), revision `836121a0533e5664b21c7aacc5d22951f2b8b25b`, pinned in `configs/config.yaml`; `sentence-transformers 5.7.0`. LaBSE truncates at 256 tokens. The fluency term uses the same pinned `Qwen/Qwen2.5-7B-Instruct` generator. Diversity uses `diversutils` (commit fe5936a), the same library as the official scorer.
 
 ## AI-assistant use
@@ -172,18 +172,19 @@ Experiments only.
 
 | Member | Code and experiments owned | Paper rows |
 | --- | --- | --- |
-| M1 | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
-| M2 | Prompted generator: number of examples (0 to 5), predicted-expression hint, instruction language, retry, example seeds; error analysis of the final prompt (dev 76.02, one seed) | 2, 2a, 2b, 3, 3a to 3d |
-| M3 | Hint-conditioned LoRA/QLoRA fine-tuning (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), ablations (no-hint, fixed truncation, hint+retry, hint-trained, 1-shot), error analysis; paper row 5. | 5 |
-| M4 | Candidate generation + finder-based filter, repair, LaBSE/fluency reranker and diversity-aware selection; diversity scoring; paper rows 6–8 (numbers added after the M4 dev runs) | 6, 7, 8 |
+| M1: Maryam Ibrahim | Own baselines: zero-shot Qwen2.5-7B (row 1, prompt variants v1 to v3) and the lexicon baseline (row c); idiom finder: prompted (v3, negative result) and a fine-tuned XLM-RoBERTa token tagger (span F1 75.3 on dev); hint ablation: no hint, predicted hint (row 3, 73.72) and gold hint (row 4, 90.48); error analysis of the finder and row 3 | 0 (reported, not a contribution), 1, c, 3, 4 |
+| M2: Judy Elnaggar | Prompted generator: number of examples (0 to 5), predicted-expression hint, instruction language, retry, example seeds; error analysis of the final prompt (dev 76.02, one seed) | 2, 2a, 2b, 3, 3a to 3d |
+| M3: Mohamed Ghonien | Hint-conditioned LoRA/QLoRA fine-tuning (`src/finetune.py`, `scripts/eval_m3.py`, `src/m3_shots.py`), ablations (no-hint, fixed truncation, hint+retry, hint-trained, 1-shot), error analysis; paper row 5. | 5 |
+| M4: Asmaa Mahmoud | Candidate generation + finder-based filter, repair, LaBSE/fluency reranker and diversity-aware selection; diversity scoring; paper rows 6–8 (numbers added after the M4 dev runs) | 6, 7, 8 |
 
 ## Repository layout
 ```
 configs/    config.yaml, seeds.yaml, prompts/
 data/       downloaded data and dev splits (not committed)
+demo/       IdiomClear demo (M3), copied from the Hugging Face Space; see demo/README.md
 notebooks/  exploration only
 paper/      paper source
-proof/      screenshots of registration and leaderboard
+proof/      registration screenshots; bonus/ holds the cloud design document (design_document.pdf), load test, failure test and raw data
 results/    log.csv (every number in the paper), preds/
 scripts/    get_data.py, inspect_data.py, check_data.py, make_dev_split.py, eval_official.sh
 src/        common.py, data.py, metrics.py and each member's code

@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /call/run,HTTPError('429 Client Error: Too Many Requests for url: POST /call/run'),99,2026-12-10T14:59:11Z,2026-12-10T14:59:19Z
+GET,GET /call/run/[id],"CatchResponseError('no complete event: <!doctype html> <html class="""" lang=""en"">     <head>         <meta charset=""utf-')",2,2026-12-10T14:59:11Z,2026-12-10T14:59:11Z
+E2E,paraphrase (end-to-end),RuntimeError('stream did not complete'),2,2026-12-10T14:59:11Z,2026-12-10T14:59:11Z
+E2E,paraphrase (end-to-end),HTTPError('429 Client Error: Too Many Requests for url: https://12412mohamed-idiomclear-demo.hf.space/gradio_api/call/run'),99,2026-12-10T14:59:11Z,2026-12-10T14:59:19Z

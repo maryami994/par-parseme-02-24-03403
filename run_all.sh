@@ -118,7 +118,7 @@ step "M2 error analysis"
 if [ "${RUN_M3:-0}" = "1" ]; then
   step "M3: LoRA fine-tuning and scoring (opt-in)"
   for s in 12 22 33; do
-    "$PY" src/finetune.py --mode pooled --seed "$s" --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 1
+    "$PY" src/finetune.py --mode pooled --seed "$s" --train-hint --batch-size 1 --accum-steps 8 --max-len 256 --epochs 3
     "$PY" scripts/eval_m3.py --adapter "results/adapters/pooled_hint/seed$s" --variant "m3_pooled_hint_s${s}_hint_retry" --seed "$s" --max-input-len 512 --hint-dir results/spans/xlmr_base --retry
   done
 else

@@ -1,0 +1,3 @@
+users,requests,failures,error_rate_pct,throughput_rps,p50_ms,p95_ms
+20,536,0,0.0,9.08,300.0,330.0
+25,398,101,25.38,8.49,300.0,520.0

@@ -1,0 +1,47 @@
+[2026-12-10 16:51:57,153] Jamaica/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-10 16:51:57,160] Jamaica/INFO/locust.runners: Shape test starting.
+[2026-12-10 16:51:57,160] Jamaica/INFO/locust.runners: Shape worker starting
+[2026-12-10 16:51:57,160] Jamaica/INFO/locust.runners: Shape test updating to 1 users at 1.00 spawn rate
+[2026-12-10 16:51:57,160] Jamaica/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-12-10 16:51:57,160] Jamaica/INFO/locust.runners: All users spawned: {"SpaceUser": 1} (1 total users)
+[2026-12-10 16:52:57,648] Jamaica/INFO/locust.runners: Shape test updating to 5 users at 5.00 spawn rate
+[2026-12-10 16:52:57,648] Jamaica/INFO/locust.runners: Ramping to 5 users at a rate of 5.00 per second
+[2026-12-10 16:52:57,648] Jamaica/INFO/locust.runners: All users spawned: {"SpaceUser": 5} (5 total users)
+[2026-12-10 16:53:58,125] Jamaica/INFO/locust.runners: Shape test updating to 10 users at 10.00 spawn rate
+[2026-12-10 16:53:58,125] Jamaica/INFO/locust.runners: Ramping to 10 users at a rate of 10.00 per second
+[2026-12-10 16:53:58,125] Jamaica/INFO/locust.runners: All users spawned: {"SpaceUser": 10} (10 total users)
+[2026-12-10 16:54:57,564] Jamaica/INFO/locust.runners: Shape test updating to 20 users at 20.00 spawn rate
+[2026-12-10 16:54:57,564] Jamaica/INFO/locust.runners: Ramping to 20 users at a rate of 20.00 per second
+[2026-12-10 16:54:57,568] Jamaica/INFO/locust.runners: All users spawned: {"SpaceUser": 20} (20 total users)
+[2026-12-10 16:55:58,029] Jamaica/INFO/locust.runners: Shape test updating to 40 users at 40.00 spawn rate
+[2026-12-10 16:55:58,031] Jamaica/INFO/locust.runners: Ramping to 40 users at a rate of 40.00 per second
+[2026-12-10 16:55:58,033] Jamaica/INFO/locust.runners: All users spawned: {"SpaceUser": 40} (40 total users)
+[2026-12-10 16:56:19,207] Jamaica/INFO/locust.runners: Shape test stopping
+[2026-12-10 16:56:19,306] Jamaica/INFO/locust.main: Shape test completed, shutting down
+[2026-12-10 16:56:19,306] Jamaica/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /call/run/[id]                                                              1181     4(0.34%) |    166     130     526    160 |    4.51        0.02
+POST     POST /call/run                                                                  1324  143(10.80%) |    175     126     693    160 |    5.05        0.55
+E2E      paraphrase (end-to-end)                                                         1324  147(11.10%) |    323     126    1000    320 |    5.05        0.56
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3829   294(7.68%) |    223     126    1000    170 |   14.61        1.12
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /call/run/[id]                                                                    160    170    170    170    180    190    250    310    500    526    526   1181
+POST     POST /call/run                                                                        160    170    170    170    190    260    500    540    640    690    690   1324
+E2E      paraphrase (end-to-end)                                                               320    330    340    350    370    530    680    730   1000   1000   1000   1324
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            170    210    300    320    340    380    550    650    870   1000   1000   3829
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+4                  GET GET /call/run/[id]: no complete event: <!doctype html> <html class="" lang="en">     <head>         <meta charset="utf-
+4                  E2E paraphrase (end-to-end): RuntimeError('stream did not complete')                                
+143                POST POST /call/run: HTTPError('429 Client Error: Too Many Requests for url: POST /call/run')       
+143                E2E paraphrase (end-to-end): HTTPError('429 Client Error: Too Many Requests for url: https://12412mohamed-idiomclear-demo.hf.space/gradio_api/call/run')
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
