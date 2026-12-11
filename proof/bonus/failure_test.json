@@ -1,0 +1,110 @@
+[
+  {
+    "step": "health",
+    "result": {
+      "status": "ok"
+    }
+  },
+  {
+    "step": "ready",
+    "result": {
+      "ready": true,
+      "model_enabled": true,
+      "default_variant": "m3_pooled_hint_s12_hint_retry",
+      "variants": [
+        "m3_pooled_hint_s12_hint_retry",
+        "m3_pooled_hint_langfmt_s44_hint_retry",
+        "m3_pooled_hint_s12_hint_retry_1shot",
+        "m3_pooled_hint_s22_hint_retry",
+        "m3_pooled_hint_s22_hint_retry_1shot",
+        "m3_pooled_s11_hint_retry",
+        "m3_pooled_s22_hint_retry",
+        "m3_pooled_s33_hint_retry",
+        "0_organizer_baseline",
+        "m3_check_fr5",
+        "m3_pooled_s11",
+        "m3_pooled_s11_fix",
+        "m3_pooled_s22",
+        "m3_pooled_s22_fix",
+        "m3_pooled_s33",
+        "m3_pooled_s33_fix",
+        "m3_smoke_1shot"
+      ],
+      "languages": [
+        "EL",
+        "FA",
+        "FR",
+        "HE",
+        "JA",
+        "KA",
+        "LV",
+        "PL",
+        "PT",
+        "RO",
+        "SL",
+        "SV",
+        "UK"
+      ]
+    }
+  },
+  {
+    "step": "normal_model_on",
+    "result": {
+      "request_id": "req-79",
+      "system": "m3_pooled_hint_s12_hint_retry",
+      "language": "FR",
+      "input": "Association fédérative nationale des étudiants universitaires scientifiques",
+      "detected_idiom": "fédérative",
+      "paraphrase": "Association nationale des étudiants universitaires scientifiques",
+      "gate_passed": false,
+      "source": "cache",
+      "latency_s": 0.0,
+      "model_version": "m3_pooled_hint_s12_hint_retry",
+      "warning": null
+    }
+  },
+  {
+    "step": "model_off",
+    "result": {
+      "model_enabled": false
+    }
+  },
+  {
+    "step": "during_failure",
+    "result": {
+      "request_id": "req-79",
+      "system": "m3_pooled_hint_s12_hint_retry",
+      "language": "FR",
+      "input": "Association fédérative nationale des étudiants universitaires scientifiques",
+      "detected_idiom": "fédérative",
+      "paraphrase": "Association nationale des étudiants universitaires scientifiques",
+      "gate_passed": false,
+      "source": "fallback-cache",
+      "latency_s": 0.0,
+      "model_version": "m3_pooled_hint_s12_hint_retry",
+      "warning": "Live model is OFF. Serving cached result via fallback path."
+    }
+  },
+  {
+    "step": "model_on",
+    "result": {
+      "model_enabled": true
+    }
+  },
+  {
+    "step": "after_recovery",
+    "result": {
+      "request_id": "req-79",
+      "system": "m3_pooled_hint_s12_hint_retry",
+      "language": "FR",
+      "input": "Association fédérative nationale des étudiants universitaires scientifiques",
+      "detected_idiom": "fédérative",
+      "paraphrase": "Association nationale des étudiants universitaires scientifiques",
+      "gate_passed": false,
+      "source": "cache",
+      "latency_s": 0.0,
+      "model_version": "m3_pooled_hint_s12_hint_retry",
+      "warning": null
+    }
+  }
+]
