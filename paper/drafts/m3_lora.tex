@@ -6,7 +6,7 @@ We fine-tune Qwen2.5-7B-Instruct at the pinned revision
 \texttt{a09a35458c702b33eeacc393d103063234e8bc28}. The model is loaded in 4-bit NF4 quantization through
 bitsandbytes. We attach LoRA adapters with rank $r=16$, $\alpha=32$ and dropout 0.05 to the query, key, value
 and output projections. Training uses a learning rate of 2e-4, a cosine schedule, a warmup ratio of 0.03,
-a per-device batch size of 1, gradient accumulation of 8 steps, a maximum sequence length of 256 and one epoch
+a per-device batch size of 1, gradient accumulation of 8 steps, a maximum sequence length of 256 and three epochs
 for the final hint-trained runs. The loss is computed on the paraphrase tokens only; prompt tokens are masked.
 Adapters are trained on the pooled training split of the 13 languages.
 

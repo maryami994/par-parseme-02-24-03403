@@ -13,12 +13,12 @@ hint and the M2 retry. I trained seeds 12 and 22 and scored both with the shared
 
 **2. What is the main result?**
 The final system scores 70.73 with seed 12 and 70.47 with seed 22, mean 70.60 ±0.18. The zero rate is 0.240 and
-0.244. That is above the re-scored organizers' baseline at about 70.35, but below M1's hint run at 73.72 and
+0.244. That is above the re-scored organizers' baseline at 70.53, but below M1's hint run at 73.72 and
 below M2's best at 76.02.
 
 **3. What are the training settings?**
 LoRA rank 16, alpha 32, dropout 0.05, on q/k/v/o, learning rate 2e-4, batch 1 with gradient accumulation 8,
-max-length 256, one epoch. Training took about 15 minutes and evaluation about 20 minutes per seed on a T4.
+max-length 256, three epochs. Training took about 15 minutes and evaluation about 20 minutes per seed on a T4.
 Of 1286 training sentences, 861 were kept with the gold train hint and 425 were skipped at the 256-token limit.
 
 ## Why the numbers look the way they do
@@ -58,7 +58,7 @@ difference is also small next to the spread between the two seeds, so I would no
 
 **9. Did M3 beat M2?**
 No. M3 at 70.60 is below M2's 76.02, and also below M1's predicted-hint run at 73.72. M3 is above the re-scored
-baseline at about 70.35. There is no test or leaderboard result yet, and I am not claiming one.
+baseline at 70.53. There is no test or leaderboard result yet, and I am not claiming one.
 
 **10. Did you evaluate meaning, or use native speakers?**
 No. M3 is scored only with the automatic metric. No native speaker and no team member rated the M3 outputs, and

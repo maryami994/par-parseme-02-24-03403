@@ -22,7 +22,7 @@ them on the same 315 dev sentences everyone else uses.
 **On the slide:**
 - Base: Qwen2.5-7B-Instruct, 4-bit NF4 (same model as M1 and M2)
 - LoRA r16, alpha 32, dropout 0.05, on q/k/v/o
-- lr 2e-4, batch 1, accumulation 8, max-length 256, 1 epoch
+- lr 2e-4, batch 1, accumulation 8, max-length 256, 3 epochs
 - Train hint: gold training expression. Eval hint: predicted `xlmr_base` expression
 - Retry when the answer certainly scores 0
 
@@ -42,7 +42,7 @@ same one M2 used, and it never reads gold labels.
 - Seeds 12 and 22 finished for the final configuration. Its seed 33 run failed twice due to GPU contention, so it has no adapter and no score
 
 **Speaker notes:** The 256-token limit is a real cost: about a third of the rows are dropped. The remaining set is
-still small, so I used one epoch and a small adapter. Two seeds finished; the third did not, and I report that
+still small, so I used three epochs and a small adapter. Two seeds finished; the third did not, and I report that
 rather than hiding it.
 
 ## Slide 4. Results (about 60 seconds)
@@ -53,7 +53,7 @@ rather than hiding it.
 
 | System (dev, 13 languages) | Score |
 |---|---|
-| Organizers' baseline, re-scored | about 70.35 |
+| Organizers' baseline, re-scored | 70.53 |
 | M1, predicted hint | 73.72 |
 | M2 best (1 shot, hint, retry) | 76.02 |
 | M3 no-hint fine-tune (mean of 3 seeds) | 41.19 |
