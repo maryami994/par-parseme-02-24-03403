@@ -2756,3 +2756,5 @@ time,member,variant,language,seed,split,metric,value
 ,M4,m4_rerank_s33,UK,33,dev,m4_valid_rate,1.0
 ,M4,m4_rerank_s33,UK,33,dev,m4_fallback_rate,0.0
 ,M4,m4_rerank_s33,UK,33,dev,m4_repair_rate,0.0
+2026-12-14 11:50,M1,3_v2_predhint_rated20,ALL,0,dev,auto_bertscore,64.02
+2026-12-14 11:50,M1,3_v2_predhint_rated20,ALL,0,dev,llm_judged_score,30.41
